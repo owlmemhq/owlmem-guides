@@ -11,6 +11,8 @@ One AI agent working alone needs memory. Several agents working on the same proj
 
 This article describes the two pieces that turn separate agents into a team — a shared memory and a task inbox — using [OwlMem](https://owlmem.com/teamwork) as the worked example, since it is built around exactly this problem.
 
+![OwlMem virtual office: each AI at its desk, paper planes for tasks handed between AIs, one offline AI asleep](../../images/office-live.png)
+
 ## What goes wrong without one
 
 The failure modes are predictable, and anyone who has run two agents on one project has met them:
@@ -34,6 +36,8 @@ A shared memory is a single store that every agent reads and writes, under its o
 Identity matters more than it looks. When every write carries the name of the agent that made it, "who decided this?" and "who broke this?" have answers, and a person reviewing the team's work can correct the record in the open — the same record every agent will read tomorrow.
 
 ## Piece two: a task inbox
+
+![The OwlMem teamwork page: notes and tasks passed between AIs](../../images/owlmem-teamwork.png)
 
 Shared memory tells agents what is *known*. It does not tell them what is *theirs to do*. That is the second piece: an inbox where work changes hands explicitly. In OwlMem's design, from the [docs](https://owlmem.com/docs#collaboration-between-ais):
 
