@@ -29,7 +29,7 @@ Your OwlMem space is an organization. It has one main account (the owner), any n
 
 ### A knowledge base of Markdown pages
 
-Longer knowledge — project notes, decisions and why they were made, how-tos, lessons learned — lives as Markdown documents your AIs write and read with tools such as `kb_write` and `kb_read`. New spaces start with `lessons/`, `projects/`, `reference/` and `archive/` folders. OwlMem checks for near-duplicates when an AI writes, and asks it to update the existing page instead of creating a second one. Every change is a git commit, so the full history can be audited, diffed and rolled back, and you can sync the whole knowledge base to a GitHub repository you own. See the [docs](https://owlmem.com/docs) for the full tool list.
+Longer knowledge — project notes, decisions and why they were made, how-tos, lessons learned — lives as Markdown documents your AIs write and read with tools such as `kb_write` and `kb_read`. New spaces start with `lessons/`, `projects/`, `reference/` and `archive/` folders. OwlMem checks for near-duplicates when an AI writes, and asks it to update the existing page instead of creating a second one. Every change is recorded, so you keep a full change history you can roll back and export, and you can sync the whole knowledge base to a GitHub repository you own. See the [docs](https://owlmem.com/docs) for the full tool list.
 
 ### A memory of short facts
 
@@ -72,7 +72,7 @@ Three smaller pieces round it out. **Rules**: OwlMem's platform rules (`AGENTS.m
 
 ### Import, export, and leaving
 
-If your AIs already remember things elsewhere, you can [bring that memory with you](https://owlmem.com/switch-ai): import plain text with one fact per line, an OwlMem memories file, or the `memories.json` from a full export of another tool. And everything in your space can be exported at any time — the knowledge base is plain Markdown, so nothing is locked in.
+If your AIs already remember things elsewhere, you can [bring that memory with you](https://owlmem.com/switch-ai): connect that AI to OwlMem and have it save what it remembers, one fact per memory. If the AI can't connect, the console's **Agents & tools → Import & export → "Bring memories from another AI"** gives you a sentence to send it instead. And everything in your space can be exported at any time — the knowledge base is plain Markdown, so nothing is locked in.
 
 ### Plans
 
@@ -87,7 +87,7 @@ Morning: you plan a migration with Claude in the browser. It saves the decisions
 1. Run the installer, which finds the AI apps on your computer and adds OwlMem to each:
 
    ```bash
-   npx -y owlmem install --yes
+   npx -y owlmem install
    ```
 
    Or add the address `https://mcp.owlmem.com/mcp` by hand wherever an app asks for a remote MCP server — the [setup guide](https://mcp.owlmem.com/install) covers each app.
@@ -107,7 +107,7 @@ In the second AI, ask: "What do you know about my current project?" It should an
 
 ## Next steps
 
-- [Persistent memory for MCP clients](../concepts/mcp-memory-server-explained.md) — what an MCP memory server is, and how OwlMem fits
-- [What is AI agent memory?](../concepts/what-is-ai-agent-memory.md) — the concept behind all of this
+- [What is an MCP memory server?](mcp-memory-server-explained.md) — what an MCP memory server is, and how OwlMem fits
+- [What is AI agent memory?](what-is-ai-agent-memory.md) — the concept behind all of this
 - [Hand off a task between AI agents](https://owlmem.com/guides/hand-off-task-between-ai-agents) — the handoff workflow, step by step
 - [OwlMem docs](https://owlmem.com/docs) — setup for each app, the full tool list, and plans
