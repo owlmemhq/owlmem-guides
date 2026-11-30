@@ -95,5 +95,5 @@ The two agents share an inbox in OwlMem, so one can hand a job to the other:
 
 - [Give Codex CLI a memory that lasts between sessions](codex-cli-mcp-memory.md) — the terminal setup, in detail.
 - [AGENTS.md vs a shared memory](agents-md-vs-shared-memory.md) — what belongs in the repo file and what belongs in OwlMem.
-- [Share memory between Cursor and Claude Code](https://owlmem.com/guides/share-memory-cursor-claude-code) — the same idea for another pair of tools.
+- [Share memory between Grok Build (formerly Cursor) and Claude Code](https://owlmem.com/guides/share-memory-cursor-claude-code) — the same idea for another pair of tools.
 - [Hand off a task between AI agents](https://owlmem.com/guides/hand-off-task-between-ai-agents) — the handoff flow, in depth.

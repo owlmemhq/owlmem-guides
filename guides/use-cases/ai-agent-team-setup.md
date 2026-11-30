@@ -69,7 +69,7 @@ Or add it yourself to `~/.gemini/settings.json`:
 
 Note the key is `httpUrl`, not `url`. See [Gemini CLI's MCP documentation](https://google-gemini.github.io/gemini-cli/docs/tools/mcp-server.html).
 
-If you would rather do all three at once, run the installer instead of the steps above: `npx -y owlmem install --yes` finds the AI apps on the computer and adds OwlMem to each one. It merges into existing config files, keeps your other servers and backs up every file it changes. The full installer guide is at [mcp.owlmem.com/install](https://mcp.owlmem.com/install).
+If you would rather do all three at once, run the installer instead of the steps above: `npx -y owlmem install` finds the AI apps on the computer and adds OwlMem to each one. It merges into existing config files, keeps your other servers and backs up every file it changes. The full installer guide is at [mcp.owlmem.com/install](https://mcp.owlmem.com/install).
 
 ## 4. Name each AI and give it a role
 
@@ -110,6 +110,6 @@ Ask each AI the same question about something saved in the shared memory — for
 ## Next steps
 
 - [Hand off a task between AI agents](https://owlmem.com/guides/hand-off-task-between-ai-agents) — the full handoff pattern, step by step.
-- [Give Cursor a memory that Claude Code can read too](https://owlmem.com/guides/share-memory-cursor-claude-code) — the same idea for a second coding tool.
+- [Give Grok Build (formerly Cursor) a memory that Claude Code can read too](https://owlmem.com/guides/share-memory-cursor-claude-code) — the same idea for a second coding tool.
 - [AI agents that hand work to each other](https://owlmem.com/teamwork) — how a team ships software with OwlMem.
 - [OwlMem docs](https://owlmem.com/docs) — setup for every app, the full tool list and troubleshooting.
