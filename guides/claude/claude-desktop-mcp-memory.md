@@ -41,7 +41,7 @@ That is it. The connector now appears in your list of connectors. To use it in a
 
 If you are on a Team or Enterprise plan and you are not an Owner, you cannot add a custom connector yourself. Ask an Owner to add it in **Organization settings → Connectors**. Once it is added, it appears in your connectors list marked as custom, and you connect with your own account.
 
-You cannot change the authentication settings after you add a connector. To change them, or to change the connector's URL, remove the connector and add it again with the new details. See [Add a connector that isn't in the directory](https://claude.com/docs/connectors/custom/add-unlisted) in Anthropic's documentation for the full reference.
+You cannot change the authentication settings after you add a connector. To change them, or to change the connector's URL, remove the connector and add it again with the new details. See [Add a connector that isn't in the directory](https://claude.com/docs/connectors/custom/add-unlisted) in Anthropic's documentation, and the help center article on [custom connectors with remote MCP](https://support.claude.com/en/articles/11175166), for the full reference.
 
 ## Route B: The local config file with mcp-remote
 

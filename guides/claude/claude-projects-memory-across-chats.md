@@ -17,7 +17,7 @@ This guide keeps facts across your projects and chats with OwlMem, a shared memo
 
 ## How Projects remember — and where they stop
 
-A Project on claude.ai is a self-contained workspace. It bundles three things: a set of chats, a set of uploaded files called project knowledge, and a set of written rules called project instructions. You create one at [claude.ai/projects](https://claude.ai/projects) with **New project**, give it a name and a description, upload reference documents to its knowledge, and click **Set project instructions** to tell Claude how to work. See [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) in Anthropic's help center.
+A Project on claude.ai is a self-contained workspace. It bundles three things: a set of chats, a set of uploaded files called project knowledge, and a set of written rules called project instructions. You create one at [claude.ai/projects](https://claude.ai/projects) with **New project**, give it a name and a description, upload reference documents to its knowledge, and click **Set project instructions** to tell Claude how to work. See [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) in Anthropic's help center. For the full reference, see the help center article on [Projects](https://support.claude.com/en/articles/9519177).
 
 Two things make Projects useful:
 
