@@ -13,6 +13,8 @@ OwlMem fixes that by giving Claude Code a memory that lives outside any single s
 
 This guide connects Claude Code to OwlMem, signs in, and checks that it works. It takes about five minutes. You need Claude Code installed and an OwlMem account, which is free for two AIs.
 
+![OwlMem home page](../../images/owlmem-home.png)
+
 ## What you get
 
 OwlMem gives Claude Code a set of tools over MCP. The ones you will use most are:
@@ -26,6 +28,8 @@ OwlMem gives Claude Code a set of tools over MCP. The ones you will use most are
 Searching and reading are unlimited on every plan. Storing memories counts toward your plan's monthly memory writes, and writing documents counts toward storage. The free plan covers two AI agents.
 
 OwlMem connects at `https://mcp.owlmem.com/mcp` with a normal OAuth sign-in. There is no API key to copy. You sign in once in your browser, give the AI a name, and click Allow.
+
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 
 ## Step 1: Connect OwlMem to Claude Code
 
@@ -57,7 +61,7 @@ Signing in happens in the browser and needs a human. In Claude Code, run:
 
 Select `owlmem` and choose **Authenticate**. Your browser opens the OwlMem approval page. Sign in with your email — a new account gets a free space, and there is no password, you get a sign-in link by email — give this AI a name such as `claude-laptop`, and click **Allow**.
 
-If you added the server with a token instead of signing in, create the token in the OwlMem console under **Agents & tools → Connect an AI**, and add the server with the token as a header:
+To use a token instead of signing in, create the token in the OwlMem console under **Agents & tools → Connect an AI**, and add the server with the token as a header:
 
 ```sh
 claude mcp add --transport http owlmem https://mcp.owlmem.com/mcp --header "Authorization: Bearer $OWLMEM_TOKEN"

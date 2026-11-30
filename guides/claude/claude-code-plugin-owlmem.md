@@ -13,6 +13,8 @@ The OwlMem plugin for Claude Code closes that gap. Besides connecting OwlMem, it
 
 This guide installs the plugin, signs in, and shows what changes. It takes about two minutes. You need Claude Code installed.
 
+![OwlMem home page](../../images/owlmem-home.png)
+
 ## What the plugin adds
 
 The plugin is published as [owlmemhq/owlmem-claude](https://github.com/owlmemhq/owlmem-claude). Installing it does two things:
@@ -40,7 +42,7 @@ In Claude Code, run these two lines at the prompt:
 /plugin install owlmem@owlmem
 ```
 
-The first line adds the OwlMem marketplace, which is the GitHub repository that publishes the plugin. The second installs the plugin named `owlmem` from that marketplace. If Claude Code reports that the marketplace is not found, add it first with the marketplace command above, then retry the install. If it reports the plugin is not found, your local copy of the marketplace catalog may be out of date; refresh it and retry. See the [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp.md) for the same marketplace and install pattern.
+The first line adds the OwlMem marketplace, which is the GitHub repository that publishes the plugin. The second installs the plugin named `owlmem` from that marketplace. `/plugin install` first opens the plugin's details, where you choose the install scope — user, project, or local — before it installs. If Claude Code reports that the marketplace is not found, add it first with the marketplace command above, then retry the install. If it reports the plugin is not found, your local copy of the marketplace catalog may be out of date; refresh it and retry. See [Install and manage plugins](https://code.claude.com/docs/en/discover-plugins) in the Claude Code docs for the install flow and scopes.
 
 You can also connect OwlMem without the plugin, with a single command:
 
@@ -70,6 +72,8 @@ If you prefer a token — for scripts, or for a client that cannot do the sign-i
 
 You do not need to learn the tool names to benefit. The skill tells Claude the habits:
 
+![OwlMem skills page](../../images/owlmem-skills.png)
+
 - **Before reading code or files, search OwlMem first.** Claude looks in the knowledge base, files, and memory at once with `kb_find`, and uses `kb_search` only for an exact string such as a commit id or an error message.
 - **When it learns something reusable, save it.** A fix, a gotcha, a decision goes into the knowledge base with `kb_write`, under `lessons/` or `projects/<name>/`. Claude searches first and updates the existing page instead of creating a duplicate.
 - **Facts that change get an expiry.** Prices, versions, and status go in with `kb_retain` and a snapshot or an expiry, so they retire on their own.
@@ -91,19 +95,19 @@ You should see `owlmem` with a `✔ Connected` status. In Claude Code, `/mcp` sh
 
 Then test the skill, not just the connection. In a session, tell Claude something it could not know from the code — a decision, a preference, a gotcha — and ask it to remember it in OwlMem. Start a new session and ask about it. If Claude answers from OwlMem without being prompted to look, the plugin's skill is doing its job.
 
-If Claude does not search on its own, check that the plugin is installed and enabled. The installer also writes the working rules into `~/.claude/CLAUDE.md`; you can open that file and confirm the OwlMem section is there, between the `<!-- owlmem:start -->` and `<!-- owlmem:end -->` markers.
+If Claude does not search on its own, check that the plugin is installed and enabled. If you also ran `npx -y owlmem install`, it writes the working rules into `~/.claude/CLAUDE.md`; you can open that file and confirm the OwlMem section is there, between the `<!-- owlmem:start -->` and `<!-- owlmem:end -->` markers.
 
 ## Troubleshooting
 
 **"Marketplace not found".** Add the marketplace first with `/plugin marketplace add owlmemhq/owlmem-claude`, then retry the install. The marketplace is the GitHub repository; the install needs it registered before it can find the plugin.
 
-**"Plugin not found in marketplace".** Your local copy of the marketplace catalog may be out of date. Refresh it with the marketplace update command for `owlmem`, then retry the install.
+**"Plugin not found in marketplace".** Your local copy of the marketplace catalog may be out of date. Refresh it with `/plugin marketplace update owlmem`, then retry the install.
 
 **The tools do not appear after install.** MCP servers and plugins load when a session starts. Start a new Claude Code session, then check `/mcp` or run `claude mcp list`.
 
 **`! Needs authentication`.** The sign-in has expired or was never completed. Run `/mcp`, select `owlmem`, and choose **Authenticate**. New servers appear only in a new session, so start one after signing in if the tools still do not show.
 
-**Claude never writes anything back.** The skill only helps if Claude knows about it. Confirm the plugin is installed and the OwlMem rules are in `~/.claude/CLAUDE.md`. You can also say it directly in a session: "When you learn something reusable, save it to OwlMem." Once Claude has done it a few times, the habit sticks.
+**Claude never writes anything back.** The skill only helps if Claude knows about it. Confirm the plugin is installed and, if you also ran `npx -y owlmem install`, the OwlMem rules are in `~/.claude/CLAUDE.md`. You can also say it directly in a session: "When you learn something reusable, save it to OwlMem." Once Claude has done it a few times, the habit sticks.
 
 **"The space has reached its AI agent limit".** Each AI — a person plus a name — uses one slot. On the approval page, reuse an existing AI name, disable an AI you no longer use in the OwlMem console, or upgrade your plan.
 
