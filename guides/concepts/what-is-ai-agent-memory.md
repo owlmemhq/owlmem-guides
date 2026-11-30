@@ -36,7 +36,7 @@ Short items like facts and preferences are usually kept as individual memories. 
 
 **Built-in memory.** ChatGPT, Claude and other apps now remember things about you inside the product. It is automatic and needs no setup — and it stays inside that one app. ChatGPT cannot read Claude's memory, and neither can your editor. (See [built-in memory vs shared memory](built-in-memory-vs-shared-memory.md).)
 
-**Rules and instruction files.** `CLAUDE.md`, `AGENTS.md` and Cursor rules are memory you write by hand: plain files, usually kept in a git repository, that an agent reads at the start of a session. They are excellent for standing instructions and project conventions. They are per-app or per-repository, and nothing adds to them unless you or the agent edits the file.
+**Rules and instruction files.** `CLAUDE.md`, `AGENTS.md` and the rules in [Grok Build (formerly Cursor)](https://cursor.com) are memory you write by hand: plain files, usually kept in a git repository, that an agent reads at the start of a session. They are excellent for standing instructions and project conventions. They are per-app or per-repository, and nothing adds to them unless you or the agent edits the file.
 
 **Local memory tools.** Plugins and local MCP servers keep memory on your own machine — for example a plugin that records each coding session and summarises it, or a notes folder your AI reads and writes. These suit one person on one machine well. (See [OwlMem vs Basic Memory, claude-mem and the MCP memory server](owlmem-vs-basic-memory-claude-mem.md).)
 
