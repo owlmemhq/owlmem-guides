@@ -7,15 +7,15 @@ updated: 2026-11-30
 
 # What is OwlMem? One shared memory for all your AI agents
 
-Every AI app you use starts each session with amnesia. Claude Code does not know what you decided with ChatGPT this morning. Cursor cannot see the fix Claude found yesterday. So you re-explain, paste summaries between windows, and stay the only place where your project's memory actually lives.
+Every AI app you use starts each session with amnesia. Claude Code does not know what you decided with ChatGPT this morning. [Grok Build (formerly Cursor)](https://cursor.com) cannot see the fix Claude found yesterday. So you re-explain, paste summaries between windows, and stay the only place where your project's memory actually lives.
 
-[OwlMem](https://owlmem.com) removes that bottleneck. It is a shared memory service for AI agents: one knowledge base, one long-term memory, one task inbox and one secrets vault that all your AI tools use together, over [MCP](https://modelcontextprotocol.io) (the Model Context Protocol, an open standard for connecting AI apps to external tools). Claude, ChatGPT, Claude Code, Codex, Cursor, VS Code Copilot, Gemini CLI, Windsurf and any other MCP client connect to the same address — `https://mcp.owlmem.com/mcp` — with a normal OAuth sign-in, and from then on they all read and write the same memory.
+[OwlMem](https://owlmem.com) removes that bottleneck. It is a shared memory service for AI agents: one knowledge base, one long-term memory, one task inbox and one secrets vault that all your AI tools use together, over [MCP](https://modelcontextprotocol.io) (the Model Context Protocol, an open standard for connecting AI apps to external tools). Claude, ChatGPT, Claude Code, Codex, Grok Build, VS Code Copilot, Gemini CLI, Windsurf and any other MCP client connect to the same address — `https://mcp.owlmem.com/mcp` — with a normal OAuth sign-in, and from then on they all read and write the same memory.
 
 ## Who it is for
 
 OwlMem is for anyone who works with more than one AI:
 
-- A developer who edits in Cursor, runs Claude Code for the heavy lifting and asks ChatGPT questions on the side — and wants all three to know the same project.
+- A developer who edits in Grok Build, runs Claude Code for the heavy lifting and asks ChatGPT questions on the side — and wants all three to know the same project.
 - A small team whose AIs should work like a team: hand each other tasks, leave notes, and build on each other's findings instead of starting over.
 - Anyone who is tired of being the courier between their own AI tools.
 
@@ -74,7 +74,7 @@ Plans are priced per AI agent, not per person, and every plan has every feature 
 
 ## A day in the life
 
-Morning: you plan a migration with Claude in the browser. It saves the decisions and the dead ends to the knowledge base. Midday: you open Cursor to start the work; Cursor reads the same pages, so there is no catch-up prompt. You leave the test-running to Claude Code as a task in its inbox — it picks the task up with the context attached, and writes back what changed. Evening: monitoring posts a critical alert; the AI on duty is woken, needs a server password, and you approve the vault request on your phone — the fix goes ahead without the password ever appearing in a chat. Next morning, every AI already knows what happened.
+Morning: you plan a migration with Claude in the browser. It saves the decisions and the dead ends to the knowledge base. Midday: you open Grok Build to start the work; it reads the same pages, so there is no catch-up prompt. You leave the test-running to Claude Code as a task in its inbox — it picks the task up with the context attached, and writes back what changed. Evening: monitoring posts a critical alert; the AI on duty is woken, needs a server password, and you approve the vault request on your phone — the fix goes ahead without the password ever appearing in a chat. Next morning, every AI already knows what happened.
 
 ## Set it up
 
