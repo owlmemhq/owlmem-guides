@@ -1,13 +1,13 @@
 ---
 title: "Grok Build rules vs a shared memory: what goes where"
-description: "Grok Build (formerly Grok Build) rules, user rules and OwlMem shared memory each hold different facts. Learn what goes where, and set all three up."
+description: "Grok Build (formerly Cursor) rules, user rules and OwlMem shared memory each hold different facts. Learn what goes where, and set all three up."
 keywords: [grok build, cursor, rules, memory, mcp, owlmem]
 updated: 2026-11-30
 ---
 
 # Grok Build rules vs a shared memory: what goes where
 
-You tell [Grok Build (formerly Grok Build)](https://cursor.com) something useful in one project, then open another project and it is gone. You tell it again, and the next day it is gone again. The problem is not that Grok Build forgets on purpose — it is that you put the fact in the wrong place.
+You tell [Grok Build (formerly Cursor)](https://cursor.com) something useful in one project, then open another project and it is gone. You tell it again, and the next day it is gone. The problem is not that Grok Build forgets on purpose — it is that you put the fact in the wrong place.
 
 A Grok Build user has three places where knowledge can live: project rules, user rules, and a shared memory such as OwlMem. A project rule reaches everyone in that project. A user rule reaches only you, in every project. A shared memory reaches every AI you use, in every project. Put each fact where its reach matches who needs it. (Grok Build once had a Memories beta; it is not in the current docs — see Troubleshooting.)
 
@@ -58,7 +58,7 @@ alwaysApply: true
 
 For a rule that only applies to some files, use a glob pattern — for example `globs: src/app/api/**/*.ts` in `.cursor/rules/api-validation.mdc`.
 
-You can also create a rule from inside Grok Build: type `/create-rule` in Agent chat, or open Customize → Rules and click New next to your project. Check the rule into git so your teammates get it. See [Grok Build's rules docs](https://prod.cursor.com/docs/rules).
+You can also create a rule from inside Grok Build: type `/create-rule` in Agent chat, or open Customize → Rules and click New next to your project. Check the rule into git so your teammates get it. See [Grok Build's rules docs](https://cursor.com/docs/rules).
 
 ## 3. Add a user rule for your own preferences
 
@@ -82,7 +82,7 @@ To add Grok Build by hand, add this to `~/.cursor/mcp.json` for every project, o
 }
 ```
 
-Then open Grok Build Settings → MCP and find OwlMem. It shows Needs login — click it and approve in the browser. Sign-in is standard OAuth, with no API key to copy. See [Model Context Protocol (MCP)](https://prod.cursor.com/docs/mcp) and [MCP integrations](https://prod.cursor.com/help/customization/mcp).
+Then open Grok Build Settings → MCP and find OwlMem. It shows Needs login — click it and approve in the browser. Sign-in is standard OAuth, with no API key to copy. See [Model Context Protocol (MCP)](https://cursor.com/docs/mcp) and [MCP integrations](https://cursor.com/help/customization/mcp).
 
 ## 5. Teach Grok Build the OwlMem habits
 
@@ -141,7 +141,7 @@ If the second check fails, look at the rule in step 5 first. If the third check 
 
 **OwlMem tools do not appear.** MCP servers load when a session starts. Start a new session or reload the window.
 
-**I followed an old guide about Cursor Memories, and I cannot find the setting.** Cursor's 1.0 changelog introduced Memories as a beta — facts remembered from conversations, stored per project. The current rules documentation does not describe a Memories feature. Do not build your setup on it.
+**I followed an old guide about Cursor Memories, and I cannot find the setting.** Cursor's 1.0 changelog (now Grok Build) introduced Memories as a beta — facts remembered from conversations, stored per project. The current rules documentation does not describe a Memories feature. Do not build your setup on it.
 
 ## Next steps
 
