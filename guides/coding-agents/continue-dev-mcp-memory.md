@@ -26,13 +26,14 @@ mcpServers:
   - name: owlmem
     type: streamable-http
     url: https://mcp.owlmem.com/mcp
-    headers:
-      Authorization: "Bearer ${{ secrets.OWLMEM_TOKEN }}"
+    requestOptions:
+      headers:
+        Authorization: "Bearer ${{ secrets.OWLMEM_TOKEN }}"
 ```
 
 A standalone file in `.continue/mcpServers/` needs the `name`, `version`, and `schema` lines at the top. The `${{ secrets.OWLMEM_TOKEN }}` text reads the token from Continue's stored secrets, so the secret stays out of the file. If you would rather keep the server for every project, add the same `mcpServers` entry to `~/.continue/config.yaml` instead.
 3. **Switch Continue to agent mode.** MCP servers only work in agent mode. Find the mode switch in the Continue panel and choose **agent**.
-4. **Tell Continue how to use OwlMem.** Add these rules to your project instructions:
+4. **Tell Continue how to use OwlMem.** Add these rules to a file in `.continue/rules/` (for example `.continue/rules/owlmem.md`) — Continue loads rule files from that folder. See [Continue's rules docs](https://docs.continue.dev/customize/deep-dives/rules).
 
 ```markdown
 ## Team memory (OwlMem)
@@ -55,7 +56,7 @@ In agent mode, in a new chat, ask: "What tools do you have from OwlMem?" Continu
 - **Nothing happens, or no tools appear.** Check you are in agent mode. MCP only works in agent mode in Continue. Switch modes and try again in a new chat.
 - **The server does not load.** Check the file is at `.continue/mcpServers/owlmem.yaml` and that it starts with the `name`, `version`, and `schema` lines. Standalone server files need all three.
 - **A 401, or auth errors.** The token is wrong or revoked. Create a new token in the OwlMem console and update the secret.
-- **The header is not sent.** If OwlMem still refuses the connection, use the `mcp-remote` bridge instead. It runs the remote server through a local command. Create `.continue/mcpServers/owlmem.json` with this JSON (and remove the `owlmem.yaml` file first, so the two do not fight):
+- **The header is not sent.** If OwlMem still refuses the connection even though the `requestOptions` entry is in place, use the `mcp-remote` bridge as a fallback. It runs the remote server through a local command. Create `.continue/mcpServers/owlmem.json` with this JSON (and remove the `owlmem.yaml` file first, so the two do not fight):
 
 ```json
 {
@@ -74,8 +75,8 @@ Continue picks up JSON config files placed in `.continue/mcpServers/` on its own
 
 ## Next steps
 
-- [Persistent memory for MCP clients](persistent-memory-mcp-clients.md) — how the same memory works in other MCP clients.
-- [Hand off a task between AI agents](hand-off-task-between-ai-agents.md) — leave work for another agent with `kb_send`.
+- [Set up a team of AI agents](../use-cases/ai-agent-team-setup.md) — how the same memory works in other agents.
+- [Agents handing off tasks to each other](https://owlmem.com/teamwork) — leave work for another agent with `kb_send`.
 - [Move what another AI remembers into OwlMem](https://owlmem.com/switch-ai) — import memory from other AIs.
 - [OwlMem docs](https://owlmem.com/docs) — setup for each app, tools, and troubleshooting.
 

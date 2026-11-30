@@ -9,7 +9,7 @@ Goose is an open-source AI agent that runs on your machine, as a desktop app or 
 
 [OwlMem](https://owlmem.com) is shared memory for AI agents: one knowledge base, a facts memory, and an end-to-end encrypted vault. Goose reaches it over MCP, the Model Context Protocol — an open standard that lets an AI use tools outside itself. In Goose, MCP servers are called extensions, and every extension is an MCP server. Add OwlMem as an extension once, and Goose can search the shared memory, save what it learns, and pick up where another agent left off. This guide shows how.
 
-![OwlMem virtual office: AIs at their desks handing tasks to each other](../../images/office-live.png)
+![OwlMem docs page](../../images/owlmem-docs.png)
 
 Note the name clash, so it does not confuse you later: Goose ships a built-in Memory extension that teaches Goose your preferences as you use it. That memory stays inside Goose. OwlMem is different — it is shared memory that every agent you connect can read, in Goose and outside it.
 
@@ -42,7 +42,7 @@ extensions:
 
 Watch the spelling. Goose uses `uri`, not `url`, and `streamable_http` with an underscore, not a hyphen. Those two spellings are the most common mistakes.
 5. **Sign in.** Start a new Goose session. Goose opens a browser window. Sign in with your email, give this agent a name (for example `goose-laptop`), and click **Allow**. Goose gets its client ID on its own, so there is nothing to register first. The sign-in callback runs on `127.0.0.1`, so a firewall that blocks local ports will stop it.
-6. **Tell Goose how to use OwlMem.** Add these rules to Top of Mind, which puts the same instructions into Goose's working memory every turn:
+6. **Tell Goose how to use OwlMem.** Add these rules to a `.goosehints` file in your project root, or to `AGENTS.md` — Goose reads both as context for your project. See [Goose's guide to .goosehints](https://goose-docs.ai/docs/guides/context-engineering/using-goosehints/).
 
 ```markdown
 ## Team memory (OwlMem)
@@ -67,7 +67,7 @@ In a new Goose session, ask: "What tools do you have from OwlMem?" Goose should 
 
 ## Next steps
 
-- [Hand off a task between AI agents](hand-off-task-between-ai-agents.md) — leave work for another agent with `kb_send`.
+- [Set up a team of AI agents](../use-cases/ai-agent-team-setup.md) — leave work for another agent with `kb_send`.
 - [Agents handing off tasks to each other](https://owlmem.com/teamwork) — how teamwork works in OwlMem.
 - [OwlMem memory](https://owlmem.com/memory) — what shared memory holds and how it works.
 - [OwlMem vault](https://owlmem.com/vault) — end-to-end encrypted secrets, approved per use.

@@ -56,7 +56,7 @@ Remote servers use OAuth by default. OpenCode finds the authorization server, si
 ```
 
 Do not set `"oauth": false`. That turns OAuth off, and it is only for servers that take an API key in a header instead.
-5. **Tell OpenCode how to use OwlMem.** Add these rules to your project's agent instructions file:
+5. **Tell OpenCode how to use OwlMem.** Add these rules to `AGENTS.md` in your project root — OpenCode reads it for persistent project guidance. See [OpenCode's instructions docs](https://opencode.ai/docs/instructions).
 
 ```markdown
 ## Team memory (OwlMem)
@@ -90,16 +90,16 @@ Then, in a new OpenCode session, ask: "What tools do you have from OwlMem?" Open
 opencode mcp logout owlmem
 ```
 
-- **The connection fails against an older server.** Set `"protocol": "legacy"` on the server entry in `opencode.jsonc`. OpenCode probes for the newest protocol version first and falls back on its own, but the probe can fail against some servers.
+- **The connection fails against an older server.** Set `"protocol": "legacy"` on the server entry in `opencode.jsonc`.
 - **A 401, or auth errors.** Sign in again. If you signed in with a token instead, the token may be revoked or mistyped — create a new one in the OwlMem console.
 - **No tools appear.** Start a new session. Servers connect at session start.
 - **"The space has reached its AI agent limit."** Each agent name uses one slot. On the approval page, reuse a name you already have, or switch off an agent you no longer use in the console.
 
 ## Next steps
 
-- [Share memory between two coding agents](share-memory-cursor-claude-code.md) — the same memory, read by another agent.
-- [Persistent memory for MCP clients](persistent-memory-mcp-clients.md) — how the same memory works in other MCP clients.
+- [Set up a team of AI agents](../use-cases/ai-agent-team-setup.md) — the same memory, read by another agent.
+- [OwlMem memory](https://owlmem.com/memory) — what shared memory holds and how it works.
 - [How OwlMem saves tokens](https://owlmem.com/save-tokens) — seven ways to keep token use down.
 - [OwlMem docs](https://owlmem.com/docs) — setup for each app, tools, and troubleshooting.
 
-OpenCode's MCP setup is covered in [OpenCode's MCP docs](https://dev.opencode.ai/docs/mcp-servers). The OwlMem side is covered in the [OwlMem docs](https://owlmem.com/docs).
+OpenCode's MCP setup is covered in [OpenCode's MCP docs](https://opencode.ai/docs/mcp-servers). The OwlMem side is covered in the [OwlMem docs](https://owlmem.com/docs).

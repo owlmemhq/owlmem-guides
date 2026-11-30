@@ -21,7 +21,7 @@ OwlMem is different. It is shared memory that lives outside any one project. Eve
 
 ## Connect Cline to OwlMem
 
-OwlMem has a one-command installer, `npx -y owlmem install --yes`, but it does not set up Cline. So add the server by hand. It takes about two minutes.
+OwlMem has a one-command installer, `npx -y owlmem install`, but it does not set up Cline. So add the server by hand. It takes about two minutes.
 
 1. **Open the MCP Servers panel.** In the Cline panel, click the **MCP Servers** icon (the stacked server icon in the top toolbar).
 2. **Open the Remote Servers tab.** Enter `owlmem` as the **Server Name** and `https://mcp.owlmem.com/mcp` as the **Server URL**. Choose **Streamable HTTP** as the transport type. Click **Add Server**.
@@ -38,9 +38,25 @@ OwlMem has a one-command installer, `npx -y owlmem install --yes`, but it does n
 }
 ```
 
-Set `"type"` to `"streamableHttp"` exactly. If you leave it out, Cline falls back to the old SSE transport, and OwlMem will not answer.
+Set `"type"` to `"streamableHttp"` exactly. If you leave it out, Cline falls back to the old SSE transport, and the connection fails.
 
-4. **Sign in.** The first time Cline uses OwlMem, your browser opens an OwlMem page. Sign in with your email, give this agent a name (for example `cline-laptop`), and click **Allow**. No keys to copy. If you use the Cline CLI instead, run `cline mcp` and choose **Authorize OAuth**.
+4. **Sign in.** If you use the Cline CLI, run `cline mcp` and choose **Authorize OAuth**. Your browser opens an OwlMem page: sign in with your email, give this agent a name (for example `cline-laptop`), and click **Allow**. No keys to copy. If you use the Cline extension, add the token as a header instead: create a token in the OwlMem console (Agents & tools → Connect an AI), then add it to the server entry:
+
+```json
+{
+  "mcpServers": {
+    "owlmem": {
+      "type": "streamableHttp",
+      "url": "https://mcp.owlmem.com/mcp",
+      "headers": {
+        "Authorization": "Bearer <redacted>…"
+      }
+    }
+  }
+}
+```
+
+Put the token in an `OWLMEM_TOKEN` environment variable rather than pasting it into the file.
 5. **Tell Cline how to use OwlMem.** Add these rules to a Cline Rules file (for example `.clinerules/owlmem.md`) or your global custom instructions:
 
 ```markdown
@@ -68,9 +84,9 @@ In a new Cline chat, ask: "What tools do you have from OwlMem?" Cline should lis
 
 ## Next steps
 
-- [Share memory between two coding agents](share-memory-cursor-claude-code.md) — the same memory, read by another agent.
-- [Hand off a task between AI agents](hand-off-task-between-ai-agents.md) — leave work for another agent with `kb_send`.
-- [Keep API keys out of AI chats](keep-api-keys-out-of-ai-chats.md) — use the vault instead of pasting secrets.
+- [Set up a team of AI agents](../use-cases/ai-agent-team-setup.md) — the same memory, read by another agent.
+- [Agents handing off tasks to each other](https://owlmem.com/teamwork) — leave work for another agent with `kb_send`.
+- [Approve vault access for AI agents](../use-cases/vault-approvals-for-ai-agents.md) — use the vault instead of pasting secrets.
 - [OwlMem memory](https://owlmem.com/memory) — what shared memory holds and how it works.
 
 Cline's MCP setup is covered in [Cline's MCP docs](https://docs.cline.bot/mcp/mcp-overview). The OwlMem side is covered in the [OwlMem docs](https://owlmem.com/docs).

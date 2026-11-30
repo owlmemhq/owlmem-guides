@@ -13,7 +13,7 @@ Kilo Code can write code, run commands, and work through long tasks. But it star
 
 ## Connect Kilo Code to OwlMem
 
-OwlMem has a one-command installer, `npx -y owlmem install --yes`, but it does not set up Kilo Code. So add the server by hand. It takes about two minutes.
+OwlMem has a one-command installer, `npx -y owlmem install`, but it does not set up Kilo Code. So add the server by hand. It takes about two minutes.
 
 1. **Open Kilo Code's MCP settings.** In the editor, open **Settings → MCP** and click **Add Server**. Or edit the config file by hand: the global file is `~/.config/kilo/kilo.json`, and the project file is `./kilo.json` or `./.kilo/kilo.json`. A project file wins over the global file when both name the same server.
 2. **Add OwlMem as a remote server.** Kilo Code keeps its servers under the `mcp` key — note that it is `mcp`, not `mcpServers`. Add this entry:
@@ -48,7 +48,7 @@ Then finish the sign-in in the browser: sign in with your email, give this agent
       "type": "remote",
       "url": "https://mcp.owlmem.com/mcp",
       "headers": {
-        "Authorization": "Bearer ${env:OWLMEM_TOKEN}"
+        "Authorization": "Bearer {env:OWLMEM_TOKEN}"
       },
       "enabled": true
     }
@@ -57,7 +57,7 @@ Then finish the sign-in in the browser: sign in with your email, give this agent
 ```
 
 Put the token in an `OWLMEM_TOKEN` environment variable rather than pasting it into the file. Tokens start with `om_`; revoke one in the console when you no longer need it.
-5. **Tell Kilo Code how to use OwlMem.** Add these rules to your project instructions:
+5. **Tell Kilo Code how to use OwlMem.** Add these rules to `AGENTS.md` in your project root — Kilo Code reads it for project instructions. See [Kilo Code's AGENTS.md docs](https://kilo.ai/docs/customize/agents-md).
 
 ```markdown
 ## Team memory (OwlMem)
@@ -85,8 +85,8 @@ Run `kilo mcp list` and confirm `owlmem` is listed and enabled. Then, in a new K
 
 ## Next steps
 
-- [Share memory between two coding agents](share-memory-cursor-claude-code.md) — the same memory, read by another agent.
-- [Keep API keys out of AI chats](keep-api-keys-out-of-ai-chats.md) — use the vault instead of pasting secrets.
+- [Set up a team of AI agents](../use-cases/ai-agent-team-setup.md) — the same memory, read by another agent.
+- [Approve vault access for AI agents](../use-cases/vault-approvals-for-ai-agents.md) — use the vault instead of pasting secrets.
 - [How OwlMem saves tokens](https://owlmem.com/save-tokens) — seven ways to keep token use down.
 - [OwlMem memory](https://owlmem.com/memory) — what shared memory holds and how it works.
 
