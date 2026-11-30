@@ -7,11 +7,15 @@ updated: 2026-11-30
 
 # Claude Desktop with OwlMem: shared memory on your desktop
 
-Claude Desktop is handy for thinking, writing, and talking through a problem. But on its own, each chat starts blank. A fact you taught Claude in one conversation does not carry to the next, and nothing you learn on the desktop reaches Claude Code in your terminal. You keep re-explaining yourself.
+Claude Desktop is handy for thinking, writing, and talking through a problem. Claude can remember things now — it can search your past chats and build memory from them (see [Claude's chat search and memory](https://support.claude.com/en/articles/11817273)) — but that memory lives inside your claude.ai account. It does not reach Claude Code in your terminal or any other AI, and a fact in one project stays in that project. You keep re-explaining yourself across tools.
 
 Connect Claude Desktop to OwlMem and the desktop joins the same shared memory as everything else. A decision you record in Claude Code is there when you open the desktop app. A note you save on the desktop is there when Claude Code picks up the work. One memory, every surface.
 
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
+
 This guide shows two ways to connect. The first — a custom connector — is the easiest and works on the web, the desktop, and mobile at once. The second — the local config file — is for people who prefer to wire the desktop app directly. Both end at the same OwlMem space. You need a Claude account and an OwlMem account, which is free for two AIs.
+
+![OwlMem home page](../../images/owlmem-home.png)
 
 ## Route A: Add OwlMem as a custom connector (recommended)
 
@@ -21,14 +25,16 @@ Custom connectors are available on Free, Pro, Max, Ultra, Team, and Enterprise p
 
 Here are the steps on an individual plan:
 
-1. Open **Settings → Connectors** and choose **Add custom connector**. On some layouts the path is **Customize → Connectors → Add → Add custom connector**.
-2. Name it `OwlMem` and paste the URL:
+1. Open the [Connectors directory](https://claude.ai/customize/connectors) and click **Add**, then **Add custom connector**.
+2. Enter a name, `OwlMem`, and the MCP server URL:
 
 ```text
 https://mcp.owlmem.com/mcp
 ```
 
-3. For authentication, choose **Sign in now**. Each user signs in through OwlMem's OAuth flow before using the connector. Keep the recommended OAuth client setting, **Use Claude's published identity**, unless OwlMem's documentation says otherwise.
+Then click **Continue**.
+
+3. On the authentication step, keep the option marked **Detected**, then click **Add**.
 4. Click **Connect**, sign in to OwlMem, and click **Allow**. Sign in with your email — a new account gets a free space — give the AI a name, and approve.
 
 That is it. The connector now appears in your list of connectors. To use it in a chat, click the **+** button in the message box, find it under **Connectors**, and turn it on for that conversation. When Claude wants to call a tool, it asks you to allow it once or always; you can set each tool to **Always allow**, **Ask each time**, or **Block** on the connector's page.
@@ -46,7 +52,7 @@ The config file lives at:
 - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
 
-The easiest way to open it is from inside the app: open the **Claude** menu in your system menu bar, choose **Settings**, open the **Developer** tab, and click **Edit Config**. That creates the file if it does not exist and opens it in your editor.
+The easiest way to open it is from inside the app: open the **Claude** menu in your system menu bar, choose **Settings**, open the **Developer** tab, and click **Edit Config**. That creates the file if it does not exist and opens it in your editor. The [MCP local server quickstart](https://modelcontextprotocol.io/quickstart/server) shows the same config file and the restart step, and the [mcp-remote package page](https://www.npmjs.com/package/mcp-remote) documents the bridge's config format and notes that you may need to enable it under Settings > Developer.
 
 Add OwlMem under `mcpServers`. Merge this into the existing file; do not replace other servers:
 
@@ -87,7 +93,7 @@ Ask Claude Desktop to recall something you saved from Claude Code — a decision
 
 Then test the other direction. On the desktop, ask Claude to remember a fact in OwlMem — a preference, a deadline, a name. Open Claude Code and ask about it. If Claude Code finds it, the two surfaces share one memory.
 
-A quick check for route B: after restarting, open **Settings** and look for the server in the MCP list. If `owlmem` is missing, the config was not loaded; see the troubleshooting below.
+A quick check for route B: after restarting, open **Settings → Developer** and look for the server in the MCP list. If `owlmem` is missing, the config was not loaded; see the troubleshooting below.
 
 ## Troubleshooting
 

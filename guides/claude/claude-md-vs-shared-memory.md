@@ -13,6 +13,8 @@ Put everything in `CLAUDE.md` and the file grows long, goes stale, and eats cont
 
 This guide explains what each one is for, how to decide where something goes, and how to make them work together. It assumes Claude Code is already connected to OwlMem; if it is not, start with [Give Claude Code a persistent memory with OwlMem](claude-code-mcp-memory.md).
 
+![OwlMem compare page](../../images/owlmem-compare.png)
+
 ## What CLAUDE.md is
 
 `CLAUDE.md` files are Markdown files that give Claude persistent instructions for a project, your personal workflow, or your organization. You write them in plain text; Claude reads them at the start of every session. See the [Claude Code memory documentation](https://code.claude.com/docs/en/memory.md).
@@ -36,11 +38,13 @@ Three limits matter:
 - **Write instructions that are concrete enough to verify.** "Use 2-space indentation" instead of "Format code properly". "Run `npm test` before committing" instead of "Test your changes".
 - **It is context, not enforced configuration.** Claude treats `CLAUDE.md` as guidance. To block an action regardless of what Claude decides, use a hook instead.
 
-To confirm the file loaded, run `/context` in a session and check the list under **Memory files**. To generate a starting file, run `/init`; Claude analyzes your codebase and creates one with build commands, test instructions, and project conventions. To check your instruction files for outdated or conflicting content, run `/doctor prompt-audit`.
+To confirm the file loaded, run `/context all` in a session and check the list under **Memory files**. To generate a starting file, run `/init`; Claude analyzes your codebase and creates one with build commands, test instructions, and project conventions. To check your instruction files for outdated or conflicting content, run `/doctor prompt-audit`.
 
 ## What a shared memory is
 
 OwlMem is a shared knowledge base and memory that your AIs reach over MCP. It holds two kinds of things:
+
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 
 - **Documents.** Pages in the knowledge base, written in Markdown, for how-tos, decisions, and project notes. Every change is a commit, so it can be reverted. Claude reads them with `kb_read` and writes them with `kb_write`.
 - **Memories.** Individual facts Claude can recall by meaning: a decision, a fix, a preference, a version number. Claude stores them with `kb_retain` and searches them with `kb_recall` or `kb_find`.
@@ -94,7 +98,7 @@ Open your project `CLAUDE.md` and count the lines. If it is over 200, move the p
 
 Then test the split. In a new session, ask Claude a question that only the memory can answer — a decision from last week, a fix from another project. It should search OwlMem and answer from it. Then ask it to do something the instructions cover — run the tests before committing, follow the naming convention. It should follow `CLAUDE.md` without being asked.
 
-Run `/context` and check that your `CLAUDE.md` files appear under **Memory files**. If a file is missing, check its location: a project file belongs at `./CLAUDE.md` or `./.claude/CLAUDE.md`, and a personal file at `~/.claude/CLAUDE.md`.
+Run `/context all` and check that your `CLAUDE.md` files appear under **Memory files**. If a file is missing, check its location: a project file belongs at `./CLAUDE.md` or `./.claude/CLAUDE.md`, and a personal file at `~/.claude/CLAUDE.md`.
 
 ## Troubleshooting
 
