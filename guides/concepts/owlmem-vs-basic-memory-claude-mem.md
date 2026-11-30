@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 # OwlMem vs Basic Memory, claude-mem and the MCP memory server
 
-The tools in this article share a philosophy [OwlMem](https://owlmem.com) does not: keep the memory on your own machine. Basic Memory keeps it in Markdown notes you own. claude-mem records your coding sessions locally and summarises them. The reference MCP memory server keeps a small knowledge graph in one file. All three are free or cheap, open source, and genuinely good at what they do — for one person, on one machine, mostly in one app.
+The tools in this article share a philosophy [OwlMem](https://owlmem.com) does not: keep the memory on your own machine. Basic Memory keeps it in Markdown notes you own. claude-mem runs a second agent beside your coding agent that takes notes while it works. The reference MCP memory server keeps a small knowledge graph in one file. All three are free or cheap, open source, and genuinely good at what they do — for one person, on one machine, mostly in one app.
 
 OwlMem makes the opposite trade: memory is a hosted service, so every AI app and every teammate reaches the same memory from anywhere, at the price of a subscription and of not self-hosting. This comparison uses each tool's own documentation, linked throughout, plus OwlMem's [comparison page](https://owlmem.com/compare), which lists its sources per tool.
 
@@ -15,9 +15,9 @@ OwlMem makes the opposite trade: memory is a hosted service, so every AI app and
 
 ## The reference MCP memory server
 
-**What it is.** The MCP project's own minimal memory server (`@modelcontextprotocol/server-memory`). Its [README](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) describes a knowledge graph in a local JSONL file: entities, relations and observations (short facts attached to an entity), served by nine tools such as `create_entities`, `add_observations` and `search_nodes`. It runs locally over stdio, is free, MIT-licensed, and needs no sign-in.
+**What it is.** The MCP project's own minimal memory server (`@modelcontextprotocol/server-memory`). Its [README](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) describes a knowledge graph in a local JSONL file: entities, relations and observations (short facts attached to an entity), served by nine tools such as `create_entities`, `add_observations` and `search_nodes`. It runs on your own machine — stdio by default, or as an HTTP server — is free, MIT-licensed, and needs no sign-in.
 
-**Where it fits.** One person trying AI memory locally, or a developer who wants a minimal reference implementation to learn from. Apps on the same machine can share one file. There are no built-in users or permissions, and audit or rollback is something you arrange yourself by versioning the file.
+**Where it fits.** One person trying AI memory locally, or a developer who wants a minimal reference implementation to learn from. Apps that can reach the server share one file. There are no built-in users or permissions, and audit or rollback is something you arrange yourself by versioning the file.
 
 **Choose the MCP memory server if** you are one person, on one machine, and free and simple beats shared and managed.
 
@@ -37,9 +37,9 @@ OwlMem makes the opposite trade: memory is a hosted service, so every AI app and
 
 ## claude-mem
 
-**What it is.** claude-mem is an open-source plugin (Apache-2.0) that gives coding agents a memory of their own sessions. Per its [GitHub README](https://github.com/thedotmack/claude-mem), it captures everything your agent does during a session, compresses it with AI, and injects relevant context back into future sessions. It works with Claude Code, Codex, [Grok Build (formerly Cursor)](https://cursor.com), OpenCode and more than a dozen other agents; some can search the memory without their sessions being recorded. Memory lives on your machine in `~/.claude-mem`; cloud sync is opt-in, and a hosted tier (CMEM Pro) and an optional shared TeamBrain workspace exist alongside the local tool.
+**What it is.** claude-mem is an open-source plugin (Apache-2.0) that gives coding agents a memory of their own sessions. Per its [GitHub README](https://github.com/thedotmack/claude-mem), a second agent runs beside yours and takes notes while it works, and relevant context is injected back into future sessions. It works with Claude Code, Codex, [Grok Build (formerly Cursor)](https://cursor.com), OpenCode and 11 more agents; some can search the memory without their sessions being recorded. Memory lives on your machine in `~/.claude-mem`; cloud sync is opt-in, and a hosted tier (CMEM Pro) and an optional shared TeamBrain workspace exist alongside the local tool.
 
-**How memory gets written.** Automatically — that is the point. Hooks record the session; an AI compresses it; the next session starts with a compact index. You never have to remember to remember.
+**How memory gets written.** Automatically — that is the point. A second agent takes notes while yours works; the next session starts with a short index of what matters, and pulls in the details only when it needs them. You never have to remember to remember.
 
 **Pricing.** Free locally; CMEM Pro is $30/month per its [pricing](https://cmem.ai/pricing); TeamBrain pricing is not published.
 
@@ -53,16 +53,16 @@ OwlMem makes the opposite trade: memory is a hosted service, so every AI app and
 |---|---|---|---|---|
 | What it is | Hosted shared memory for teams | Reference MCP server, runs locally | Local Markdown notes over MCP, plus a cloud | Session-recording plugin for coding agents |
 | Where memory lives | Hosted; Markdown in git, exportable any time | One JSONL file on your machine | Markdown files on your machine; cloud optional | `~/.claude-mem` on your machine; sync opt-in |
-| How it is written | AIs save what matters, on purpose | The model calls tools when prompted | The AI writes notes when asked; plugins add checkpoints | Automatic: hooks record sessions, AI compresses them |
+| How it is written | AIs save what matters, on purpose | The model calls tools when prompted | The AI writes notes when asked; plugins add checkpoints | Automatic: a second agent takes notes during each session |
 | Shared across AI apps | Yes: any MCP client | Partly: apps on one machine sharing one file | Yes: its MCP server serves many clients | Partly: coding agents it supports |
 | Team sharing | Organizations, one identity per AI | No built-in users or permissions | Teams on the paid cloud | Optional TeamBrain workspace |
-| Audit and rollback | Every KB write is a git commit; retired memories restorable | Do it yourself (version the file) | Cloud: file history and snapshots; local: yourself | Not described in their docs |
+| Audit and rollback | Full change history you can roll back and export; retired memories restorable | Do it yourself (version the file) | Cloud: file history and snapshots; local: yourself | Not described in their docs |
 | Secrets vault for AIs | Yes: end-to-end encrypted, approved per use | Not described in their docs | Not described in their docs | Not described in their docs |
 | Price | Free for 2 AIs; from $12/month | Free | Free locally; cloud from $19/month per workspace | Free locally; CMEM Pro $30/month |
 
 ## The real dividing line
 
-It is not features; it is where the memory lives and who can reach it. Local tools keep your memory under your control and on your disk — and stop at the edge of that machine and, mostly, that workflow. A hosted shared memory is reachable from every app, every machine and every teammate, and in return it is a managed service you subscribe to rather than software you run. Neither answer is wrong. Most people who outgrow the local tools do so at a specific moment: a second machine, a second AI app that cannot read the first one's notes, or a second person.
+It is not features; it is where the memory lives and who can reach it. Local tools keep your memory under your control and on your disk — and, unless you deliberately expose them, stop at the edge of that machine and, mostly, that workflow. A hosted shared memory is reachable from every app, every machine and every teammate, and in return it is a managed service you subscribe to rather than software you run. Neither answer is wrong. Most people who outgrow the local tools do so at a specific moment: a second machine, a second AI app that cannot read the first one's notes, or a second person.
 
 ## Decide in three steps
 
