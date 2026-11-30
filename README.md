@@ -1,6 +1,6 @@
 # OwlMem Guides
 
-Tutorials and explainers for [OwlMem](https://owlmem.com): one shared memory, task handoff and an end-to-end encrypted secrets vault for your AI agents — Claude Code, Claude Desktop, ChatGPT, Codex, Cursor, Gemini CLI, Windsurf, VS Code Copilot, Cline and any other app that speaks [MCP](https://modelcontextprotocol.io).
+Tutorials and explainers for [OwlMem](https://owlmem.com): one shared memory, task handoff and an end-to-end encrypted secrets vault for your AI agents — Claude Code, Claude Desktop, ChatGPT, Codex, Grok Build (formerly Cursor), Gemini CLI, Windsurf, VS Code Copilot, Cline and any other app that speaks [MCP](https://modelcontextprotocol.io).
 
 OwlMem connects over MCP at `https://mcp.owlmem.com/mcp` with a normal OAuth sign-in. The quickest setup is one command:
 
@@ -19,7 +19,7 @@ Each folder has its own index.
 | [guides/claude](guides/claude) | Claude Code, Claude Desktop, claude.ai |
 | [guides/openai](guides/openai) | ChatGPT, Codex CLI and IDE, OpenAI Agents SDK |
 | [guides/google](guides/google) | Gemini CLI, Google Antigravity, Gemini Code Assist |
-| [guides/ide](guides/ide) | Cursor, Windsurf, VS Code + GitHub Copilot, Zed, JetBrains |
+| [guides/ide](guides/ide) | Grok Build (formerly Cursor), Windsurf, VS Code + GitHub Copilot, Zed, JetBrains |
 | [guides/coding-agents](guides/coding-agents) | Cline, Roo Code, Kilo Code, Continue, Goose, OpenCode and other coding agents |
 | [guides/frameworks](guides/frameworks) | LangChain / LangGraph, CrewAI, AutoGen, n8n, Claude Agent SDK and other agent frameworks |
 | [guides/chat-apps](guides/chat-apps) | Desktop and self-hosted chat apps with MCP: LibreChat, Open WebUI, LM Studio, Msty, Cherry Studio and more |
