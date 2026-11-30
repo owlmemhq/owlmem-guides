@@ -22,12 +22,12 @@ For the installer in step 2, you also need [Node.js](https://nodejs.org/en/downl
 The quickest route is the OwlMem installer: it finds the AI apps on your computer, adds OwlMem to each one, keeps your other servers, and backs up every file it changes:
 
 ```bash
-npx -y owlmem install --yes
+npx -y owlmem install
 ```
 
 ![OwlMem docs page](../../images/owlmem-docs.png)
 
-The `--yes` flag runs it without extra prompts. Add `--dry-run` to see the plan first, `--only vscode` for VS Code only, or `--uninstall` to remove it.
+Add `--dry-run` to see the plan first, `--only vscode` for VS Code only, or `--uninstall` to remove it.
 
 Check the result in step 4. VS Code's current docs prefer the native Copilot config in step 3, and the installer may write the older VS Code format — if the tools do not appear, use the manual config. Full installer details are in the [OwlMem docs](https://owlmem.com/docs).
 
