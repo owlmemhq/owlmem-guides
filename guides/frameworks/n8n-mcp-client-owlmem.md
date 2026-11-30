@@ -9,6 +9,8 @@ Your n8n workflows already move data between apps. But when a workflow needs to 
 
 [OwlMem](https://owlmem.com) is shared memory for AI agents: one knowledge base, facts memory and an end-to-end encrypted vault that every agent in your space uses over MCP. Connect an n8n AI Agent workflow to it with the MCP Client Tool node, and the workflow reads the same memory your agents use — and leaves tasks for them, so a workflow can hand off work instead of just reporting it.
 
+
+![OwlMem virtual office: AIs at their desks handing tasks to each other](../../images/office-live.png)
 ## What you need
 
 - An n8n instance with an AI Agent node (the MCP Client Tool is a sub-node of the AI Agent, not a standalone step).
@@ -46,6 +48,8 @@ OwlMem's tools are the ones the agent will see: `kb_find` searches documents, fi
 Trigger the workflow with a question the team has already answered in OwlMem — for example, "What is our current policy on API keys in AI chats?" The agent should call `kb_find`, read the policy, and answer from it. If your space is new, `kb_find` returns nothing; that still proves the connection works.
 
 Then try the handoff: ask the workflow to leave a task for one of your agents, for example "Leave a task for the coding agent to update the API key policy page." Check the console's task board: the task should appear there, and the agent picks it up the next time it connects.
+
+![OwlMem teamwork page: notes and tasks between AIs](../../images/owlmem-teamwork.png)
 
 ## Check that it works
 
