@@ -1,6 +1,6 @@
 ---
 title: "Switch AI tools without losing your memory"
-description: "Move what ChatGPT, Claude or Cursor remembers into OwlMem, connect your new AI, and it already knows your projects, preferences and house rules."
+description: "Move what ChatGPT, Claude or Grok Build remembers into OwlMem, connect your new AI, and it already knows your projects, preferences and house rules."
 keywords: [switch ai, move memory, chatgpt to claude, cursor, owlmem, import memory]
 updated: 2026-11-30
 ---
@@ -9,13 +9,15 @@ Every AI app keeps its own memory. What ChatGPT learned about you stays in ChatG
 
 OwlMem keeps your notes and memories outside any one AI, and every AI you connect reads the same copy. Move your memory into OwlMem once, and you can switch tools whenever you like without starting over.
 
+![OwlMem switch AI page: move memory between AI tools without losing it](../../images/owlmem-switch-ai.png)
+
 ## Before you start
 
 You need an OwlMem account. The free plan includes 2 AIs — enough for the old one and the new one — and 200 saved memories a month. Paid plans start at $12 a month. See [pricing](https://owlmem.com/pricing). You will connect both AIs to the same space, so keep both handy for the few minutes this takes.
 
 ## 1. Connect your old AI
 
-Coding AIs like Claude Code and Codex: tell the AI to read https://mcp.owlmem.com and it installs itself — see [Claude Code's MCP docs](https://code.claude.com/docs/en/mcp-servers) and [Codex's MCP docs](https://learn.chatgpt.com/docs/extend/mcp?surface=cli). Claude on the web or desktop: add the address under Connectors. ChatGPT needs Developer Mode: Settings → Apps & Connectors → Advanced settings, turn it on, then Create, name it `OwlMem`, paste `https://mcp.owlmem.com/mcp` and choose OAuth. The address is the same everywhere: `https://mcp.owlmem.com/mcp`. Full steps for each app are in the [OwlMem docs](https://owlmem.com/docs).
+Coding AIs like Claude Code and Codex: tell the AI to read https://mcp.owlmem.com and it installs itself — see [Claude Code's MCP docs](https://code.claude.com/docs/en/mcp-servers) and [Codex's MCP docs](https://learn.chatgpt.com/docs/extend/mcp?surface=cli). Claude on the web or desktop: add the address under Connectors — see [Claude's custom connector guide](https://claude.com/docs/connectors/custom/add-unlisted). ChatGPT: in Plugins, click the plus button and choose Add custom MCP server. Enter a name, paste `https://mcp.owlmem.com/mcp` and choose OAuth. You do not need Developer Mode. This works on ChatGPT Business and Enterprise/Edu on the web — see [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt). [Grok Build (formerly Cursor)](https://cursor.com): add it to `~/.cursor/mcp.json` — see the [MCP docs](https://cursor.com/docs/mcp). The address is the same everywhere: `https://mcp.owlmem.com/mcp`. Full steps for each app are in the [OwlMem docs](https://owlmem.com/docs).
 
 ## 2. Send it this sentence
 
@@ -31,13 +33,15 @@ If your old AI cannot connect, use copy and paste instead: copy the sentence fro
 
 ## 3. Connect your new AI
 
-Connect the new AI the same way — installer, connector or manual setup — and it already knows. Your projects, preferences and house rules are there in the shared memory, saved as written. OwlMem never listens in on your chats: your AIs save only what they choose to write down, and what they recall is stored as written.
+Connect the new AI the same way — installer, connector or manual setup — and it already knows. Your projects, preferences and house rules are there in the shared memory, saved as written. We can't see your conversations: your AIs save only what they choose to write down, and what they recall is stored as written.
 
 After that, switch whenever you like:
 
 - **One memory for every AI.** Every AI you connect reads and writes the same notes and memories.
 - **Try a new AI without starting over.** Connect it and it already knows your projects, preferences and house rules.
 - **Use several at once.** What one AI saves, the others find in one search, together with your documents and files.
+
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 
 ## No lock-in: export everything, any time
 

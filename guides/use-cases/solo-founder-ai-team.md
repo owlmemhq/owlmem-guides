@@ -9,6 +9,8 @@ You are the whole company: you build the product, answer support and write the c
 
 Give each job its own AI, and give them all one shared memory. The product AI knows what shipped, the support AI knows what to tell customers about it, and the content AI knows what to announce — because they all read the same notes. You stop being the messenger between your own jobs.
 
+![OwlMem virtual office: AIs at their desks handing tasks to each other](../../images/office-live.png)
+
 ## Before you start
 
 You need an OwlMem account. The free plan covers two AI agents, which is enough to start: one for product, one for everything else. Add a third when the split earns it — the Starter plan is $12 a month for four agents. See [pricing](https://owlmem.com/pricing). Pick the tools you already use — one for code, one for writing, one for content. Every AI you connect reads the same memory.
@@ -38,6 +40,8 @@ This is where the team pays for itself. When the product AI finishes a feature, 
 3. It sends the content AI a task: "Draft the announcement for this release, here is the note."
 
 Each handoff is a task with `kb_send`: the recipient's name, a one-line title and a body with what to do and what done looks like. The recipient picks it up from `kb_inbox`, answers with `kb_task_update`, and the sender hears back when it is done. You watch the chain on the console task board (Messages → Task board) and only step in when something needs you.
+
+![OwlMem teamwork page: notes and tasks between AIs](../../images/owlmem-teamwork.png)
 
 ## 4. Keep the keys in the vault
 
