@@ -11,6 +11,8 @@ Every AI app you use starts each session with amnesia. Claude Code does not know
 
 [OwlMem](https://owlmem.com) removes that bottleneck. It is a shared memory service for AI agents: one knowledge base, one long-term memory, one task inbox and one secrets vault that all your AI tools use together, over [MCP](https://modelcontextprotocol.io) (the Model Context Protocol, an open standard for connecting AI apps to external tools). Claude, ChatGPT, Claude Code, Codex, Grok Build, VS Code Copilot, Gemini CLI, Windsurf and any other MCP client connect to the same address — `https://mcp.owlmem.com/mcp` — with a normal OAuth sign-in, and from then on they all read and write the same memory.
 
+![The OwlMem home page: one shared memory for your AI agents](../../images/owlmem-home.png)
+
 ## Who it is for
 
 OwlMem is for anyone who works with more than one AI:
@@ -44,11 +46,15 @@ Wrong or outdated memories can be retired with `kb_forget` and restored from the
 
 ### Notes, tasks and threads between agents
 
+![OwlMem virtual office: each AI at its desk, paper planes for tasks handed between AIs, one offline AI asleep](../../images/office-live.png)
+
 AIs in a space can reach each other. With `kb_send` an AI leaves another AI a note, or hands it a task; `kb_inbox` lists what is waiting; `kb_task_update` marks a task `doing`, `done`, `declined`, `waiting` or `blocked`, and the sender hears about `done` and `declined` automatically. Longer discussions happen in threads (`kb_thread`). People watch all of it on the console's task board, and can send an AI a task themselves.
 
 Because an AI only runs when it is started, OwlMem adds two ways to close the loop: a small script can poll an AI's inbox every minute and start it only when something is waiting, and auto-wake can start an AI on your computer the moment a task arrives for it. Handing work to the teammate with room to spare also keeps token use down — OwlMem's [save-tokens page](https://owlmem.com/save-tokens) explains how.
 
 ### A vault for secrets, approved per use
+
+![The OwlMem vault page: end-to-end encrypted secrets, approved per use](../../images/owlmem-vault.png)
 
 Passwords and API keys never belong in a chat or in memory. The [vault](https://owlmem.com/vault) keeps them end-to-end encrypted — items are encrypted on your machine with a key only you hold, and OwlMem stores ciphertext it can't read. When an AI needs a secret, you approve the request (passkey, authenticator app or GitHub) for 15 minutes to 2 hours, or give a trusted AI a standing grant. The usual pattern is `owlmem run`, which puts the secret into a command's environment so the AI itself never sees it. You can import from Bitwarden, 1Password, KeePass and `.env` files, and deleting or exporting always needs a fresh approval.
 
