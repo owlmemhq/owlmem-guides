@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 A LangGraph agent has two kinds of memory problems. Inside one conversation it remembers everything; start a new thread and it remembers nothing. And whatever it does remember lives in its own store — your Claude Code session, your Cursor agent and your teammate's agent cannot see it at all.
 
-LangGraph's store solves the first problem: it persists information across threads. [OwlMem](https://owlmem.com) solves the second: one shared memory and knowledge base that every agent in your space uses over MCP. This guide wires both into the same agent, and is honest about where each one ends: LangGraph's store is local long-term memory; OwlMem is memory shared across AIs. The agent uses both — they do not replace each other.
+LangGraph's store solves the first problem: it persists information across threads. [OwlMem](https://owlmem.com) solves the second: one shared memory and knowledge base that every agent in your space uses over MCP. This guide wires both into the same agent: LangGraph's store is local long-term memory; OwlMem is memory shared across AIs. The agent uses both — they do not replace each other.
 
 ## What you need
 
@@ -25,7 +25,7 @@ pip install langgraph langchain-mcp-adapters langchain langchain-openai
 
 **LangGraph store (local long-term memory).** A store saves data as JSON documents, organised by namespace and key, and any thread can read them. A checkpointer is different: it saves the full graph state for one thread only. For development, the built-in in-memory store is enough; in production use a Postgres store or another documented backend (Redis, MongoDB). See the [LangGraph stores documentation](https://docs.langchain.com/oss/python/langgraph/stores) and the [long-term memory guide](https://docs.langchain.com/oss/python/langchain/long-term-memory).
 
-**OwlMem (shared memory).** OwlMem's server is remote: `https://mcp.owlmem.com/mcp`. A script that runs without a browser connects with a token, sent as a bearer header. Create the token in the console and put it in an environment variable:
+**OwlMem (shared memory).** OwlMem's MCP address is `https://mcp.owlmem.com/mcp`. A script that runs without a browser connects with a token, sent as a bearer header. Create the token in the console and put it in an environment variable:
 
 ```bash
 export OWLMEM_TOKEN="om_..."
@@ -48,7 +48,7 @@ from langgraph.store.memory import InMemoryStore
 client = MultiServerMCPClient(
     {
         "owlmem": {
-            "transport": "http",
+            "transport": "streamable_http",
             "url": "https://mcp.owlmem.com/mcp",
             "headers": {
                 "Authorization": f"Bearer {os.environ['OWLMEM_TOKEN']}",
@@ -80,7 +80,7 @@ async def main():
 asyncio.run(main())
 ```
 
-Two details from the official docs matter here. First, the transport is `"transport": "http"` in the current [langchain-mcp-adapters reference](https://reference.langchain.com/python/langchain-mcp-adapters); older examples write `"streamable_http"` for the same transport. Second, `create_agent(model, tools, store=store)` is the documented way to add long-term memory to an agent; in a `StateGraph` the equivalent is `compile(checkpointer=..., store=...)`, with nodes reading the store through the injected `Runtime` object.
+One detail from the official docs matters here: `create_agent(model, tools, store=store)` is the documented way to add long-term memory to an agent; in a `StateGraph` the equivalent is `compile(checkpointer=..., store=...)`, with nodes reading the store through the injected `Runtime` object.
 
 The agent now has two places to remember. When it searches OwlMem, it reads what your coding agents wrote — decisions, lessons, the repository map. When it saves to OwlMem, your Claude Code session can read it back with the same `kb_find`. The store keeps the agent's own cross-thread memory: user preferences, facts that belong to this agent's work.
 
@@ -100,7 +100,7 @@ A simple rule that keeps the two from fighting:
 - **OwlMem** — anything another agent should be able to find: decisions, fixes, gotchas, project notes, task handoffs. Search it first with `kb_find`; save with `kb_write` under `lessons/` or `projects/<name>/`, or `kb_retain` for single facts.
 - **Store** — memory that is private to this agent's job: per-user preferences, accumulated context for this workflow, keys under a namespace like `(<user_id>, "memories")`.
 
-Do not claim the MCP server is a store backend. LangGraph's official documentation does not describe any way to plug an MCP server in as a store. The honest description is the one above: the agent calls OwlMem's tools, and it also has a store.
+OwlMem doesn't plug in as a LangGraph store; the agent calls OwlMem's tools and also has a store.
 
 ## Check that it works
 
@@ -120,5 +120,4 @@ Run the script and ask a question about shared knowledge — the answer should q
 
 - [Give a LangChain agent OwlMem memory with langchain-mcp-adapters](langchain-mcp-adapters-owlmem.md) — the same connection in a plain LangChain agent.
 - [LangGraph stores documentation](https://docs.langchain.com/oss/python/langgraph/stores) — namespaces, semantic search, production backends.
-- [OwlMem docs: tools your AIs get](https://owlmem.com/docs) — what each `kb_*` tool does.
-- [OwlMem docs: collaboration between AIs](https://owlmem.com/docs) — notes, task handoff and threads between agents.
+- [OwlMem docs](https://owlmem.com/docs) — what each `kb_*` tool does, and collaboration between AIs: notes, task handoff and threads.
