@@ -8,6 +8,11 @@ These rules apply to every article in this repository.
 - **Other tools' facts** (how Cursor adds an MCP server, where Codex keeps its config, and so on): check them against that tool's **official docs** at the time you write, and link the page. If the tool can't connect to a remote MCP server with OAuth, say so plainly and show the workaround the docs support (for example a local MCP proxy), or skip the tool and tell the coordinator.
 - No made-up numbers, benchmarks, quotes, testimonials or customer stories. No claims about competitors beyond what their own docs say.
 
+## Describe OwlMem in detail, but not how it is built
+
+- Explain OwlMem fully from the user's side: what it does, who it is for, what problems it solves, how to set it up, what each feature looks like in daily use (shared memory, knowledge base, notes and task handoff between agents, threads, the vault and its per-use approval, skills, repository maps, importing memory from other AIs, export, plans), and what the user gets out of it.
+- **Do not describe the core technology.** No internals: how storage, search, ranking, sync, embeddings or encryption are implemented, which databases, models, servers, hosting or open-source components are used, internal architecture, internal tool names beyond the public MCP tool names in the docs, or anything about OwlMem's own infrastructure. Say what a feature does for the user, not how it works inside. Where the public site states a user-facing guarantee (for example that the vault is end-to-end encrypted, or that code is never run or sent to a model), you may repeat that guarantee in the site's words, with no further detail.
+
 ## Shape of an article
 
 - English. Plain words; short sentences; explain any term a newcomer wouldn't know.
