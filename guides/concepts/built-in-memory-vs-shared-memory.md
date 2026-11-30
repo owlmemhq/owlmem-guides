@@ -44,6 +44,8 @@ The limits are the same shape for all three:
 
 ## What a shared memory adds
 
+![The OwlMem switch-AI page: move what another AI remembers into OwlMem, and every connected agent reads the same memory](../../images/owlmem-switch-ai.png)
+
 A shared memory — [OwlMem](https://owlmem.com/memory) is the example used here — is one memory that lives outside all the apps, in a service every app connects to over MCP:
 
 - **Every app reads the same memory.** Connect Claude, ChatGPT, Grok Build, Codex and the rest to the same address, and a fact saved by any of them is available to all of them, on any machine.
