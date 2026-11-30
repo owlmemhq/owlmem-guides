@@ -82,6 +82,6 @@ After connecting, ask a second app — one that did not take part in the origina
 ## Next steps
 
 - [What is AI agent memory?](what-is-ai-agent-memory.md) — the full picture, from context windows to shared memory
-- [Can ChatGPT, Claude and Cursor share one memory?](https://owlmem.com/compare) — the comparison page's short answer, with the table
-- [Share memory between Cursor and Claude Code](https://owlmem.com/guides/share-memory-cursor-claude-code) — the two-app setup, step by step
+- [Can ChatGPT, Claude and Grok Build (formerly Cursor) share one memory?](https://owlmem.com/compare) — the comparison page's short answer, with the table
+- [Share memory between Grok Build (formerly Cursor) and Claude Code](https://owlmem.com/guides/share-memory-cursor-claude-code) — the two-app setup, step by step
 - [What is OwlMem?](what-is-owlmem.md) — the shared memory in detail

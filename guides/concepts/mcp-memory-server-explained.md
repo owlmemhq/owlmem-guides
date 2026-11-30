@@ -101,5 +101,5 @@ The second app should repeat the fact from step 3 — for the hosted server, wit
 
 - [What is AI agent memory?](what-is-ai-agent-memory.md) — the concept this server pattern serves
 - [OwlMem vs Basic Memory, claude-mem and the MCP memory server](owlmem-vs-basic-memory-claude-mem.md) — the local options compared in detail
-- [Share memory between Cursor and Claude Code](https://owlmem.com/guides/share-memory-cursor-claude-code) — two apps, one memory, step by step
+- [Share memory between Grok Build (formerly Cursor) and Claude Code](https://owlmem.com/guides/share-memory-cursor-claude-code) — two apps, one memory, step by step
 - [What is OwlMem?](what-is-owlmem.md) — the hosted memory server in full

@@ -36,7 +36,7 @@ OwlMem connects at `https://mcp.owlmem.com/mcp` with a normal OAuth sign-in. The
 The quickest way is the installer. It finds Claude Code on your computer and adds OwlMem for all your projects. You need Node.js 18 or later. Run this in a terminal:
 
 ```sh
-npx -y owlmem install --yes
+npx -y owlmem install
 ```
 
 The installer merges OwlMem into your existing configuration instead of overwriting it, keeps your other MCP servers, and backs up every file it changes. It also adds a short set of working rules to `~/.claude/CLAUDE.md` that tell Claude to search OwlMem before reading code and to save what it learns. Running it again is safe.
