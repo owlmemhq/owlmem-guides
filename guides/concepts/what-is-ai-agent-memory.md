@@ -46,6 +46,8 @@ Short items like facts and preferences are usually kept as individual memories. 
 
 ## Why one shared memory across apps matters
 
+![The OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
+
 Most people do not use one AI. They use a chat app for thinking, an editor for code, a terminal agent for heavy work — and each one's built-in memory is a separate silo. The result is a specific, familiar pain: you become the integration layer, carrying context between windows in your head and in pasted summaries.
 
 A shared memory removes you from that loop:
