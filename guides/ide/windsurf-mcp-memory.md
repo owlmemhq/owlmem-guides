@@ -43,19 +43,19 @@ Skip this step if step 1 worked. You only need one of the two paths.
 
 First, find the config file from inside Windsurf, not by guessing the path. In the Cascade panel, open the MCP menu and choose **Open MCP config file**. Windsurf opens the file it actually reads.
 
-That matters because the path has changed. OwlMem's docs list the classic Windsurf path, `~/.codeium/windsurf/mcp_config.json`. The current Windsurf docs, under the Devin Desktop name, say the file opened by that menu action lives in the Devin config folder: `~/.config/devin/mcp_config.json` on macOS and Linux, or `%AppData%\devin\mcp_config.json` on Windows. Use whichever file the menu opens. Do not copy a path from another editor: [Grok Build (formerly Cursor)](https://cursor.com), for example, uses a different field name, and a copied config will fail without a clear error.
+That matters because the path has changed. The classic Windsurf path was `~/.codeium/windsurf/mcp_config.json`. Under the Devin Desktop name, the file the menu opens lives in the Devin config folder: `~/.config/devin/mcp_config.json` on macOS and Linux, or `%AppData%\devin\mcp_config.json` on Windows — the same paths OwlMem's docs list. Use whichever file the menu opens. Do not copy a path from another editor — each one keeps its config in its own place.
 
 Add the OwlMem entry under `mcpServers`. Keep any servers already listed:
 
 ```json
 {
   "mcpServers": {
-    "owlmem": { "serverUrl": "https://mcp.owlmem.com/mcp" }
+    "owlmem": { "url": "https://mcp.owlmem.com/mcp" }
   }
 }
 ```
 
-For a remote server like OwlMem, Windsurf uses the `serverUrl` field. Save the file. If the file did not exist before, create it with the text above.
+For a remote server like OwlMem, Devin Desktop uses the `url` field (the older `serverUrl` also works) — see the [Cascade MCP docs](https://docs.devin.ai/windsurf/plugins/cascade/mcp). Save the file. If the file did not exist before, create it with the text above.
 
 ## 3. Sign in and name your agent
 
@@ -139,7 +139,7 @@ If both steps work, the setup is done. For a stronger check, save a note with `k
 
 **The vault says "Waiting for approval".** Approve it in the console, under **Vault**, with a passkey, an authenticator code, or GitHub. An approval lasts from 15 minutes to 2 hours. A standing grant lets an agent read vault items without asking each time.
 
-**The config file will not load.** Check the JSON. A missing brace or a trailing comma stops the whole file from loading, often without a clear error. Fix it, save, and restart Windsurf. Also check that you used `serverUrl`, not `url`, and that you edited the file the Cascade menu opened.
+**The config file will not load.** Check the JSON. A missing brace or a trailing comma stops the whole file from loading, often without a clear error. Fix it, save, and restart Windsurf. Also check the remote entry's field name — `url`, or `serverUrl`, which also works — and that you edited the file the Cascade menu opened.
 
 ## Next steps
 
