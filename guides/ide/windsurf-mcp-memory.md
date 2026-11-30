@@ -26,7 +26,7 @@ A note on names: Windsurf is now called Devin Desktop. Your settings carry over,
 Open a terminal and run:
 
 ```sh
-npx -y owlmem install --yes
+npx -y owlmem install
 ```
 
 ![OwlMem docs page](../../images/owlmem-docs.png)
