@@ -21,7 +21,7 @@ You need:
 - An OwlMem account. If you do not have one, sign up at [owlmem.com](https://owlmem.com). Your first space is free.
 - Node.js 18 or later, only if you use the token workaround in step 5 (check with `node --version`).
 
-The direct route below uses sign-in in the browser. No API key is needed. OwlMem's server is at `https://mcp.owlmem.com/mcp`, with standard OAuth 2.1 sign-in and PKCE. You sign in once in the browser and click Allow.
+The direct route below uses sign-in in the browser. No API key is needed. OwlMem's MCP address is `https://mcp.owlmem.com/mcp`. You sign in once in the browser and click Allow.
 
 ![OwlMem docs page](../../images/owlmem-docs.png)
 
