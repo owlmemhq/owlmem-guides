@@ -7,7 +7,7 @@ updated: 2026-11-30
 
 # OwlMem vs Mem0, Zep and Letta: memory you use vs memory you build with
 
-Search for "AI memory" and the same three names come up: Mem0, Zep and Letta. They are good tools — and they solve a different problem from [OwlMem](https://owlmem.com). Mem0, Zep and Letta are memory layers for people *building* an AI product: you integrate them into your own app, and they remember things about *your app's users*. OwlMem is a finished service for people *using* AI tools: you connect Claude, ChatGPT, Cursor and Codex to it, and they share one memory about *your work*.
+Search for "AI memory" and the same three names come up: Mem0, Zep and Letta. They are good tools — and they solve a different problem from [OwlMem](https://owlmem.com). Mem0, Zep and Letta are memory layers for people *building* an AI product: you integrate them into your own app, and they remember things about *your app's users*. OwlMem is a finished service for people *using* AI tools: you connect Claude, ChatGPT, [Grok Build (formerly Cursor)](https://cursor.com) and Codex to it, and they share one memory about *your work*.
 
 This comparison is written from each product's own public documentation, linked throughout, and from OwlMem's [comparison page](https://owlmem.com/compare), which lists its sources per tool. Where the honest answer is "pick the other tool", it says so.
 
@@ -32,7 +32,7 @@ Everything below is detail under that split.
 
 ## Zep
 
-**What it is.** Zep describes itself in its [documentation](https://help.getzep.com/overview) as "the unified context layer for enterprise data": it combines business data, documents and conversations into temporal Context Graphs that agents retrieve from. Old facts are invalidated rather than deleted, so the graph keeps a history of what was true when. Governance is a headline feature — RBAC and ABAC, audit logging — and its open-source framework Graphiti (Apache-2.0) builds the temporal graphs. Zep offers a hosted Context MCP server, so Claude, ChatGPT, Claude Code, Codex and Cursor can retrieve from Zep too.
+**What it is.** Zep describes itself in its [documentation](https://help.getzep.com/overview) as "the unified context layer for enterprise data": it combines business data, documents and conversations into temporal Context Graphs that agents retrieve from. Old facts are invalidated rather than deleted, so the graph keeps a history of what was true when. Governance is a headline feature — RBAC and ABAC, audit logging — and its open-source framework Graphiti (Apache-2.0) builds the temporal graphs. Zep offers a hosted Context MCP server, so Claude, ChatGPT, Claude Code, Codex and Grok Build can retrieve from Zep too.
 
 **Pricing.** A free tier, with paid plans from $125/month per Zep's [pricing page](https://www.getzep.com/pricing) — an enterprise price point for an enterprise-shaped product.
 
@@ -70,7 +70,7 @@ Honesty cuts both ways. OwlMem is not an SDK you embed in your own code. It does
 ## Decide in three steps
 
 1. Write down who the memory is *for*: your product's end users, or you and your team. End users → Mem0, Zep or Letta. You and your team → continue.
-2. Write down which AIs must share it. If the list is "the apps we already use" — Claude, ChatGPT, Cursor, Codex — you need a service they can all connect to, not a library.
+2. Write down which AIs must share it. If the list is "the apps we already use" — Claude, ChatGPT, Grok Build, Codex — you need a service they can all connect to, not a library.
 3. Try the free tier of the one that fits, with one real project, for a week. Memory tools are easy to demo and only prove themselves in daily use.
 
 ## Check that it works
