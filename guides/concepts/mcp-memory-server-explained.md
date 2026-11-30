@@ -13,7 +13,7 @@ This article explains what MCP is, what a memory server does with it, what the s
 
 ## First, what is MCP?
 
-[MCP](https://modelcontextprotocol.io) — the Model Context Protocol — is an open standard for connecting AI apps to external tools and data. Instead of every app inventing its own plugin system, an MCP *client* (Claude, ChatGPT, Cursor, VS Code, Gemini CLI and many others) connects to MCP *servers*, and each server offers a set of *tools* the AI can call: read a file, query a database, search the web — or, in our case, remember something.
+[MCP](https://modelcontextprotocol.io) — the Model Context Protocol — is an open standard for connecting AI apps to external tools and data. Instead of every app inventing its own plugin system, an MCP *client* (Claude, ChatGPT, [Grok Build (formerly Cursor)](https://cursor.com), VS Code, Gemini CLI and many others) connects to MCP *servers*, and each server offers a set of *tools* the AI can call: read a file, query a database, search the web — or, in our case, remember something.
 
 Two connection styles matter here:
 
@@ -44,7 +44,7 @@ It is a genuinely good way to try the idea, and its limits are exactly the limit
 
 A hosted MCP memory server keeps the same tool shape and removes the one-machine limit. Using [OwlMem](https://owlmem.com/docs) as the example:
 
-- **One address, every app.** Clients connect to `https://mcp.owlmem.com/mcp` and sign in with OAuth. The same memory is now in Claude, ChatGPT, Cursor, Claude Code, Codex and every other client you connect — on every machine.
+- **One address, every app.** Clients connect to `https://mcp.owlmem.com/mcp` and sign in with OAuth. The same memory is now in Claude, ChatGPT, Grok Build, Claude Code, Codex and every other client you connect — on every machine.
 - **Identity and teamwork.** Each AI connects under its own name, and people join as members of a space. You can see which AI wrote what, switch an AI off, and set your own team rules for how memory is used.
 - **More than facts.** Alongside short-term facts (`kb_retain`, with current-value keys and expiry dates so changing facts stay true), there is a knowledge base of Markdown pages for longer material, shared file storage, and one search (`kb_find`) across all of it.
 - **History.** Every knowledge-base change is a git commit: auditable, revertible, exportable. Retired memories can be restored from the console.
