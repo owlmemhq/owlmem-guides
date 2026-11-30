@@ -11,6 +11,8 @@ A Microsoft Agent Framework agent that runs alone forgets everything between run
 
 One note before you start: this guide is for Microsoft Agent Framework, not AutoGen. AutoGen is archived and no longer maintained; Microsoft tells new users to start with Agent Framework instead, and offers a [migration guide from AutoGen](https://learn.microsoft.com/en-us/agent-framework/migration-guide/from-autogen/). If you have an old AutoGen setup, migrate it first — the article below is the replacement.
 
+
+![owlmem.com home page: shared memory and teamwork for AI agents](../../images/owlmem-home.png)
 ## What you need
 
 - Python 3.10 or later.
@@ -81,6 +83,8 @@ If the token must change between runs — for example one token per user — use
 ## 4. Run it
 
 Run the script. The agent should call `kb_find`, read the policy page, and answer from it. If your space is new, `kb_find` returns nothing — that still proves the connection works. Then ask it to save a fact with `kb_retain` and check the console: the memory should be there for your other agents to read.
+
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 
 ## Check that it works
 

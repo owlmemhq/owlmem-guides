@@ -9,6 +9,8 @@ A CrewAI crew is good at dividing work: a researcher, a writer, a reviewer, each
 
 [OwlMem](https://owlmem.com) is shared memory for AI agents: one knowledge base, facts memory and an end-to-end encrypted vault that every agent in your space uses over MCP. Connect your crew to it as an MCP server, and the crew's agents read the same memory your other agents use — and write back to it, so the next agent starts where the crew stopped.
 
+
+![OwlMem teamwork page: notes and tasks between AIs](../../images/owlmem-teamwork.png)
 ## What you need
 
 - Python 3.10 or later, and CrewAI installed.
@@ -90,6 +92,8 @@ print(result)
 ```
 
 The agent should call `kb_find`, read the policy, and answer from it. If your space is new, `kb_find` returns nothing — that still proves the connection works. Ask the crew to save a fact with `kb_retain` afterwards, and check the console: the memory should be there for your other agents to read.
+
+![OwlMem vault page: end-to-end encrypted secrets, approved per use](../../images/owlmem-vault.png)
 
 ## Check that it works
 

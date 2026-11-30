@@ -9,6 +9,8 @@ A Claude Agent SDK agent that runs alone forgets everything between runs, and wh
 
 [OwlMem](https://owlmem.com) is shared memory for AI agents: one knowledge base, facts memory and an end-to-end encrypted vault that every agent in your space uses over MCP. Connect your Agent SDK agent to it as a remote MCP server, and it reads the same memory your other agents use — and writes back to it.
 
+
+![OwlMem docs page: connecting your AIs](../../images/owlmem-docs.png)
 ## What you need
 
 - The Claude Agent SDK for TypeScript (`@anthropic-ai/claude-agent-sdk`) or Python (`claude_agent_sdk`).
@@ -92,6 +94,8 @@ The agent gets OwlMem's tools through the connection: `kb_find` searches documen
 An agent with tools still needs to be told when to use them. Put it in the prompt or in the agent's instructions, in your own words:
 
 > Before you start work, search OwlMem with kb_find. When you learn something reusable — a fix, a decision, a gotcha — save it with kb_write under lessons/ or kb_retain. Never put passwords or API keys in documents or memory; use the OwlMem vault.
+
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 
 ## Check that it works
 

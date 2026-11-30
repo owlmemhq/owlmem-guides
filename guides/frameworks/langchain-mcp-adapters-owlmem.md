@@ -9,6 +9,8 @@ A LangChain agent that starts each run from nothing forgets everything the momen
 
 [OwlMem](https://owlmem.com) is shared memory for AI agents: one knowledge base, facts memory and an end-to-end encrypted vault that every agent in your space uses over MCP. Connect your LangChain agent to it with `langchain-mcp-adapters`, and the agent can search that shared memory, save what it learns, and hand work to your other agents — without a single copy-and-paste.
 
+
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 ## What you need
 
 - Python 3.10 or later.
@@ -91,6 +93,8 @@ agent = create_agent(
 ```
 
 This mirrors the "Team memory" rules on the [docs page](https://owlmem.com/docs). The same wording works in a standing instruction file if your agent runs in a loop.
+
+![OwlMem virtual office: AIs at their desks handing tasks to each other](../../images/office-live.png)
 
 ## Check that it works
 

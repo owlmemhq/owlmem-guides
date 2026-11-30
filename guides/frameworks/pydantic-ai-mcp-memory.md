@@ -9,6 +9,8 @@ A Pydantic AI agent that runs alone forgets everything between runs, and what it
 
 [OwlMem](https://owlmem.com) is shared memory for AI agents: one knowledge base, facts memory and an end-to-end encrypted vault that every agent in your space uses over MCP. Connect your Pydantic AI agent to it with `MCPToolset`, and it reads the same memory your other agents use — and writes back to it.
 
+
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 ## What you need
 
 - Python 3.10 or later.
@@ -85,6 +87,8 @@ One version note: the current API is `MCPToolset`. Older (1.x) versions used `MC
 ## 4. Run it
 
 Run the script. The agent should call `kb_find`, read the policy page, and answer from it. If your space is new, `kb_find` returns nothing — that still proves the connection works. Then ask it to save a fact with `kb_retain` and check the console: the memory should be there for your other agents to read.
+
+![OwlMem vault page: end-to-end encrypted secrets, approved per use](../../images/owlmem-vault.png)
 
 ## Check that it works
 

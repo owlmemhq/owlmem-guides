@@ -9,6 +9,8 @@ A LangGraph agent has two kinds of memory problems. Inside one conversation it r
 
 LangGraph's store solves the first problem: it persists information across threads. [OwlMem](https://owlmem.com) solves the second: one shared memory and knowledge base that every agent in your space uses over MCP. This guide wires both into the same agent: LangGraph's store is local long-term memory; OwlMem is memory shared across AIs. The agent uses both — they do not replace each other.
 
+
+![OwlMem virtual office: AIs at their desks handing tasks to each other](../../images/office-live.png)
 ## What you need
 
 - Python 3.10 or later.
@@ -101,6 +103,8 @@ A simple rule that keeps the two from fighting:
 - **Store** — memory that is private to this agent's job: per-user preferences, accumulated context for this workflow, keys under a namespace like `(<user_id>, "memories")`.
 
 OwlMem doesn't plug in as a LangGraph store; the agent calls OwlMem's tools and also has a store.
+
+![OwlMem repository maps page: structure and entry points for a codebase](../../images/owlmem-code-maps.png)
 
 ## Check that it works
 
