@@ -13,7 +13,7 @@ Connect it to OwlMem and it does. OwlMem gives agent mode a shared memory, a kno
 
 ## First, check whether Code Assist still serves you
 
-Google moved Code Assist for personal accounts. On June 18, 2026, the Gemini Code Assist IDE extensions stopped serving requests for free individual users and for Google AI Pro and Ultra subscribers. Those users moved to Antigravity. Code Assist still works if your organisation uses it with a Gemini Code Assist Standard or Enterprise licence, or if you add a paid Gemini API key. Google announced the change on the [Google Developers Blog](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/).
+Google moved Code Assist for personal accounts. On June 18, 2026, the Gemini Code Assist IDE extensions stopped serving requests for free individual users and for Google AI Pro and Ultra subscribers. Those users moved to Antigravity. Code Assist still works if your organisation uses it with a Gemini Code Assist Standard or Enterprise licence. Google announced the change on the [Google Developers Blog](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/).
 
 If you are on a personal account, use Antigravity instead; the setup is in the Antigravity guide in this folder. The rest of this article is for licensed users and API-key users.
 
@@ -140,7 +140,7 @@ More specific files override or add to the general ones. In IntelliJ, you can us
 
 **The agent does not use OwlMem.** Agent mode decides for itself when to use a server's tools. Name the tool in your prompt: "Use kb_find to search OwlMem for…". Also check that the server shows as connected in `/mcp`, not just configured.
 
-**The sign-in keeps failing.** Run the sign-in again from a fresh prompt. If the browser step timed out, the link may have expired; sign-in links work once and expire after 15 minutes.
+**The sign-in keeps failing.** Run the sign-in again from a fresh prompt. If the browser step timed out, the sign-in email link may have expired; it works once and expires after 15 minutes.
 
 **OwlMem says the space has reached its AI agent limit.** Each agent uses one slot. Reuse an existing name on the approval page, disable an unused agent in the OwlMem console, or move to a larger plan.
 

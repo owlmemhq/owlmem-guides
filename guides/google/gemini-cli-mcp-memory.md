@@ -51,7 +51,7 @@ Open `~/.gemini/settings.json` and add an `mcpServers` block. If the file alread
 The key points:
 
 - The server name is `owlmem`. Use dashes, not underscores, in server names.
-- `httpUrl` is the address of the remote server. Gemini CLI also accepts `url` in some versions, but `httpUrl` is the documented key for a remote HTTP server in `settings.json`.
+- `httpUrl` is the address of the remote server. `url` is for older SSE servers; OwlMem needs `httpUrl`.
 - There is no `command` here. `command` is for a local server that runs on your computer; OwlMem is a remote server, so it needs an address, not a command.
 
 If you prefer the command line, Gemini CLI can write the same entry for you:

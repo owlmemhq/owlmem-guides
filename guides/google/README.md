@@ -8,4 +8,4 @@ Gemini CLI, Google Antigravity, Gemini Code Assist and Firebase Studio, all with
 - [Gemini Code Assist agent mode with OwlMem](gemini-code-assist-agent-mode-mcp.md) — Agent mode in VS Code or JetBrains with OwlMem: add the server and share memory.
 - [GEMINI.md vs a shared memory](gemini-md-vs-shared-memory.md) — What goes in your rules files, and what belongs in OwlMem.
 - [Gemini CLI and Claude Code, sharing one memory](gemini-and-claude-share-memory.md) — Connect both tools to the same OwlMem space and hand tasks between them.
-- [Firebase Studio with OwlMem](firebase-studio-mcp-memory.md) — Add OwlMem to Firebase Studio over MCP with a token, and give Gemini in the browser the same memory.
+- [Firebase Studio with OwlMem](firebase-studio-mcp-memory.md) — Add OwlMem to an existing Firebase Studio workspace over MCP with a token (Firebase Studio is sunsetting on March 22, 2027; new workspaces cannot be created).

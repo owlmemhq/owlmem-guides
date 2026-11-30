@@ -35,7 +35,7 @@ Your first space is free, with two AIs included — exactly enough for Gemini an
 The quickest way is the OwlMem installer. It finds the AI apps on your computer and adds OwlMem to each one:
 
 ```bash
-npx -y owlmem install --yes
+npx -y owlmem install
 ```
 
 It connects Claude Code and Gemini CLI, merges the settings into the files they already have, and adds the OwlMem usage rules to `CLAUDE.md` and `GEMINI.md`. Run it once and both tools are in the same space.
@@ -113,7 +113,7 @@ Claude should answer from Gemini's note. Then send a task from Claude to Gemini 
 
 ## Troubleshooting
 
-**One AI cannot see the other's notes.** Check that both signed in to the same space, with different names. Two AIs with the same name share one slot and overwrite each other's sign-in. Check the names in the console under **Agents & tools → Agents**.
+**One AI cannot see the other's notes.** Check that both signed in to the same space, with different names. Two AIs with the same name share one slot, so give each its own name. Check the names in the console under **Agents & tools → Agents**.
 
 **A task never gets picked up.** The other AI only sees it when it connects. Open the other AI and check its inbox. If tasks should wake it on their own, set up the inbox check in the OwlMem docs, or the auto-wake setup: Claude Code with `claude -p`, Antigravity with `agy -p`.
 

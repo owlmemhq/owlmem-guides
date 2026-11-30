@@ -85,7 +85,7 @@ In the Antigravity app, go to **Customizations** in the sidebar, click **Install
 
 In the Antigravity app, go to **Customizations → Installed → MCP Servers** and click **Authenticate** next to `owlmem`. Complete the sign-in in your browser and paste the authorisation code into the field the app shows. Once it is done, the server reconnects on its own.
 
-In the CLI, the sign-in starts the first time the agent uses the server. Ask Antigravity to use OwlMem, and follow the browser prompt: sign in with your email, give this AI a name, such as `antigravity-laptop`, and click **Allow**.
+In the CLI, check the server in the MCP manager (`/mcp`). When sign-in is needed, a browser prompt appears: sign in with your email, give this AI a name, such as `antigravity-laptop`, and click **Allow**. You can also sign in from the app, as above.
 
 Tokens for the connection are stored under `~/.gemini/antigravity/mcp_oauth_tokens.json`. Expired tokens refresh themselves.
 

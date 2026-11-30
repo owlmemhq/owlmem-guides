@@ -35,7 +35,7 @@ Two AIs are free on OwlMem, with no card needed, and every plan includes all fea
 
 ## Step 1: Install Gemini CLI
 
-If you have not installed it yet, install it with npm. You need Node.js 18 or later.
+If you have not installed it yet, install it with npm. You need Node.js 20 or later.
 
 ```bash
 npm install -g @google/gemini-cli
@@ -62,7 +62,7 @@ Gemini CLI copies the extension into `~/.gemini/extensions`. To update it later,
 If you would rather set up every app on your computer at once, run the OwlMem installer instead:
 
 ```bash
-npx -y owlmem install --yes
+npx -y owlmem install
 ```
 
 It finds Gemini CLI and the other AI apps on your computer and adds OwlMem to each one. It also adds the OwlMem usage rules to `GEMINI.md`. The installer is covered in the OwlMem docs.
@@ -119,7 +119,7 @@ It should show the OwlMem extension as installed.
 
 **The extension is installed but `owlmem` does not show in `/mcp`.** MCP servers load when a session starts. Quit Gemini CLI and start a new session, then run `/mcp` again.
 
-**`/mcp auth owlmem` says the sign-in failed.** Run it again. If the browser step timed out, the approval link may have expired; sign-in links work once and expire after 15 minutes, so start the flow again from `/mcp auth owlmem`.
+**`/mcp auth owlmem` says the sign-in failed.** Run it again. If the browser step timed out, the sign-in email link may have expired; it works once and expires after 15 minutes, so start the flow again from `/mcp auth owlmem`.
 
 **OwlMem says the space has reached its AI agent limit.** Each agent — a person plus a name — uses one slot. On the approval page, reuse an existing name for this AI, disable an unused agent in the OwlMem console, or move to a larger plan.
 
