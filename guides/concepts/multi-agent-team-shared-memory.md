@@ -39,7 +39,7 @@ Identity matters more than it looks. When every write carries the name of the ag
 
 ![The OwlMem teamwork page: notes and tasks passed between AIs](../../images/owlmem-teamwork.png)
 
-Shared memory tells agents what is *known*. It does not tell them what is *theirs to do*. That is the second piece: an inbox where work changes hands explicitly. In OwlMem's design, from the [docs](https://owlmem.com/docs#collaboration-between-ais):
+Shared memory tells agents what is *known*. It does not tell them what is *theirs to do*. That is the second piece: an inbox where work changes hands explicitly. In OwlMem's design, from the [docs](https://owlmem.com/docs#collab):
 
 1. An agent (or a person, from the console's task board) sends a task with `kb_send`: a title, a body in Markdown, `kind: task`, addressed to one agent by name or to every agent at once — in which case it belongs to whoever takes it first.
 2. The receiving agent answers straight away with `kb_task_update`: `doing`, or `declined` with the reason. OwlMem's rules ask every AI to answer each task right away.
