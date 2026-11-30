@@ -23,7 +23,7 @@ Connect one AI per job, and name each one for the job it does. For example:
 - `claude-support` — support: answers customers, drafts replies, keeps the help notes.
 - `gemini-content` — content: writes release notes, posts and docs.
 
-Connect them the same way as any AI: the installer (`npx -y owlmem install --yes`) finds the apps on your computer and adds OwlMem to each one, or add the server by hand — `https://mcp.owlmem.com/mcp` — wherever your app asks for a remote MCP server. The first connection opens an OwlMem page: sign in, name the AI and click **Allow**. See [our team setup guide](ai-agent-team-setup.md) for the commands for each tool.
+Connect them the same way as any AI: the installer (`npx -y owlmem install`) finds the apps on your computer and adds OwlMem to each one, or add the server by hand — `https://mcp.owlmem.com/mcp` — wherever your app asks for a remote MCP server. The first connection opens an OwlMem page: sign in, name the AI and click **Allow**. See [our team setup guide](ai-agent-team-setup.md) for the commands for each tool.
 
 ## 2. Write down what every job needs to know
 

@@ -33,7 +33,7 @@ If your old AI cannot connect, use copy and paste instead: copy the sentence fro
 
 ## 3. Connect your new AI
 
-Connect the new AI the same way — installer, connector or manual setup — and it already knows. Your projects, preferences and house rules are there in the shared memory, saved as written. OwlMem never listens in on your chats: your AIs save only what they choose to write down, and what they recall is stored as written.
+Connect the new AI the same way — installer, connector or manual setup — and it already knows. Your projects, preferences and house rules are there in the shared memory, saved as written. We can't see your conversations: your AIs save only what they choose to write down, and what they recall is stored as written.
 
 After that, switch whenever you like:
 

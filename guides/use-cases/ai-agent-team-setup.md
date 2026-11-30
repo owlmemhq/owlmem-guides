@@ -13,14 +13,14 @@ OwlMem gives the whole team one shared memory, one knowledge base and one inbox.
 
 ## Before you start
 
-You need an OwlMem account. Your first space is free and covers two AI agents; a third agent needs the Starter plan ($12 a month) (first payment refundable for 14 days) — see [pricing](https://owlmem.com/pricing). You also need the three tools installed on your computer: Claude Code, Codex and Gemini CLI. The steps below work on macOS, Linux and Windows.
+You need an OwlMem account. Your first space is free and covers two AI agents; a third agent needs the Starter plan ($12 a month, first payment refundable for 14 days) — see [pricing](https://owlmem.com/pricing). You also need the three tools installed on your computer: Claude Code, Codex and Gemini CLI. The steps below work on macOS, Linux and Windows.
 
 ## 1. Connect the three AIs
 
 Run the installer once and it connects all three:
 
 ```sh
-npx -y owlmem install --yes
+npx -y owlmem install
 ```
 
 It needs Node.js 18 or later. It finds the AI apps on your computer and adds OwlMem to each one, merging into existing config files, keeping your other servers and backing up every file it changes. Each app opens the OwlMem approval page the first time it uses the server: sign in with your email, give the AI a name and click Allow. There is no password and no key to copy. For the manual steps for each app, see [Connect your AI to OwlMem](https://owlmem.com/guides/persistent-memory-mcp-clients).
@@ -68,6 +68,6 @@ Ask each AI the same question about something saved in the shared memory — for
 ## Next steps
 
 - [Hand off a task between AI agents](https://owlmem.com/guides/hand-off-task-between-ai-agents) — the full handoff pattern, step by step.
-- [Give Cursor a memory that Claude Code can read too](https://owlmem.com/guides/share-memory-cursor-claude-code) — the same idea for a second coding tool.
+- [Give Grok Build (formerly Cursor) a memory that Claude Code can read too](https://owlmem.com/guides/share-memory-cursor-claude-code) — the same idea for a second coding tool.
 - [AI agents that hand work to each other](https://owlmem.com/teamwork) — how a team ships software with OwlMem.
 - [OwlMem docs](https://owlmem.com/docs) — setup for every app, the full tool list and troubleshooting.
