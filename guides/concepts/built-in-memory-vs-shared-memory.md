@@ -27,7 +27,7 @@ What it does not do: leave ChatGPT. There is no official way for Claude, Grok Bu
 
 ### Claude's memory
 
-Claude has memory in the app — see Anthropic's [support documentation](https://support.claude.com/en/articles/11817273) — and shared Projects on Team and Enterprise plans. For Claude Code, memory takes a different, very practical form, documented at [code.claude.com/docs/en/memory](https://code.claude.com/docs/en/memory): `CLAUDE.md` files you write (per project, per user, or org-wide) plus *auto memory*, notes Claude writes itself from your corrections and preferences, kept per repository. Because `CLAUDE.md` is a plain file in your repo, it is the one built-in that other tools can partially read — anything that opens the file can see it — but Claude's app memory itself stays in Claude.
+Claude has memory in the app — see Anthropic's [support documentation](https://support.claude.com/en/articles/11817273) — and shared Projects on Team and Enterprise plans. In the app, Claude can also search and reference your past conversations. For Claude Code, memory takes a different, very practical form, documented at [code.claude.com/docs/en/memory](https://code.claude.com/docs/en/memory): `CLAUDE.md` files you write (per project, per user, or org-wide) plus *auto memory*, notes Claude writes itself from your corrections and preferences, kept per repository. Because `CLAUDE.md` is a plain file in your repo, it is the one built-in that other tools can partially read — anything that opens the file can see it — but Claude's app memory itself stays in Claude.
 
 ### Grok Build's memory is rules
 
@@ -50,8 +50,8 @@ A shared memory — [OwlMem](https://owlmem.com/memory) is the example used here
 
 - **Every app reads the same memory.** Connect Claude, ChatGPT, Grok Build, Codex and the rest to the same address, and a fact saved by any of them is available to all of them, on any machine.
 - **It belongs to the team.** People are members of one space; each AI has its own identity; what the agents know is visible on a shared task board and in a shared knowledge base, not locked in individual accounts.
-- **It is inspectable.** The knowledge base is Markdown with a git commit per change: readable, diffable, revertible, exportable at any time, and syncable to your own GitHub repository.
-- **It survives switching.** Because the memory is not any app's feature, changing apps changes nothing. And you can start by importing what your built-ins already know — OwlMem's [switch-AI page](https://owlmem.com/switch-ai) covers importing plain text, an OwlMem memories file, or the `memories.json` from a full export.
+- **It is inspectable.** The knowledge base is Markdown with a full change history you can roll back and export at any time: readable by anyone on the team, and syncable to your own GitHub repository.
+- **It survives switching.** Because the memory is not any app's feature, changing apps changes nothing. And you can start by bringing over what your built-ins already know: connect the old AI to OwlMem and have it save what it remembers, one fact per memory — OwlMem's [switch-AI page](https://owlmem.com/switch-ai) describes the flow, including the console sentence under **Agents & tools → Import & export** for an AI that can't connect.
 - **It covers more than facts.** The same connection carries task handoffs between agents, team rules, skills and a secrets vault — the working context around memory, which no built-in offers because no single app sees the whole team.
 
 What it costs: it is one more service to connect (about a minute per app) and, past the free tier for two AIs, a subscription priced per AI agent rather than per person.
@@ -76,7 +76,7 @@ After connecting, ask a second app — one that did not take part in the origina
 ## Troubleshooting
 
 - **ChatGPT won't add the connector** — custom connectors need Developer mode (Settings → Apps & Connectors → Advanced settings), and availability depends on your ChatGPT plan and workspace settings, per OwlMem's [docs](https://owlmem.com/docs).
-- **Claude connectors need an admin** — on Claude Team and Enterprise plans, an admin may need to add the connector for the organization first.
+- **Claude connectors need an admin** — on Claude Team and Enterprise plans, an admin may need to add the connector for the organization first, per OwlMem's [docs](https://owlmem.com/docs).
 - **An app forgot the connection** — if an app was disconnected in the console or unused for 60 days, connect it again the same way.
 
 ## Next steps
