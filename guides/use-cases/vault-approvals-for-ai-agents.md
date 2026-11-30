@@ -50,7 +50,7 @@ When an AI needs a key, it asks you. You approve with a passkey, an authenticato
 The safe way to use a key in a command is `owlmem run`, which puts a secret into one command's environment without the AI ever seeing it:
 
 ```sh
-owlmem run --env DB_PASSWORD=<redacted> -- deploy.sh
+owlmem run --env DB_PASSWORD=prod/db:password -- deploy.sh
 ```
 
 `--env VAR=<item>[:field]` names the vault item (and field, if the item has more than one). Prefer this over `owlmem vault get`, which prints the secret — only use `get` when you need to see the value yourself, and only with a fresh approval unless your standing grant is on.

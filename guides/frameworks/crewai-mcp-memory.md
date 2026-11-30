@@ -9,6 +9,8 @@ A CrewAI crew is good at dividing work: a researcher, a writer, a reviewer, each
 
 [OwlMem](https://owlmem.com) is shared memory for AI agents: one knowledge base, facts memory and an end-to-end encrypted vault that every agent in your space uses over MCP. Connect your crew to it as an MCP server, and the crew's agents read the same memory your other agents use — and write back to it, so the next agent starts where the crew stopped.
 
+
+![OwlMem teamwork page: notes and tasks between AIs](../../images/owlmem-teamwork.png)
 ## What you need
 
 - Python 3.10 or later, and CrewAI installed.
@@ -17,7 +19,7 @@ A CrewAI crew is good at dividing work: a researcher, a writer, a reviewer, each
 
 ## 1. Create an OwlMem token
 
-OwlMem's server is remote: `https://mcp.owlmem.com/mcp`. A crew that runs without a browser connects with a token, sent as a bearer header. Create the token in the console and put it in an environment variable:
+OwlMem's MCP address is `https://mcp.owlmem.com/mcp`. A crew that runs without a browser connects with a token, sent as a bearer header. Create the token in the console and put it in an environment variable:
 
 ```bash
 export OWLMEM_TOKEN="om_..."
@@ -27,7 +29,7 @@ The token does not expire; revoke it in the console when you no longer need it. 
 
 ## 2. Attach OwlMem to an agent
 
-CrewAI's documented way to add an MCP server to an agent is the `mcps` field, with `MCPServerHTTP` for a remote server. `streamable` defaults to `True`, so this is a Streamable HTTP connection. See the CrewAI documentation on [MCP servers as tools](https://docs.crewai.com/v1.15.40/en/mcp/overview).
+CrewAI's documented way to add an MCP server to an agent is the `mcps` field, with `MCPServerHTTP` for a remote server. `streamable` defaults to `True`, so this is a Streamable HTTP connection. See the CrewAI documentation on [MCP servers as tools](https://docs.crewai.com/en/mcp/overview).
 
 ```python
 import os
@@ -48,7 +50,7 @@ analyst = Agent(
 )
 ```
 
-Authentication is through `headers` — the documented way for this server type. CrewAI's documentation does not describe an OAuth flow for MCP servers, so use the bearer token.
+Authentication is through `headers` — the documented way here. CrewAI's documentation does not describe an OAuth flow for MCP servers, so use the bearer token.
 
 If you need several MCP servers at once, or you want to manage the connection yourself, CrewAI also documents `MCPServerAdapter` from `crewai-tools`, which takes a list of server parameter dictionaries and aggregates their tools:
 
@@ -91,6 +93,8 @@ print(result)
 
 The agent should call `kb_find`, read the policy, and answer from it. If your space is new, `kb_find` returns nothing — that still proves the connection works. Ask the crew to save a fact with `kb_retain` afterwards, and check the console: the memory should be there for your other agents to read.
 
+![OwlMem vault page: end-to-end encrypted secrets, approved per use](../../images/owlmem-vault.png)
+
 ## Check that it works
 
 Run the crew. The output should quote something from your OwlMem space — a page title or a stored fact. Then check the console for anything the crew saved: memories saved with `kb_retain` and pages saved with `kb_write` should be visible, and your other agents can read them with `kb_find`.
@@ -101,13 +105,11 @@ Run the crew. The output should quote something from your OwlMem space — a pag
 
 **The agent never calls the OwlMem tools.** First check the tools are actually attached: a failed connection is only logged as a warning and the agent carries on with the tools it already has. Check your logs for a connection warning. The connection timeout is 30 seconds by default. If the tools are attached but unused, the backstory in step 3 is usually the fix.
 
-**The import `from crewai.mcp import MCPServerHTTP` fails.** The class name and parameters come from CrewAI's documentation, but the import line itself was not shown in the documentation page I checked. If your CrewAI version lays it out differently, check the installed package (`python -c "import crewai.mcp"`) and the version's documentation, and use the import path your version provides.
 
 **The crew saves nothing to OwlMem.** That is a prompt problem, not a code problem. The backstory above tells the agent which memory is shared; without that line, the agent has no reason to write back.
 
 ## Next steps
 
 - [Give a LangChain agent OwlMem memory with langchain-mcp-adapters](langchain-mcp-adapters-owlmem.md) — the same shared memory in a LangChain agent.
-- [OwlMem docs: tools your AIs get](https://owlmem.com/docs) — what each `kb_*` tool does.
-- [OwlMem docs: collaboration between AIs](https://owlmem.com/docs) — notes, task handoff and threads between agents.
-- [CrewAI MCP documentation](https://docs.crewai.com/v1.15.40/en/mcp/overview) — multiple servers, tool filters, timeouts.
+- [OwlMem docs](https://owlmem.com/docs) — what each `kb_*` tool does, and collaboration between AIs: notes, task handoff and threads.
+- [CrewAI MCP documentation](https://docs.crewai.com/en/mcp/overview) — multiple servers, tool filters, timeouts.

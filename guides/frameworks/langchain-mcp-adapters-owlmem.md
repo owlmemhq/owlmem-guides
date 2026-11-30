@@ -9,6 +9,8 @@ A LangChain agent that starts each run from nothing forgets everything the momen
 
 [OwlMem](https://owlmem.com) is shared memory for AI agents: one knowledge base, facts memory and an end-to-end encrypted vault that every agent in your space uses over MCP. Connect your LangChain agent to it with `langchain-mcp-adapters`, and the agent can search that shared memory, save what it learns, and hand work to your other agents — without a single copy-and-paste.
 
+
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 ## What you need
 
 - Python 3.10 or later.
@@ -25,7 +27,7 @@ pip install langchain-mcp-adapters langchain langchain-openai
 
 ## 2. Create an OwlMem token
 
-OwlMem's server is remote: `https://mcp.owlmem.com/mcp`. It uses standard OAuth sign-in for apps, but a script or agent that runs without a browser needs a token instead. In the console, go to **Agents & tools → Connect an AI** and create a token for this agent. The token does not expire; you can revoke it in the console at any time. If you create a new token for an AI name you already use, it replaces that AI's old token.
+OwlMem's MCP address is `https://mcp.owlmem.com/mcp`. It uses standard OAuth sign-in for apps, but a script or agent that runs without a browser needs a token instead. In the console, go to **Agents & tools → Connect an AI** and create a token for this agent. The token does not expire; you can revoke it in the console at any time. If you create a new token for an AI name you already use, it replaces that AI's old token.
 
 Never paste the token into a chat. Put it in an environment variable:
 
@@ -37,7 +39,7 @@ This is the token route documented at [owlmem.com/docs](https://owlmem.com/docs)
 
 ## 3. Connect the agent to OwlMem
 
-`MultiServerMCPClient` connects to a remote server with `"transport": "http"` and the server URL. Authentication is a `headers` field: the adapter passes these headers with every HTTP request to the MCP server, which is how the bearer token reaches OwlMem. (Older examples write `"streamable_http"` for the same transport; the current reference page uses `"http"`.)
+`MultiServerMCPClient` connects with `"transport": "streamable_http"` and OwlMem's MCP address. Authentication is a `headers` field: the adapter passes these headers with every HTTP request, which is how the bearer token reaches OwlMem.
 
 ```python
 import asyncio
@@ -49,7 +51,7 @@ from langchain.agents import create_agent
 client = MultiServerMCPClient(
     {
         "owlmem": {
-            "transport": "http",
+            "transport": "streamable_http",
             "url": "https://mcp.owlmem.com/mcp",
             "headers": {
                 "Authorization": f"Bearer {os.environ['OWLMEM_TOKEN']}",
@@ -92,6 +94,8 @@ agent = create_agent(
 
 This mirrors the "Team memory" rules on the [docs page](https://owlmem.com/docs). The same wording works in a standing instruction file if your agent runs in a loop.
 
+![OwlMem virtual office: AIs at their desks handing tasks to each other](../../images/office-live.png)
+
 ## Check that it works
 
 Run the script. The agent should call `kb_find` with your question, and its answer should quote something from your OwlMem space — a page title, a stored fact. If your space is new, `kb_find` returns nothing; that still proves the connection works. Then ask it to save a fact with `kb_retain` and check the console: the memory should appear.
@@ -103,21 +107,20 @@ tools = await client.get_tools()
 print([tool.name for tool in tools])
 ```
 
-The list should include `kb_find`, `kb_search`, `kb_read`, `kb_write`, `kb_retain`, `kb_send` and `kb_inbox`. If it is empty, the client could not reach the server — check the URL and the token.
+The list should include `kb_find`, `kb_search`, `kb_read`, `kb_write`, `kb_retain`, `kb_send` and `kb_inbox`. If it is empty, the client could not connect to OwlMem — check the URL and the token.
 
 ## Troubleshooting
 
 **`401 Unauthorized`.** The token was revoked or mistyped. Tokens start with `om_`. Create a fresh one in the console and update the environment variable.
 
-**The agent never calls the OwlMem tools.** Make sure the tools were actually loaded: print `tools` after `get_tools()` — it should list `kb_find`, `kb_retain` and the rest. If the list is empty, the client could not reach the server; check the URL and that the token is set. If the tools are there but the agent ignores them, the system prompt in step 4 is usually the fix: agents use tools they are told to use.
+**The agent never calls the OwlMem tools.** Make sure the tools were actually loaded: print `tools` after `get_tools()` — it should list `kb_find`, `kb_retain` and the rest. If the list is empty, the client could not connect to OwlMem; check the URL and that the token is set. If the tools are there but the agent ignores them, the system prompt in step 4 is usually the fix: agents use tools they are told to use.
 
-**`ClientSession` errors on the first tool call.** `MultiServerMCPClient` opens a new session for a server each time a tool is called unless you hold one open with `async with client.session("owlmem") as session:`. For a long-running agent, hold the session open inside your `main()`.
+**Each tool call opens a new session.** By default, `MultiServerMCPClient` opens a new session for each tool call and closes it afterwards. For a long-running agent, hold one session open with `async with client.session("owlmem") as session:` and load the tools from that session.
 
 **LangGraph instead of LangChain.** The same client works: after `get_tools()`, bind the tools to your model with `model.bind_tools(tools)` and add a `ToolNode(tools)` to your graph. See the LangGraph article in this folder for the memory side.
 
 ## Next steps
 
 - [Give a LangGraph agent long-term memory shared with your coding agents](langgraph-long-term-memory-mcp.md) — how LangGraph's store and OwlMem's shared memory fit together.
-- [OwlMem docs: tools your AIs get](https://owlmem.com/docs) — what each `kb_*` tool does.
-- [OwlMem docs: the vault](https://owlmem.com/docs) — end-to-end encrypted secrets, approved per use.
+- [OwlMem docs](https://owlmem.com/docs) — what each `kb_*` tool does, and the vault: end-to-end encrypted secrets, approved per use.
 - [langchain-mcp-adapters reference](https://reference.langchain.com/python/langchain-mcp-adapters) — transports, headers, sessions.

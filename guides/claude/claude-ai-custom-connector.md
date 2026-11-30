@@ -7,19 +7,23 @@ updated: 2026-11-30
 
 # Add OwlMem to claude.ai as a custom connector
 
-Claude on the web is fast for thinking, drafting, and talking through a problem. But every chat starts blank. A fact you established yesterday is gone today, and nothing you learn in one chat reaches the next — let alone Claude Code in your terminal or Claude Desktop on your computer. You keep re-explaining yourself.
+Claude on the web is fast for thinking, drafting, and talking through a problem. Claude can remember things now — it can search your past chats and build memory from them (see [Claude's chat search and memory](https://support.claude.com/en/articles/11817273)) — but that memory lives inside your claude.ai account. It does not reach Claude Code in your terminal or any other AI, and a fact saved in one project stays in that project. You keep re-explaining yourself across tools.
 
 A custom connector fixes that. It connects claude.ai to OwlMem, a remote MCP server, so Claude can read and write one shared memory: the same knowledge base and the same facts your other AIs use. Connect it once, and every chat on the web — and on mobile, and in Claude Desktop — can use it.
 
 This guide adds OwlMem as a custom connector on claude.ai, signs in, and checks that it works. It takes about three minutes. You need a Claude account and an OwlMem account, which is free for two AIs.
 
+![OwlMem home page](../../images/owlmem-home.png)
+
 ## What a custom connector is
 
 A custom connector connects Claude to a Model Context Protocol (MCP) server that is not listed in the Connectors Directory. You add the remote server by its URL. Claude then gets the server's tools in your chats, with your say over which tools run and when.
 
-OwlMem's server is at `https://mcp.owlmem.com/mcp`. Through it, Claude gets tools to search the shared knowledge base and memory (`kb_find`, `kb_search`, `kb_recall`), read and write pages (`kb_read`, `kb_write`), store facts (`kb_retain`), and hand tasks to your other AIs (`kb_send`, `kb_inbox`, `kb_task_update`). Searching and reading are unlimited on every plan.
+OwlMem's MCP address is `https://mcp.owlmem.com/mcp`. Through it, Claude gets tools to search the shared knowledge base and memory (`kb_find`, `kb_search`, `kb_recall`), read and write pages (`kb_read`, `kb_write`), store facts (`kb_retain`), and hand tasks to your other AIs (`kb_send`, `kb_inbox`, `kb_task_update`). Searching and reading are unlimited on every plan.
 
 Connectors you add on the web also work in Claude Desktop and the mobile apps, so one setup covers all three.
+
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 
 Custom connectors are available on Free, Pro, Max, Ultra, Team, and Enterprise plans. On the Free plan you can add one custom connector. On Team and Enterprise plans, an Owner adds the connector for the organization, and members then connect with their own account. If your organization does not allow custom connectors, you cannot add one yourself.
 
@@ -27,16 +31,17 @@ Custom connectors are available on Free, Pro, Max, Ultra, Team, and Enterprise p
 
 On an individual plan — Free, Pro, Max, or Ultra — add the connector to your own account:
 
-1. Open **Settings → Connectors** and choose **Add custom connector**. On some layouts the path is **Customize → Connectors → Add → Add custom connector**.
-2. Enter a name, `OwlMem`. Names use lowercase letters, digits, and hyphens.
-3. For the MCP server URL, enter:
+1. Open the [Connectors directory](https://claude.ai/customize/connectors) and click **Add**, then **Add custom connector**.
+2. Enter a name, `OwlMem`, and the MCP server URL:
 
 ```text
 https://mcp.owlmem.com/mcp
 ```
 
-4. For authentication, choose **Sign in now**. Each user signs in through OwlMem's OAuth flow before using the connector. For the OAuth client, keep the recommended option, **Use Claude's published identity**: Claude identifies itself with details Anthropic hosts, and you set nothing up. Only change this if OwlMem's documentation says to.
-5. Click **Connect**.
+Then click **Continue**.
+
+3. On the authentication step, keep the option marked **Detected**, then click **Add**.
+4. Click **Connect**.
 
 Your browser opens the OwlMem approval page. Sign in with your email — a new account gets a free space, and there is no password, you get a sign-in link by email — give this AI a name such as `claude-web`, and click **Allow**.
 
@@ -50,7 +55,7 @@ See [Add a connector that isn't in the directory](https://claude.com/docs/connec
 
 A connector is not active in every chat by default. You turn each connector on or off for a single conversation. Click the **+** button in the message box, find `OwlMem` under **Connectors**, and turn it on for that conversation.
 
-When Claude wants to call a tool, it asks you first. You can set each tool to **Always allow**, **Ask each time**, or **Block** on the connector's page, or turn on Skip approvals for the whole connector. Only click **Always allow** for a server you trust. Turn off connectors you are not using with the toggles in the chat **+** menu.
+When Claude wants to call a tool, it asks you first. You can set each tool to **Always allow**, **Ask each time**, or **Block** on the connector's page. Only click **Always allow** for a server you trust. Turn off connectors you are not using with the toggles in the chat **+** menu.
 
 ## Check that it works
 

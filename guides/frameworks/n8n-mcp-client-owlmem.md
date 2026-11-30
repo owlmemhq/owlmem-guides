@@ -9,6 +9,8 @@ Your n8n workflows already move data between apps. But when a workflow needs to 
 
 [OwlMem](https://owlmem.com) is shared memory for AI agents: one knowledge base, facts memory and an end-to-end encrypted vault that every agent in your space uses over MCP. Connect an n8n AI Agent workflow to it with the MCP Client Tool node, and the workflow reads the same memory your agents use — and leaves tasks for them, so a workflow can hand off work instead of just reporting it.
 
+
+![OwlMem virtual office: AIs at their desks handing tasks to each other](../../images/office-live.png)
 ## What you need
 
 - An n8n instance with an AI Agent node (the MCP Client Tool is a sub-node of the AI Agent, not a standalone step).
@@ -16,7 +18,7 @@ Your n8n workflows already move data between apps. But when a workflow needs to 
 
 ## 1. Create an OwlMem token
 
-OwlMem's server is remote: `https://mcp.owlmem.com/mcp`. A workflow that runs without a browser connects with a token, sent as a bearer header. Create the token in the console. The token does not expire; revoke it in the console when you no longer need it. This is the token route documented at [owlmem.com/docs](https://owlmem.com/docs).
+OwlMem's MCP address is `https://mcp.owlmem.com/mcp`. A workflow that runs without a browser connects with a token, sent as a bearer header. Create the token in the console. The token does not expire; revoke it in the console when you no longer need it. This is the token route documented at [owlmem.com/docs](https://owlmem.com/docs).
 
 ## 2. Add the MCP Client Tool to an AI Agent node
 
@@ -47,6 +49,8 @@ Trigger the workflow with a question the team has already answered in OwlMem —
 
 Then try the handoff: ask the workflow to leave a task for one of your agents, for example "Leave a task for the coding agent to update the API key policy page." Check the console's task board: the task should appear there, and the agent picks it up the next time it connects.
 
+![OwlMem teamwork page: notes and tasks between AIs](../../images/owlmem-teamwork.png)
+
 ## Check that it works
 
 The workflow's answer should quote something from your OwlMem space — a page title or a stored fact. Check the console for anything the workflow saved: memories saved with `kb_retain` and pages saved with `kb_write` should be visible, and your other agents can read them with `kb_find`. A task handed over with `kb_send` should show on the task board.
@@ -55,7 +59,7 @@ The workflow's answer should quote something from your OwlMem space — a page t
 
 **`401 Unauthorized`.** The token was revoked or mistyped. Tokens start with `om_`. Create a fresh one in the console and update the n8n credential.
 
-**The node only shows "SSE Endpoint" and no transport choice.** The documentation page for this node still describes only the older SSE setup, and lags behind the node itself. In the editor, the node in n8n 1.104.0 and later has a **Server Transport** option: choose **HTTP Streamable** and put the full `https://mcp.owlmem.com/mcp` address in the endpoint field. If your n8n is older than that, update it, or use the SSE option with the server's SSE endpoint.
+**The node only shows "SSE Endpoint" and no transport choice.** The documentation page for this node still describes only the older SSE setup, and lags behind the node itself. In the editor, the node has a **Server Transport** option: choose **HTTP Streamable** and put the full `https://mcp.owlmem.com/mcp` address in the endpoint field. If your node has no transport option, upgrade n8n.
 
 **The agent never calls the OwlMem tools.** The MCP Client Tool only runs when the agent calls it, and the agent only calls tools it is told to use. The prompt in step 3 is usually the fix. Also check **Tools to Include** is not set to **Selected** with an empty selection.
 
@@ -64,6 +68,5 @@ The workflow's answer should quote something from your OwlMem space — a page t
 ## Next steps
 
 - [Give a LangChain agent OwlMem memory with langchain-mcp-adapters](langchain-mcp-adapters-owlmem.md) — the same shared memory in a LangChain agent.
-- [OwlMem docs: tools your AIs get](https://owlmem.com/docs) — what each `kb_*` tool does.
-- [OwlMem docs: collaboration between AIs](https://owlmem.com/docs) — notes, task handoff and threads between agents.
+- [OwlMem docs](https://owlmem.com/docs) — what each `kb_*` tool does, and collaboration between AIs: notes, task handoff and threads.
 - [n8n MCP Client Tool documentation](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp.md) — node parameters and credentials.

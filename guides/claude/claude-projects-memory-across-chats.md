@@ -9,26 +9,30 @@ updated: 2026-11-30
 
 Claude Projects are a good idea. You create a project for one area of work, upload its files as project knowledge, write custom instructions once, and every chat inside that project follows them. No more pasting the same brief into every conversation.
 
-But a project is a container, and containers have walls. The knowledge and instructions in one project stay in that project. Start a chat outside it, or create a second project, and Claude knows nothing about the first. A fact you established in one project — a decision, a price, a preference — does not travel. You end up re-explaining yourself in every new chat, just in a tidier box.
+But a project is a container, and containers have walls. The knowledge and instructions in one project stay in that project. Start a chat outside it, or create a second project, and Claude knows nothing about the first. A fact you established in one project — a decision, a price, a preference — does not travel. Claude does remember things on its own — it can search your past chats and build memory from them — but each project keeps its own memory, and that memory never leaves claude.ai. You end up re-explaining yourself in every new project, just in a tidier box.
 
 This guide keeps facts across your projects and chats with OwlMem, a shared memory that Claude reaches through a custom connector. The project keeps its own files and instructions; OwlMem holds the facts that span projects. It assumes you have a Claude account; if you have not connected OwlMem yet, start with [Add OwlMem to claude.ai as a custom connector](claude-ai-custom-connector.md).
 
+![OwlMem home page](../../images/owlmem-home.png)
+
 ## How Projects remember — and where they stop
 
-A Project on claude.ai is a self-contained workspace. It bundles three things: a set of chats, a set of uploaded files called project knowledge, and a set of written rules called project instructions. You create one at [claude.ai/projects](https://claude.ai/projects) with **+ New Project**, give it a name and a description, upload reference documents to its knowledge, and click **Set project instructions** to tell Claude how to work.
+A Project on claude.ai is a self-contained workspace. It bundles three things: a set of chats, a set of uploaded files called project knowledge, and a set of written rules called project instructions. You create one at [claude.ai/projects](https://claude.ai/projects) with **New project**, give it a name and a description, upload reference documents to its knowledge, and click **Set project instructions** to tell Claude how to work. See [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects) in Anthropic's help center. For the full reference, see the help center article on [Projects](https://support.claude.com/en/articles/9519177).
 
 Two things make Projects useful:
 
 - **Instructions apply to every chat in the project.** Write once that Claude should answer in a certain tone, use only the files in the project, or say when it cannot find something, and every new chat inside the project follows them.
 - **Knowledge is available in every chat in the project.** Upload a style guide, a price list, or a codebase note, and Claude can reference it in any conversation there.
 
-And one limit matters for this guide: **chats in the same project do not share context with each other.** If you want Claude to know something in every future chat, add it to the project knowledge or the instructions instead of only mentioning it in one conversation. The same wall stands between projects: what you put in one project is not in another. A new project starts blank, and a chat outside any project starts blank too.
+And one limit matters for this guide: **chats in the same project do not share context with each other.** If you want Claude to know something in every future chat, add it to the project knowledge or the instructions instead of only mentioning it in one conversation. The same wall stands between projects: what you put in one project is not in another. A new project starts with its own empty memory, and a chat outside any project cannot see a project's memory — even though Claude's own account memory may carry a fact across.
 
 That is the gap OwlMem fills. It is not another project. It is one shared memory that sits beside your projects, and Claude can reach it from any chat in any project — as long as the connector is turned on.
 
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
+
 ## Step 1: Connect OwlMem once
 
-Add OwlMem as a custom connector, if you have not already. In **Settings → Connectors**, choose **Add custom connector**, name it `OwlMem`, and paste the URL:
+Add OwlMem as a custom connector, if you have not already. In the [Connectors directory](https://claude.ai/customize/connectors), click **Add**, then **Add custom connector**, name it `OwlMem`, and paste the URL:
 
 ```text
 https://mcp.owlmem.com/mcp

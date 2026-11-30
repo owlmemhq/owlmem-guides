@@ -9,13 +9,17 @@ Local models are private, free to run, and always available — but they live in
 
 [OwlMem](https://owlmem.com) is one shared memory for all your AI agents, reached over MCP (Model Context Protocol, the open standard that lets an app hand tools to a model). The pattern in this guide is simple: run your local model inside a chat app that can host MCP servers, connect that app to OwlMem, and the local model reads and writes the same memory as your cloud agents. A decision your coding assistant records in the morning is recallable by a local model in the afternoon — and the other way round.
 
+![OwlMem switch-AI page: switch AIs without losing memory](../../images/owlmem-switch-ai.png)
+
 ## The pieces, honestly
 
 Three different jobs are involved, and it helps to keep them apart:
 
 - **The model runtime** runs the model. Ollama and llama.cpp's `llama-server` do this. Both support tool calling — Ollama documents it in its [tool calling guide](https://docs.ollama.com/capabilities/tool-calling), and llama.cpp documents OpenAI-style function calling for `llama-server` in its [function calling docs](https://github.com/ggml-org/llama.cpp/blob/master/docs/function-calling.md) — but a runtime alone doesn't connect to MCP servers.
 - **The chat app** is the MCP host: it connects to MCP servers and hands their tools to the model. LM Studio, Open WebUI and Msty Studio all do this, and each can use local models.
-- **OwlMem** is the shared memory itself: a knowledge base of Markdown pages plus short facts an AI can recall by meaning, with notes and task handoff between agents and an end-to-end encrypted vault you approve per use. OwlMem never reads your chats; an AI saves something only when it calls a save tool. See the [OwlMem docs](https://owlmem.com/docs).
+- **OwlMem** is the shared memory itself: a knowledge base of Markdown pages plus short facts an AI can recall by meaning, with notes and task handoff between agents and an end-to-end encrypted vault you approve per use. We can't see your conversations; an AI saves something only when it calls a save tool. See the [OwlMem docs](https://owlmem.com/docs).
+
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 
 So the recipe is: pick a chat app, point it at your local model, add OwlMem as an MCP server, and sign in (or use a token) once. The three setups below are the documented routes.
 
@@ -61,6 +65,8 @@ Whichever route you pick, the OwlMem side is identical: the same server address,
 
 ## What shared memory looks like day to day
 
+![OwlMem virtual office: each AI at its desk, paper planes for tasks handed between AIs](../../images/office-live.png)
+
 - Your cloud coding assistant finishes a refactor and saves the why as a page with `kb_write`. That evening, your local model answers questions about the codebase from that page instead of guessing.
 - You tell the local model a preference once — *Remember in OwlMem that I deploy on Fridays* (`kb_retain`) — and every other connected AI recalls it with `kb_find` in later sessions.
 - A cloud agent hands a research task to the space with `kb_send`; the local model picks it up from its inbox, does the reading offline, and writes the summary back as a page.
@@ -75,16 +81,16 @@ Whichever route you pick, the OwlMem side is identical: the same server address,
 
 - **The model never calls the tools**: tool calling is a model capability, and small models are unreliable at it. Choose a model with documented tool support (Ollama's tools category, or a llama.cpp model family with a native handler), and keep requests to one lookup at a time.
 - **Malformed tool calls**: also a small-model symptom. Try a larger or tool-tuned model before changing any connection settings.
-- **Replies slow down or context overflows**: LM Studio's docs warn that tool-heavy servers can bog down local models. OwlMem's tool list is modest, but a small context window fills fast — prefer models with more room, and ask for one search at a time.
+- **Replies slow down or context overflows**: LM Studio's docs warn that tool-heavy servers can bog down local models. A small context window fills fast — prefer models with more room, and ask for one search at a time.
 - **401 Unauthorized from OwlMem**: with OAuth, redo the sign-in in the chat app; with a token, it was revoked or mistyped. Creating a new token for the same AI name in the OwlMem console replaces the old one at once.
 - **Open WebUI can't reach Ollama in Docker**: use `http://host.docker.internal:11434` for Ollama on the host, per Open WebUI's connection tips.
-- **Sign-in email doesn't arrive**: check spam for mail from `hello@owlmem.com`; links work once and expire after 1 hour.
+- **Sign-in email doesn't arrive**: check spam for mail from `hello@owlmem.com`; links work once and expire after 15 minutes.
 
 ## Next steps
 
 - [LM Studio + OwlMem](./lm-studio-mcp-memory.md) — the full `mcp.json` walkthrough.
 - [Open WebUI + OwlMem](./open-webui-mcp-memory.md) — native MCP, OAuth 2.1 and the mcpo proxy explained.
-- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — connect Claude, Cursor, Gemini CLI and Codex to the same space.
+- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — connect Grok Build (formerly Cursor) and your other MCP clients to the same space.
 - [OwlMem docs](https://owlmem.com/docs) — setup for every app, the full tool list, and the vault.
 
 Sources checked 2026-11-30: [Ollama tool calling docs](https://docs.ollama.com/capabilities/tool-calling), [llama.cpp function calling docs](https://github.com/ggml-org/llama.cpp/blob/master/docs/function-calling.md), [Open WebUI Ollama guide](https://docs.openwebui.com/getting-started/quick-start/connect-a-provider/starting-with-ollama/), [LM Studio MCP docs](https://lmstudio.ai/docs/app/mcp), [OwlMem docs](https://owlmem.com/docs), [OwlMem setup guide](https://mcp.owlmem.com).
