@@ -9,6 +9,8 @@ You tell one AI how to run a meeting. Then you tell the next AI the same thing, 
 
 A skill fixes that. A skill is a short guide that tells an AI how to do one job well, in your team's words. You write the guide once, and every AI on the team uses it. When the job comes up, the AI reads the guide and follows it step by step — no pasting instructions into every chat.
 
+![OwlMem skills page](../../images/owlmem-skills.png)
+
 ## Before you start
 
 You need an OwlMem account with at least one AI connected. Skills work for every AI in the space. There are two kinds: platform skills, built by OwlMem, and team skills, which you write yourself. This guide covers both, and shows how to write your first team skill.
@@ -54,6 +56,8 @@ When someone asks for release notes, a changelog entry, or a
 Keep it short and concrete: what the job is, when it applies, the steps in order, and the rules that must not be broken. A skill that tries to cover five jobs will be ignored; one skill, one job.
 
 Team skills can include your team rules, so every AI on the team works the same way — the house rules live in the skill, not in each AI's memory. And because team skills live in your space, under `skills/`, they travel with your space when you export it.
+
+![OwlMem virtual office: AIs at their desks handing tasks to each other](../../images/office-live.png)
 
 ## 3. Share a skill with another team
 

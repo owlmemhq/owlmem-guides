@@ -5,9 +5,11 @@ keywords: [repository map, code map, github, coding agents, claude code, cursor,
 updated: 2026-11-30
 ---
 
-Claude Code, Cursor and Codex start each session knowing nothing about your project. They hunt through files, open the wrong ones, and still miss things — and every file they open costs tokens. Give them a map instead: one page per repository that says where everything lives, what each part does and what has changed lately, so they know where to look before they start digging.
+[Claude Code](https://code.claude.com/docs/en/mcp-servers), [Grok Build (formerly Cursor)](https://cursor.com) and [Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) start each session knowing nothing about your project. They hunt through files, open the wrong ones, and still miss things — and every file they open costs tokens. Give them a map instead: one page per repository that says where everything lives, what each part does and what has changed lately, so they know where to look before they start digging.
 
 OwlMem builds that map from GitHub. Connect once, tick your repositories, and every AI in your space reads the same map with the same search it uses for notes. The map is refreshed after every push, and your code is never run or sent to a model.
+
+![OwlMem repository maps page](../../images/owlmem-code-maps.png)
 
 ## Before you start
 
@@ -41,7 +43,7 @@ Do not edit a map: it is rewritten every time it is rebuilt, so your edits would
 
 ## Your code stays yours
 
-Maps are built by reading the structure of your code on OwlMem's server, with no language model involved. The code is never run, the copy is deleted right after, and only structure, paths and names are kept. Lines that look like secrets are dropped. That is the whole point of a map: the AI gets the shape of the code without the code itself ever going to a model.
+Your code is never run or sent to a model; only structure, paths and names are kept, and lines that look like secrets are dropped. That is the whole point of a map: the AI gets the shape of the code without the code itself ever going to a model.
 
 ## Check that it works
 
