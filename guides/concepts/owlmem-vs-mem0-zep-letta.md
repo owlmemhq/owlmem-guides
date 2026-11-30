@@ -11,6 +11,8 @@ Search for "AI memory" and the same three names come up: Mem0, Zep and Letta. Th
 
 This comparison is written from each product's own public documentation, linked throughout, and from OwlMem's [comparison page](https://owlmem.com/compare), which lists its sources per tool. Where the honest answer is "pick the other tool", it says so.
 
+![The OwlMem compare page: OwlMem set against other AI memory tools](../../images/owlmem-compare.png)
+
 ## The one question that decides it
 
 **Are you building an AI product, or using AI tools?**
