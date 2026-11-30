@@ -75,7 +75,7 @@ After connecting, ask a second app — one that did not take part in the origina
 
 ## Troubleshooting
 
-- **ChatGPT won't add the connector** — custom connectors need Developer mode (Settings → Apps & Connectors → Advanced settings), and availability depends on your ChatGPT plan and workspace settings, per OwlMem's [docs](https://owlmem.com/docs).
+- **ChatGPT won't add the connector** — custom connectors need Developer mode (Settings → Apps & Connectors → Advanced settings), and availability depends on your ChatGPT plan and workspace settings, per OwlMem's [docs](https://owlmem.com/docs#claude).
 - **Claude connectors need an admin** — on Claude Team and Enterprise plans, an admin may need to add the connector for the organization first, per OwlMem's [docs](https://owlmem.com/docs).
 - **An app forgot the connection** — if an app was disconnected in the console or unused for 60 days, connect it again the same way.
 
