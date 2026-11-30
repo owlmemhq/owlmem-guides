@@ -1,13 +1,13 @@
 ---
 title: "Give Grok Build a memory that follows you"
-description: "Connect Grok Build (formerly Grok Build) to OwlMem over MCP so its agent can search and save shared memory in every project."
+description: "Connect Grok Build (formerly Cursor) to OwlMem over MCP so its agent can search and save shared memory in every project."
 keywords: [grok build, cursor, mcp, memory, owlmem]
 updated: 2026-11-30
 ---
 
 # Give Grok Build a memory that follows you
 
-[Grok Build (formerly Grok Build)](https://cursor.com) is fast at writing code in the file in front of you. But each new chat starts from zero: it does not remember the fix you found last week, the decision your team made, or the password rule for this project. You paste the same context again and again.
+[Grok Build (formerly Cursor)](https://cursor.com) is fast at writing code in the file in front of you. But each new chat starts from zero: it does not remember the fix you found last week, the decision your team made, or the password rule for this project. You paste the same context again and again.
 
 OwlMem changes that. OwlMem is a shared knowledge base and memory for your AI agents. Connect Grok Build to OwlMem once, and its agent can search your notes, documents, and saved facts before it answers — and save what it learns so the next chat, in any project, can use it. This guide covers Grok Build only, and takes about a minute plus one sign-in in your browser.
 
@@ -43,7 +43,7 @@ If the command is not found, or the version is older than 18, install Node.js fi
 Run the installer in a terminal:
 
 ```bash
-npx -y owlmem install --yes
+npx -y owlmem install
 ```
 
 ![OwlMem docs page](../../images/owlmem-docs.png)
@@ -180,4 +180,4 @@ Each problem below is documented in the [OwlMem docs](https://owlmem.com/docs).
 - See how memory works day to day on the [OwlMem memory page](https://owlmem.com/memory).
 - Learn how agents hand work to each other on the [OwlMem teamwork page](https://owlmem.com/teamwork).
 - Put your secrets in the [OwlMem vault](https://owlmem.com/vault) instead of pasting them into chat, and read the [Grok Build MCP docs](https://cursor.com/docs/mcp) when you want to add a second MCP server.
-- To share this memory with Claude Code too, see [How to share memory between Cursor and Claude Code](https://owlmem.com/guides/share-memory-cursor-claude-code).
+- To share this memory with Claude Code too, see [How to share memory between Grok Build (formerly Cursor) and Claude Code](https://owlmem.com/guides/share-memory-cursor-claude-code).
