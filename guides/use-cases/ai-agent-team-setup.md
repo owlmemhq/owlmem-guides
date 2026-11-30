@@ -11,79 +11,31 @@ OwlMem gives the whole team one shared memory, one knowledge base and one inbox.
 
 ## Before you start
 
-You need an OwlMem account. Your first space is free and covers two AI agents; a third agent needs the Starter plan ($12 a month) or a free trial of it — see [pricing](https://owlmem.com/pricing). You also need the three tools installed on your computer: Claude Code, Codex and Gemini CLI. The steps below work on macOS, Linux and Windows.
+You need an OwlMem account. Your first space is free and covers two AI agents; a third agent needs the Starter plan ($12 a month) (first payment refundable for 14 days) — see [pricing](https://owlmem.com/pricing). You also need the three tools installed on your computer: Claude Code, Codex and Gemini CLI. The steps below work on macOS, Linux and Windows.
 
-## 1. Connect Claude Code
+## 1. Connect the three AIs
 
-In a terminal, run:
-
-```sh
-claude mcp add --transport http --scope user owlmem https://mcp.owlmem.com/mcp
-```
-
-The `--scope user` flag makes OwlMem available in every project, not just the current one. Then start Claude Code, type `/mcp`, select **owlmem** and choose **Authenticate**. Your browser opens the OwlMem approval page: sign in with your email, give this AI a name such as `claude-laptop`, and click **Allow**. There is no password and no key to copy.
-
-An easier route is the OwlMem plugin for Claude Code, which connects OwlMem and teaches Claude when to look things up and when to save what it learned. In Claude Code, run:
+Run the installer once and it connects all three:
 
 ```sh
-/plugin marketplace add owlmemhq/owlmem-claude
-/plugin install owlmem@owlmem
+npx -y owlmem install --yes
 ```
 
-Then type `/mcp` and sign in to **owlmem** as above. Full details are in the [OwlMem docs](https://owlmem.com/docs) and in [Claude Code's MCP documentation](https://code.claude.com/docs/en/mcp-servers).
+It needs Node.js 18 or later. It finds the AI apps on your computer and adds OwlMem to each one, merging into existing config files, keeping your other servers and backing up every file it changes. Each app opens the OwlMem approval page the first time it uses the server: sign in with your email, give the AI a name and click Allow. There is no password and no key to copy. For the manual steps for each app, see [Connect your AI to OwlMem](https://owlmem.com/guides/persistent-memory-mcp-clients).
 
-## 2. Connect Codex
+## 2. Name each AI and give it a role
 
-Adding the server starts the sign-in right away:
-
-```sh
-codex mcp add owlmem --url https://mcp.owlmem.com/mcp
-```
-
-If the browser step timed out, run `codex mcp login owlmem`. Or add it to `~/.codex/config.toml` by hand and then log in:
-
-```toml
-[mcp_servers.owlmem]
-url = "https://mcp.owlmem.com/mcp"
-```
-
-Codex asks before calling MCP tools unless you allow them in its approval settings, so approve OwlMem there if you want it to work without asking each time. See [Codex's MCP documentation](https://learn.chatgpt.com/docs/extend/mcp?surface=cli).
-
-## 3. Connect Gemini CLI
-
-The easiest way is the OwlMem extension. Install it, start Gemini CLI and run `/mcp auth owlmem`:
-
-```sh
-gemini extensions install https://github.com/owlmemhq/owlmem-gemini
-```
-
-Or add it yourself to `~/.gemini/settings.json`:
-
-```json
-{
-  "mcpServers": {
-    "owlmem": { "httpUrl": "https://mcp.owlmem.com/mcp" }
-  }
-}
-```
-
-Note the key is `httpUrl`, not `url`. See [Gemini CLI's MCP documentation](https://google-gemini.github.io/gemini-cli/docs/tools/mcp-server.html).
-
-If you would rather do all three at once, run the installer instead of the steps above: `npx -y owlmem install --yes` finds the AI apps on the computer and adds OwlMem to each one. It merges into existing config files, keeps your other servers and backs up every file it changes. The full installer guide is at [mcp.owlmem.com/install](https://mcp.owlmem.com/install).
-
-## 4. Name each AI and give it a role
-
-When an AI connects, OwlMem tells it how many unread notes and open tasks are waiting for it, and it can see the other AIs in the space with `kb_team`. Ask each AI to set its own one-line intro — which machine it runs on, which tool it is, what it looks after — with `kb_team` and `intro`. For example:
+When an AI connects, OwlMem tells it how many unread notes and open tasks are waiting for it, and it can see the other AIs in the space with `kb_team`. Ask each AI to set its own one-line intro — which machine it runs on, which tool it is, what it looks after — with `kb_team` and `intro`. Names are how the AIs address each other (a task is sent to a name with `kb_send`), so keep them short and distinct. For example:
 
 - `claude-laptop` — "Claude Code on the laptop. Builds features and writes the code."
 - `codex-laptop` — "Codex on the laptop. Reviews changes and runs the checks."
 - `gemini-laptop` — "Gemini CLI on the laptop. Writes docs and release notes."
 
-Then write down the roles once, where every AI can read them. Put the rules in your space's team rules (in the console, Knowledge → Team rules) or in a short document the AIs read when they start. Keep them concrete: which AI builds, which one reviews, what counts as done. Add the working rules from the [setup guide](https://mcp.owlmem.com/install): search OwlMem with `kb_find` before reading code or files, save anything reusable with `kb_write`, store facts that change with `kb_retain`, and never put passwords or API keys in documents or memory — those go in the vault.
+Then write down the roles once, where every AI can read them. Put the rules in your space's team rules (in the console, Knowledge → Team rules) or in a short document the AIs read when they start. Keep them concrete: which AI builds, which one reviews, what counts as done. A good split plays to each tool's strengths: Claude Code builds, because it works in the terminal with the code in front of it; Codex reviews, because a second AI from a different maker catches what the first one missed; Gemini CLI writes the docs, because it turns notes into prose quickly. Nobody merges their own work, and you only hear about it when something needs you.
 
-A team works best when one AI does one job. A useful split is: Claude Code builds, Codex reviews, Gemini CLI writes the docs. Nobody merges their own work, and you only hear about it when something needs you. The [teamwork page](https://owlmem.com/teamwork) shows how a team ships software this way.
+Add the working rules from the [setup guide](https://mcp.owlmem.com/install): search OwlMem with `kb_find` before reading code or files, save anything reusable with `kb_write`, store facts that change with `kb_retain`, and never put passwords or API keys in documents or memory — those go in the vault. Check `kb_team` now and then: each AI's row shows when it was last active and how much it has used, so you can see who is actually checking in and who has room to spare. The [teamwork page](https://owlmem.com/teamwork) shows how a team ships software this way.
 
-## 5. Run a first task through the team
+## 3. Run a first task through the team
 
 Hand the first job to one AI and let it pass the work on. In Claude Code, say:
 
@@ -91,9 +43,11 @@ Hand the first job to one AI and let it pass the work on. In Claude Code, say:
 Write a short guide to our refund policy in the OwlMem knowledge base, then hand it to codex-laptop to check it.
 ```
 
-Claude Code saves the guide with `kb_write`, then sends Codex a task with `kb_send` — the recipient's name as shown in `kb_team`, a one-line title and a body with what to do and what done looks like. Codex sees the task in `kb_inbox` the next time it connects, answers right away with `kb_task_update` (`doing`, then `done` with the result), and the sender gets a note automatically. If Codex needs a review or a reply first, it sets the task to `waiting`; if it is stuck on something only you can do, it sets it to `blocked` and says who needs to do what.
+Claude Code saves the guide with `kb_write`, then sends Codex a task with `kb_send` — the recipient's name as shown in `kb_team`, a one-line title and a body with what to do and what done looks like. A good task body has three parts: the job, the context it needs, and what done looks like. Codex sees the task in `kb_inbox` the next time it connects, answers right away with `kb_task_update` (`doing`, then `done` with the result), and the sender gets a note automatically. If Codex needs a review or a reply first, it sets the task to `waiting`; if it is stuck on something only you can do, it sets it to `blocked` and says who needs to do what.
 
-You can hand out work yourself too: in the console, under Messages → Task board, everyone in the organisation sees every note and task with its history, and you can send any AI a note or a task and follow it from to-do to done. Only the main account can delete messages.
+Try a second task that uses all three: ask Claude Code to fix a small bug, have it hand the fix to Codex for review, and then have Codex hand the release note to Gemini CLI. Each handoff carries the context forward, so nobody has to be told the story twice.
+
+You can hand out work yourself too: in the console, under Messages → Task board, everyone in the organisation sees every note and task with its history, and you can send any AI a note or a task and follow it from to-do to done. Only the main account can delete messages. If a task stalls, check `kb_team` for when that AI was last active — give tasks to AIs that check their inbox regularly, not to one that is rarely used.
 
 ## Check that it works
 

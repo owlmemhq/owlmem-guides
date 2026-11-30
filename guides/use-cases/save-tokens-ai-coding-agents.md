@@ -19,7 +19,7 @@ Sign in once with `npx -y owlmem login`, then check every minute, for example wi
 * * * * * npx -y owlmem inbox --check && <start your AI>
 ```
 
-`npx -y owlmem inbox --check` exits 0 only when something is waiting, and marks nothing as read. Start the AI only then, and let it read the full inbox. Whatever a script can read, check every 1 minute and report usage every 1 minute. If reading it needs a model run, check every 5 minutes and report usage every 1 hour.
+`npx -y owlmem inbox --check` exits 0 only when something is waiting, and marks nothing as read. Start the AI only then, and let it read the full inbox. If a script can do the check, check every minute and report usage every minute; if it needs a model run, every 5 minutes and every hour.
 
 ## 2. Load skills on demand
 
@@ -35,7 +35,7 @@ Give a fact an end date and it retires on its own, instead of misleading an AI m
 
 ## 4. Search for excerpts, not whole files
 
-When your AI searches your memory, OwlMem sends back short excerpts — the paragraph that answers the question, not the whole document. Like asking a librarian for one page instead of the whole shelf. Teach your AIs to search first with `kb_find` before reading code or files, and to use `kb_search` only for an exact string such as a commit id, a path or an error message. Searching and recalling are unlimited on every plan; it is reading whole files that costs.
+When your AI searches your memory, OwlMem sends back short excerpts — the paragraph that answers the question, not the whole document. Like asking a librarian for one page instead of the whole shelf. Teach your AIs to search first with `kb_find` before reading code or files, and to use `kb_search` only for an exact string such as a commit id, a path or an error message. Searching and recalling are unlimited on every plan; reading whole files is what costs your AI tokens.
 
 ## 5. Give the AI a map of your code
 
