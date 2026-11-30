@@ -5,6 +5,8 @@ keywords: [codex, claude code, shared memory, mcp, owlmem, handoff]
 updated: 2026-11-30
 ---
 
+# One memory for Codex and Claude Code, side by side
+
 You use Codex for some jobs and Claude Code for others. Each is good at its own thing. But each keeps its own notes: a decision Codex learned on Tuesday is news to Claude Code on Wednesday, and a fix Claude Code found is invisible to Codex. You end up pasting context between them by hand.
 
 [OwlMem](https://owlmem.com) gives them one memory. It is a shared knowledge base and memory for all your AI agents, reached over MCP (Model Context Protocol). Connect both coding agents to the same OwlMem space, and what one saves, the other finds — along with tasks handed between them.
@@ -87,7 +89,7 @@ The two agents share an inbox in OwlMem, so one can hand a job to the other:
 - **One AI does not see the other's memory.** Both must be signed into the same OwlMem space — the same email, the same space. A new space starts empty. Check each one with `kb_team`: both names should be listed.
 - **The server is missing in one of them.** In Claude Code, type `/mcp` and check `owlmem` is listed and authenticated. In Codex, run `codex mcp list`. If one is missing, add it again with the command in step 1 or 2 — the two apps keep separate configs.
 - **The agent does not look anything up.** The rules block in step 3 is what makes the habit stick. Check it is in `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`, and ask the agent directly: "Search OwlMem before answering."
-- **A vault item asks for approval every time.** That is by design: each use of a password or key needs your approval, for 15 minutes to 2 hours at a time. For jobs that run while you are away, turn on the standing grant in the AI's row on the Agents & tools page. Saving, deleting, and exporting vault items always need a fresh approval.
+- **A vault item asks for approval every time.** That is by design: reading a password or key needs your approval, which lasts 15 minutes to 2 hours. New AIs get a standing grant by default, so they can read vault items without asking. For jobs that run while you are away, make sure the standing grant is on in the AI's row on the Agents & tools page. Deleting and exporting vault items always need a fresh approval.
 
 ## Next steps
 

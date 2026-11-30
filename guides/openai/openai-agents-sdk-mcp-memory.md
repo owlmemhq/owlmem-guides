@@ -5,6 +5,8 @@ keywords: [openai agents sdk, mcp, memory, owlmem, python, typescript]
 updated: 2026-11-30
 ---
 
+# Give an OpenAI Agents SDK agent OwlMem as a remote MCP server
+
 An agent built with the OpenAI Agents SDK starts every run blank. It has the tools you give it and the instructions you write — and nothing it learned last time. Give it a database and it still forgets, because the memory is not wired into the agent itself.
 
 [OwlMem](https://owlmem.com) is a shared knowledge base and memory for AI agents, reached over MCP (Model Context Protocol). Point the Agents SDK at OwlMem as a remote MCP server and your agent can search what your other AIs saved, store what it learns, and pick up next time where it stopped.
@@ -65,7 +67,7 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-`MCPServerStreamableHttp` takes the URL and the headers inside `params`, and it is an async context manager: the connection opens on entry and closes on exit. The Python SDK has no built-in OAuth flow, so the `Authorization` header is how you authenticate. You can tune the tools the model sees with `tool_filter`, cache the tool list with `cache_tools_list`, and require approval for sensitive calls with `require_approval` — see the [Python MCP guide](https://openai.github.io/openai-agents-python/mcp/).
+`MCPServerStreamableHttp` takes the URL and the headers inside `params`, and it is an async context manager: the connection opens on entry and closes on exit. The Python SDK has no built-in OAuth flow — the [Python MCP guide](https://openai.github.io/openai-agents-python/mcp/) shows header authentication only — so the `Authorization` header is how you authenticate. You can tune the tools the model sees with `tool_filter`, cache the tool list with `cache_tools_list`, and require approval for sensitive calls with `require_approval`.
 
 ## 2. TypeScript: the same server, the same memory
 
@@ -103,7 +105,7 @@ The TypeScript class takes the URL in `url` and the headers in `requestInit`, th
 
 ## 3. Or let the Responses API call it for you
 
-If your agent runs through the Responses API rather than in your own process, use a hosted MCP tool instead of a local connection. In Python that is `HostedMCPTool`; in TypeScript, `hostedMcpTool`. You give it the server URL and an OAuth access token, and OpenAI calls the server on the model's behalf. This only works for publicly reachable servers — OwlMem qualifies. The trade-off is control: with a local `MCPServerStreamableHttp` you manage the connection, filters, and approvals in your own code; with a hosted tool, the API does.
+If your agent runs through the Responses API rather than in your own process, use a hosted MCP tool instead of a local connection. In Python that is `HostedMCPTool`; in TypeScript, `hostedMcpTool`. You give it the server URL and an access token — the `om_` token from the console — and OpenAI calls the server on the model's behalf. This only works for publicly reachable servers — OwlMem qualifies. The trade-off is control: with a local `MCPServerStreamableHttp` you manage the connection, filters, and approvals in your own code; with a hosted tool, the API does.
 
 ## Check that it works
 

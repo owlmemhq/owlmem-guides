@@ -5,6 +5,8 @@ keywords: [chatgpt, mcp, memory, owlmem, connector]
 updated: 2026-11-30
 ---
 
+# Give ChatGPT a memory it shares with your other AIs
+
 ChatGPT remembers things about you — your projects, your preferences, the way you like answers written. But that memory stays inside ChatGPT. Your coding agents, Claude, and every other AI you use start from zero. When you switch tools, you explain everything again.
 
 [OwlMem](https://owlmem.com) fixes that by giving all your AIs one shared memory. It is a shared knowledge base and memory for your AI agents, reached over MCP (Model Context Protocol, the open standard for connecting AI apps to tools and data). Once ChatGPT is connected to OwlMem, it can look up what your other AIs saved — and what it learns, the others can read too.
@@ -34,7 +36,7 @@ You add custom servers on ChatGPT on the web. You cannot add them on mobile.
 
 ## 2. Add OwlMem from Plugins
 
-OpenAI's current flow adds a custom MCP server directly from **Plugins**. You do not need to turn on Developer Mode first — the current Help Center says so plainly, and ChatGPT shows a risk warning for each server instead. Older guides still describe the Developer Mode path, including OwlMem's own docs page, which is being fixed. Follow OpenAI's current steps:
+OpenAI's current flow adds a custom MCP server directly from **Plugins**. You do not need to turn on Developer Mode first — the current Help Center says so plainly, and ChatGPT shows a risk warning for each server instead. Older guides still describe the Developer Mode path. Follow OpenAI's current steps:
 
 1. Go to **Plugins** in ChatGPT on the web.
 2. Select the plus button, then select **Add custom MCP server**.
@@ -46,7 +48,7 @@ OpenAI's current flow adds a custom MCP server directly from **Plugins**. You do
    ```
 
    (If your server ran on a private network you would pick **Tunnel** and a Secure MCP Tunnel instead. OwlMem is a public server, so paste the URL.)
-5. Configure authentication: choose **OAuth**. OwlMem signs in with OAuth — no API key is needed. The choices ChatGPT offers are **OAuth**, **No authentication**, and **OAuth or no authentication**.
+5. Configure authentication: choose **OAuth**. OwlMem signs in with OAuth — no API key is needed. The choices ChatGPT offers are **OAuth**, **No authentication**, and **OAuth or no authentication** — see OpenAI's [Add custom MCP server](https://developers.openai.com/api/docs/guides/custom-mcp-server) guide.
 6. Review the risk warning and select the **I understand and want to continue** checkbox.
 7. Select **Create as a plugin**, then review the discovered tools and metadata. ChatGPT lists the OwlMem tools it found, such as `kb_find`, `kb_read`, and `kb_retain`.
 8. Install the resulting plugin from your personal plugins before using it in a conversation.
@@ -73,12 +75,14 @@ ChatGPT may ask for confirmation before write or modify actions, depending on th
 2. Open a new conversation, type `@`, pick OwlMem, and ask: "What do you remember about my project Atlas?"
 3. ChatGPT should call OwlMem's tools and answer from the shared memory, not from its own chat history.
 
+On a Pro plan, skip the save in step 1 — Pro can only read and fetch, so just ask ChatGPT to look something up.
+
 If it answers from its own memory instead, name OwlMem in the question: "Search OwlMem and tell me…".
 
 ## Troubleshooting
 
 - **"Add custom MCP server" does not appear.** Your plan or workspace policy does not allow it. Full MCP is for Business and Enterprise/Edu; Pro gets read and fetch only. On a workspace, only admins and owners can create the connection — ask yours.
-- **ChatGPT loses access after a while.** When OAuth is set up without refresh tokens, ChatGPT can lose access after the original sign-in expires. OpenAI's docs say the provider must be set up to issue refresh tokens (the `offline_access` scope). Sign in again from the plugin, and if the problem repeats, check the connection's OAuth settings.
+- **ChatGPT loses access after a while.** When OAuth is set up without refresh tokens, ChatGPT can lose access after the original sign-in expires. OpenAI's docs say the provider must be set up to issue refresh tokens (the `offline_access` scope). Sign in again from the plugin. If the problem repeats, reconnect the plugin — a server unused for 60 days is disconnected and needs reconnecting.
 - **You cannot add a server on your phone.** Custom MCP servers can only be added on ChatGPT web, not on mobile.
 - **ChatGPT does not call OwlMem's tools.** Install the plugin first, then start a new conversation and type `@` to pick it. Tools are picked per message, so mention the plugin again when a follow-up needs new data.
 - **ChatGPT asks before every change.** That is how write actions work: ChatGPT asks for confirmation based on app permissions and the action's context. Review the app's permissions if you want to change when it asks.

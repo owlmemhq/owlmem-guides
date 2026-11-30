@@ -5,6 +5,8 @@ keywords: [agents.md, shared memory, owlmem, codex, claude code, memory]
 updated: 2026-11-30
 ---
 
+# AGENTS.md vs a shared memory: what goes where
+
 Every coding agent needs two kinds of knowledge. It needs to know how to work in this repository: the build command, the test command, the rules that keep it from breaking things. And it needs to know what was decided: why this design, what the customer asked for, what last week's fix taught you.
 
 The mistake is putting both in the same place. An `AGENTS.md` that holds every decision grows into a wall of text no one updates. A shared memory that holds build commands makes the agent search for something that should be one line in the repo. Keep the split clean, and each does its job.
@@ -13,7 +15,7 @@ The mistake is putting both in the same place. An `AGENTS.md` that holds every d
 
 `AGENTS.md` is an open format for the instructions an AI coding agent needs to work in a repository. Think of it as a README for agents: a plain Markdown file at the root of your project. There is no schema and no required section list — the format's only real convention is the filename and the location. Large repositories can add more `AGENTS.md` files in subfolders, and the file nearest to the code being edited takes precedence.
 
-The format started in August 2025 as a convention from Codex, and it is now stewarded by the Agentic AI Foundation under the Linux Foundation. Its home is [agents.md](https://agents.md/). The tools that read it include Codex, [Grok Build (formerly Cursor)](https://cursor.com), Gemini CLI, GitHub Copilot's coding agent, Zed, Aider, Devin, Windsurf, and JetBrains Junie. Claude Code reads `AGENTS.md` when a repository has no `CLAUDE.md`, and you can import it into `CLAUDE.md` with `@AGENTS.md`.
+The format emerged from collaborative efforts across the industry, including OpenAI Codex, Amp, Jules from Google, Cursor, and Factory, and it is now stewarded by the Agentic AI Foundation under the Linux Foundation. Its home is [agents.md](https://agents.md/). The tools that read it include Codex, [Grok Build (formerly Cursor)](https://cursor.com), Gemini CLI, GitHub Copilot's coding agent, Zed, Aider, Devin, Windsurf, and JetBrains Junie. Claude Code reads `AGENTS.md` when a repository has no `CLAUDE.md`, and you can import it into `CLAUDE.md` with `@AGENTS.md`.
 
 ## What a shared memory is
 
@@ -39,7 +41,7 @@ Three rules keep the split clean:
 
 ## 1. Write a short AGENTS.md
 
-Keep it under roughly 300 lines. A minimal one looks like this:
+Keep it short. A minimal one looks like this:
 
 ```markdown
 # Atlas
@@ -98,7 +100,7 @@ The block above is the habit. When an agent fixes something worth remembering, i
 ## Troubleshooting
 
 - **The agent ignores AGENTS.md.** Check that the tool reads it. Codex, Grok Build, and the other tools on the list at [agents.md](https://agents.md/) read it natively. Claude Code reads it when the repo has no `CLAUDE.md`; otherwise import it with `@AGENTS.md` at the top of `CLAUDE.md`.
-- **The file keeps growing.** Move detail out. Keep commands and rules in `AGENTS.md`; move explanations and decisions to OwlMem and link them. If the file passes 300 lines, split it — nested `AGENTS.md` files in subfolders work too.
+- **The file keeps growing.** Move detail out. Keep commands and rules in `AGENTS.md`; move explanations and decisions to OwlMem and link them. If the file keeps growing, split it — nested `AGENTS.md` files in subfolders work too.
 - **The agent cannot find a memory.** Search with `kb_find` and check the fact was saved: ask the agent that learned it what it stored. Memories are saved in the AI's own words, so search by meaning, not by an exact phrase.
 - **Secrets in the file.** Never put passwords or API keys in `AGENTS.md` or in memory. Put them in the OwlMem vault, which is end-to-end encrypted and approved per use. See [OwlMem docs](https://owlmem.com/docs).
 

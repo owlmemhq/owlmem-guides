@@ -5,6 +5,8 @@ keywords: [codex, vscode, cursor, grok build, mcp, memory, owlmem, ide]
 updated: 2026-11-30
 ---
 
+# Use Codex in your editor with the same memory as the terminal
+
 You run Codex in the terminal, and you run it in your editor. But the Codex in your editor does not know what the terminal Codex learned, and neither remembers last week. Each surface starts blank.
 
 It does not have to. Codex keeps one configuration file, `~/.codex/config.toml`, shared between the CLI, the IDE extension, and the desktop app. Set a server up once and it follows you across all three. Connect that file to [OwlMem](https://owlmem.com) — one shared knowledge base and memory for all your AI agents, over MCP (Model Context Protocol) — and every Codex you run reads and writes the same memory.
@@ -48,13 +50,7 @@ Codex also runs inside the ChatGPT desktop app. Open **Settings → MCP servers 
 
 ## 4. Check the server is there
 
-In the editor, open the Codex panel and type:
-
-```text
-/mcp
-```
-
-You should see `owlmem` among the active servers. Codex asks before calling MCP tools unless you allow them in its approval settings.
+In the editor, open the Codex panel and use the gear menu → MCP servers. It lists the servers and their OAuth status — you should see `owlmem` there. (In the terminal, `/mcp` does the same thing.) Codex asks before calling MCP tools unless you allow them in its approval settings.
 
 ## What the editor Codex does with the memory
 
@@ -72,7 +68,7 @@ Then try it the other way round: save a decision in the editor, and ask the term
 
 ## Troubleshooting
 
-- **The extension does not list the server.** Restart the extension or reload the window, then check `/mcp` again. If it is still missing, check `~/.codex/config.toml` for typos — one bad line stops the whole file from loading, in every Codex surface at once.
+- **The extension does not list the server.** Restart the extension or reload the window, then check the gear menu → MCP servers again. If it is still missing, check `~/.codex/config.toml` for typos — one bad line stops the whole file from loading, in every Codex surface at once.
 - **The browser sign-in timed out.** Run `codex mcp login owlmem` in the terminal and try again.
 - **Your editor's marketplace does not list the Codex extension.** The `config.toml` route still works: add OwlMem with the CLI commands above and use Codex in the terminal. The extension reads the same file when you install it.
 - **Codex does not call the tools.** It asks for approval first. Check its approval settings, and ask it directly: "Use OwlMem to look this up."
@@ -83,4 +79,4 @@ Then try it the other way round: save a decision in the editor, and ask the term
 - [Give Codex CLI a memory that lasts between sessions](codex-cli-mcp-memory.md) — the terminal setup this guide builds on.
 - [One memory for Codex and Claude Code](codex-and-claude-code-same-memory.md) — share notes between the two coding agents.
 - [OwlMem docs](https://owlmem.com/docs) — the full setup guide and the list of tools your AIs get.
-- [Codex MCP docs](https://developers.openai.com/learn/docs-mcp) — OpenAI's guide to connecting Codex to MCP servers, in the CLI and the IDE extension.
+- [Codex MCP docs](https://developers.openai.com/codex/mcp) — OpenAI's guide to connecting Codex to MCP servers, in the CLI and the IDE extension.

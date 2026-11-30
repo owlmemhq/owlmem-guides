@@ -5,6 +5,8 @@ keywords: [codex, codex cli, mcp, memory, owlmem]
 updated: 2026-11-30
 ---
 
+# Give Codex CLI a memory that lasts between sessions
+
 Codex is fast in the terminal, but every session starts blank. It does not remember what you decided last week, which files matter, or what you told it to never do again. You re-explain the project each time you open it.
 
 [OwlMem](https://owlmem.com) gives Codex a memory that lasts. It is one shared knowledge base and memory for all your AI agents, reached over MCP (Model Context Protocol). Once Codex is connected, it can search what your other AIs saved before it starts work — and what it learns, it saves for the next session, and for every other AI you use.
@@ -22,7 +24,7 @@ Searching and reading are unlimited on every OwlMem plan. The free plan includes
 
 ## 1. Install Codex CLI
 
-Install it with npm (Node.js 18 or later), Homebrew, or the install script:
+Install it with npm, Homebrew, or the install script:
 
 ```bash
 npm install -g @openai/codex
@@ -108,4 +110,4 @@ Codex asks before calling MCP tools unless you allow them in its approval settin
 - [Codex in VS Code, Grok Build, and the Codex app](codex-ide-extension-memory.md) — the same memory in your editor, from the same config file.
 - [One memory for Codex and Claude Code](codex-and-claude-code-same-memory.md) — share notes between the two coding agents.
 - [OwlMem docs](https://owlmem.com/docs) — the full setup guide and the list of tools your AIs get.
-- [Codex MCP docs](https://developers.openai.com/learn/docs-mcp) — OpenAI's guide to connecting Codex to MCP servers.
+- [Codex MCP docs](https://developers.openai.com/codex/mcp) — OpenAI's guide to connecting Codex to MCP servers.
