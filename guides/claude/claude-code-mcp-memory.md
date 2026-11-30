@@ -1,7 +1,7 @@
 ---
 title: "Give Claude Code a persistent memory with OwlMem"
 description: "Connect Claude Code to OwlMem over MCP so it remembers your project across sessions — setup, sign-in, and checks."
-keywords: [claude code, mcp, memory, owlmem, persistent memory]
+keywords: [claude code, mcp, memory, owlmem, persistent memory, cursor]
 updated: 2026-11-30
 ---
 
@@ -126,5 +126,5 @@ For a fuller test, save a short note with `kb_write` under `lessons/` about a fi
 - [The OwlMem plugin for Claude Code](claude-code-plugin-owlmem.md) — the plugin connects OwlMem and adds a skill that teaches Claude when to look things up and when to write them back.
 - [CLAUDE.md vs a shared memory](claude-md-vs-shared-memory.md) — what belongs in your project instructions and what belongs in OwlMem.
 - [Claude Code subagents that share one memory](claude-code-subagents-shared-memory.md) — run subagents and several sessions against the same memory.
-- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — the same shared memory in Claude Code, Cursor, Gemini CLI, and Codex.
+- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — the same shared memory in Claude Code, [Grok Build](https://cursor.com) (formerly Cursor), Gemini CLI, and Codex.
 - [OwlMem docs](https://owlmem.com/docs) — the full setup guide, the tool list, the vault, and plans.
