@@ -42,6 +42,8 @@ It is a genuinely good way to try the idea, and its limits are exactly the limit
 
 ## What a hosted memory server adds
 
+![The OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
+
 A hosted MCP memory server keeps the same tool shape and removes the one-machine limit. Using [OwlMem](https://owlmem.com/docs) as the example:
 
 - **One address, every app.** Clients connect to `https://mcp.owlmem.com/mcp` and sign in with OAuth. The same memory is now in Claude, ChatGPT, Grok Build, Claude Code, Codex and every other client you connect — on every machine.
@@ -59,6 +61,8 @@ The trade-off is the mirror image of the local server's: a hosted service is man
 - **A team of people and agents** — you need identities, permissions, history and shared rules, which is the hosted end of the scale.
 
 ## Try it
+
+![The OwlMem docs page: setup for each app, the tool list, vault and plans](../../images/owlmem-docs.png)
 
 1. For the local experiment, add the reference server to a client that supports stdio servers (from its README, for Claude Desktop):
 
