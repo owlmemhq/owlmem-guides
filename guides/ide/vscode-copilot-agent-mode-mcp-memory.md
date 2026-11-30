@@ -69,7 +69,7 @@ The native Copilot config uses a top-level `mcpServers` object. For all your wor
 
 Do not put a password, API key, or token in this file — OwlMem signs in with OAuth, so the config needs only the URL. See the [MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) for the file locations and fields.
 
-A note on an older format: OwlMem's own install guide shows `.vscode/mcp.json` with a top-level `servers` object. VS Code now calls that the deprecated Local harness format — new Copilot configs should use the `mcpServers` files above. Use the new format for a new setup.
+A note on an older format: VS Code's older Local harness used `.vscode/mcp.json` with a top-level `servers` object. That format is deprecated and will be removed in February 2027. If you still have one of those files, move its entries into the `mcpServers` files above — and use the new format for a new setup.
 
 ## 4. Sign in to OwlMem
 
