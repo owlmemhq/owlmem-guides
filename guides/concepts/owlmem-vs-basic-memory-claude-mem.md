@@ -11,6 +11,8 @@ The tools in this article share a philosophy [OwlMem](https://owlmem.com) does n
 
 OwlMem makes the opposite trade: memory is a hosted service, so every AI app and every teammate reaches the same memory from anywhere, at the price of a subscription and of not self-hosting. This comparison uses each tool's own documentation, linked throughout, plus OwlMem's [comparison page](https://owlmem.com/compare), which lists its sources per tool.
 
+![The OwlMem compare page: OwlMem set against other AI memory tools](../../images/owlmem-compare.png)
+
 ## The reference MCP memory server
 
 **What it is.** The MCP project's own minimal memory server (`@modelcontextprotocol/server-memory`). Its [README](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) describes a knowledge graph in a local JSONL file: entities, relations and observations (short facts attached to an entity), served by nine tools such as `create_entities`, `add_observations` and `search_nodes`. It runs locally over stdio, is free, MIT-licensed, and needs no sign-in.
