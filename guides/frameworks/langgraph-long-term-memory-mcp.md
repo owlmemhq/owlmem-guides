@@ -5,7 +5,7 @@ keywords: [langgraph, long-term memory, store, mcp, memory, owlmem, agent]
 updated: 2026-11-30
 ---
 
-A LangGraph agent has two kinds of memory problems. Inside one conversation it remembers everything; start a new thread and it remembers nothing. And whatever it does remember lives in its own store — your Claude Code session, your Cursor agent and your teammate's agent cannot see it at all.
+A LangGraph agent has two kinds of memory problems. Inside one conversation it remembers everything; start a new thread and it remembers nothing. And whatever it does remember lives in its own store — your Claude Code session, your [Grok Build (formerly Cursor)](https://cursor.com) agent and your teammate's agent cannot see it at all.
 
 LangGraph's store solves the first problem: it persists information across threads. [OwlMem](https://owlmem.com) solves the second: one shared memory and knowledge base that every agent in your space uses over MCP. This guide wires both into the same agent: LangGraph's store is local long-term memory; OwlMem is memory shared across AIs. The agent uses both — they do not replace each other.
 
