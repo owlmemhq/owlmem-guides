@@ -13,7 +13,7 @@ Read this first: Junie and AI Assistant do not connect in the same way. Junie su
 
 ## Before you start
 
-You need three things: a JetBrains IDE with MCP support ([IntelliJ IDEA 2025.1 or later](https://blog.jetbrains.com/idea/2025/05/intellij-idea-2025-1-model-context-protocol/), or the same AI Assistant in PyCharm, WebStorm, or another JetBrains IDE); Junie runs on the JetBrains AI service, which needs a licence, with a free trial available; and an OwlMem account, which you create when you first sign in — your first space is free.
+You need three things: a JetBrains IDE with MCP support ([IntelliJ IDEA 2025.1 or later](https://blog.jetbrains.com/idea/2025/05/intellij-idea-2025-1-model-context-protocol/), or the same AI Assistant in PyCharm, WebStorm, or another JetBrains IDE); Junie runs on the JetBrains AI service, which needs a licence; and an OwlMem account, which you create when you first sign in — your first space is free.
 
 If you use AI Assistant, you also need Node.js 18 or later, because the bridge runs with `npx`, a tool that ships with Node.js. Get it from [Node.js](https://nodejs.org/en/download) and check it with `node -v`.
 
