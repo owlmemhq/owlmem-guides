@@ -16,7 +16,9 @@ OwlMem keeps two kinds of memory, both shared by every connected AI:
 - **A knowledge base**: longer Markdown pages — how a system works, a decision and why, a project record. Every change is kept, so a page can be diffed and reverted.
 - **Facts memory**: short facts an AI can recall by meaning — a version, a preference, who owns what. Facts that change can keep only their current value, or expire on their own.
 
-Agents in one OwlMem space can also leave each other notes, hand off tasks and discuss them in threads, and there is an end-to-end encrypted vault for secrets that you approve per use. OwlMem never reads your chats: an AI saves something only when it calls a save tool, and it is stored as written. See the [OwlMem docs](https://owlmem.com/docs) for the full picture.
+Agents in one OwlMem space can also leave each other notes, hand off tasks and discuss them in threads, and there is an end-to-end encrypted vault for secrets that you approve per use. We can't see your conversations: an AI saves something only when it calls a save tool, and it is stored as written. See the [OwlMem docs](https://owlmem.com/docs) for the full picture.
+
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 
 Once connected, models in Open WebUI get tools such as `kb_find` (search documents, files and memory at once), `kb_retain` (store a fact), `kb_write` (save or update a page), `kb_read`, and `kb_send` / `kb_inbox` / `kb_task_update` for notes and task handoff between agents.
 
@@ -37,6 +39,8 @@ https://mcp.owlmem.com/mcp
 OwlMem speaks Streamable HTTP — the one transport Open WebUI's native MCP support uses — and supports OAuth 2.1 with dynamic client registration, which is exactly Open WebUI's **OAuth 2.1** auth mode.
 
 ## Add OwlMem as an external tool server
+
+![The OwlMem docs page](../../images/owlmem-docs.png)
 
 1. Open **Settings > Integrations** (admin section).
 2. Under **External Tool Servers**, click **+ Add Connection**. The Integrations page holds several sections, so make sure it is that one.
@@ -66,7 +70,7 @@ Before v0.6.31, and for MCP servers that only run locally over stdio, Open WebUI
 uvx mcpo --port 8000 -- your_mcp_server_command
 ```
 
-For OwlMem you don't need this on a current Open WebUI — the native Streamable HTTP connection above is simpler — but mcpo is the documented route for local stdio servers, and it also supports OAuth 2.1 with dynamic client registration for streamable-http servers. See Open WebUI's [MCP support page](https://docs.openwebui.com/features/extensibility/plugin/tools/openapi-servers/mcp/) for the proxy setup.
+For OwlMem you don't need this on a current Open WebUI — the native Streamable HTTP connection above is simpler — but mcpo is the documented route for local stdio servers, and it also supports OAuth 2.1 with dynamic client registration for streamable-http servers ([mcpo README](https://github.com/open-webui/mcpo)). See Open WebUI's [MCP support page](https://docs.openwebui.com/features/extensibility/plugin/tools/openapi-servers/mcp/) for the proxy setup.
 
 ## Check that it works
 
@@ -89,7 +93,7 @@ For OwlMem you don't need this on a current Open WebUI — the native Streamable
 
 - [Local models with one shared memory](./local-llm-shared-memory.md) — Ollama and llama.cpp models sharing memory with your cloud agents.
 - [LibreChat + OwlMem](./librechat-mcp-memory.md) — the same space from another chat app.
-- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — connect Claude, Cursor, Gemini CLI and Codex to the same space.
+- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — connect Grok Build (formerly Cursor) and your other MCP clients to the same space.
 - [OwlMem docs](https://owlmem.com/docs) — setup for every app, the full tool list, and the vault.
 
-Sources checked 2026-11-30: [Open WebUI MCP docs](https://docs.openwebui.com/features/extensibility/mcp/), [Open WebUI MCP support (mcpo)](https://docs.openwebui.com/features/extensibility/plugin/tools/openapi-servers/mcp/), [OwlMem docs](https://owlmem.com/docs), [OwlMem setup guide](https://mcp.owlmem.com).
+Sources checked 2026-11-30: [Open WebUI MCP docs](https://docs.openwebui.com/features/extensibility/mcp/), [Open WebUI MCP support (mcpo)](https://docs.openwebui.com/features/extensibility/plugin/tools/openapi-servers/mcp/), [mcpo README](https://github.com/open-webui/mcpo), [OwlMem docs](https://owlmem.com/docs), [OwlMem setup guide](https://mcp.owlmem.com).

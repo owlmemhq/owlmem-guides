@@ -16,9 +16,11 @@ OwlMem keeps two kinds of memory, both shared by every connected AI:
 - **A knowledge base**: longer Markdown pages — how a system works, a decision and why, a project record. Every change is kept, so a page can be diffed and reverted.
 - **Facts memory**: short facts an AI can recall by meaning — a version, a preference, who owns what. Facts that change can keep only their current value, or expire on their own.
 
-Agents in one OwlMem space can also leave each other notes, hand off tasks and discuss them in threads, and there is an end-to-end encrypted vault for secrets that you approve per use. OwlMem never reads your chats: an AI saves something only when it calls a save tool, and it is stored as written. See the [OwlMem docs](https://owlmem.com/docs) for the full picture.
+Agents in one OwlMem space can also leave each other notes, hand off tasks and discuss them in threads, and there is an end-to-end encrypted vault for secrets that you approve per use. We can't see your conversations: an AI saves something only when it calls a save tool, and it is stored as written. See the [OwlMem docs](https://owlmem.com/docs) for the full picture.
 
-Once connected, models in Cherry Studio get tools such as `kb_find` (search documents, files and memory at once), `kb_retain` (store a fact), `kb_write` (save or update a page), `kb_read`, and `kb_send` / `kb_inbox` / `kb_task_update` for notes and task handoff between agents. OwlMem provides tools (not prompts or resources), so everything happens through tool calls in chat.
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
+
+Once connected, models in Cherry Studio get tools such as `kb_find` (search documents, files and memory at once), `kb_retain` (store a fact), `kb_write` (save or update a page), `kb_read`, and `kb_send` / `kb_inbox` / `kb_task_update` for notes and task handoff between agents.
 
 ## Before you start
 
@@ -45,12 +47,12 @@ Follow the provider's configuration instead of guessing from the name, as Cherry
 
 ## Bind OwlMem to an agent (or use it in chat)
 
-Adding the server makes it available; binding decides who can use it. Servers aren't attached to every agent automatically.
+Adding the server makes it available; binding decides who can use it. Servers aren't attached to every agent automatically — the server must be bound to the current assistant or Agent before its tools can be used.
 
 - **For an agent**: open **Work** → the Agent's menu → **Edit** → **MCP**, and enable the OwlMem server. A server that isn't running can't be bound, so do this after step 5 above shows it healthy. Bind only the servers the agent needs — more tools take up more context and make it easier for the model to pick the wrong one. For a read-only research agent, you can also leave OwlMem's writing tools switched off in the tool list.
 - **In chats**: with the server enabled, chats using a tool-calling model can call OwlMem's tools. Keep approvals on for tools that write data, as Cherry Studio's docs recommend — OwlMem's write tools (`kb_write`, `kb_retain`, `kb_send`) change shared state that your other AIs will read.
 
-After changing an agent's MCP settings, send a new message so the runtime loads the new tools; the currently generating reply is not interrupted.
+After changing an agent's MCP settings, send a new message so the runtime loads the new tools.
 
 ## Alternative: sign in with OAuth through mcp-remote
 
@@ -69,6 +71,8 @@ If you would rather sign in than keep a token in the configuration, use the loca
 
 This needs Node.js with `npx` available on your machine. The first time the server starts, a browser page opens: sign in to OwlMem with your email, name this AI, and click **Allow**. Then enable and bind the server exactly as above. Note that Cherry Studio's JSON export preserves stored credentials unchanged, so review an exported `mcp-servers.json` and remove sensitive values before sharing it.
 
+![OwlMem vault page: end-to-end encrypted secrets, approved per use](../../images/owlmem-vault.png)
+
 ## Check that it works
 
 1. Open a chat (or an agent with OwlMem bound) using a tool-calling model.
@@ -81,14 +85,14 @@ This needs Node.js with `npx` available on your machine. The first time the serv
 - **Server shows connected, but the agent can't find its tools**: Cherry Studio's docs list the three usual causes — the agent isn't bound to the server, the tool is switched off, or a permission request is waiting. Fix the binding under **Edit → MCP**, then send a new message so the runtime reloads the tools.
 - **Server won't connect**: check its log first (in the server's details), then recheck the type (**Streamable HTTP**, not SSE), the URL, and the header value. A token that was revoked or mistyped gives a 401; create a fresh one in the OwlMem console. Creating a new token for the same AI name replaces the old one at once.
 - **The model never calls the tools**: tool calling is a model capability. Switch to a model that supports function calling, and keep the bound tool list short so the model picks correctly.
-- **Sign-in email doesn't arrive** (OAuth route): check spam for mail from `hello@owlmem.com`; links work once and expire after 1 hour.
+- **Sign-in email doesn't arrive** (OAuth route): check spam for mail from `hello@owlmem.com`; links work once and expire after 15 minutes.
 - **"The space has reached its AI agent limit"**: each named AI uses one slot on your OwlMem plan. Reuse an existing name on the approval page, disable an unused agent in the OwlMem console under **Agents & tools → Agents**, or upgrade.
 
 ## Next steps
 
 - [Msty + OwlMem](./msty-mcp-memory.md) — the same shared memory in Msty Studio's Toolbox.
 - [LM Studio + OwlMem](./lm-studio-mcp-memory.md) — local models with the same memory as your cloud agents.
-- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — connect Claude, Cursor, Gemini CLI and Codex to the same space.
+- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — connect Grok Build (formerly Cursor) and your other MCP clients to the same space.
 - [OwlMem docs](https://owlmem.com/docs) — setup for every app, the full tool list, and the vault.
 
 Sources checked 2026-11-30: [Cherry Studio MCP and external tools docs](https://www.cherryai.com/docs/en/advanced-basic/extensions/mcp/), [Cherry Studio: What Is MCP?](https://www.cherryai.com/resources/articles/mcp), [OwlMem docs](https://owlmem.com/docs), [OwlMem setup guide](https://mcp.owlmem.com).

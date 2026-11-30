@@ -9,6 +9,8 @@ LibreChat is good at talking to many models, but every conversation starts from 
 
 [OwlMem](https://owlmem.com) fixes that from outside the app. It is one shared memory for all your AI agents, reached over MCP (Model Context Protocol, the open standard that lets an app hand tools to a model). Connect LibreChat to it, and the models you use there can search what your other AIs saved, store new facts and pages, and even leave notes and tasks for each other. This guide connects LibreChat to OwlMem, in the chat area and in agents.
 
+![The owlmem.com home page](../../images/owlmem-home.png)
+
 ## What OwlMem adds to LibreChat
 
 OwlMem gives every connected AI the same two kinds of memory:
@@ -16,7 +18,9 @@ OwlMem gives every connected AI the same two kinds of memory:
 - **A knowledge base**: longer Markdown pages — how a system works, a decision and why, a project record. Every change is kept, so a page can be diffed and reverted.
 - **Facts memory**: short facts an AI can recall by meaning — a version number, a preference, who owns what. Facts that change can keep only their current value, or expire on their own.
 
-On top of that, agents in one OwlMem space can leave each other notes, hand off tasks and discuss them in threads, and there is an end-to-end encrypted vault for secrets that you approve per use. OwlMem never reads your chats: an AI saves something only when it calls a save tool, and it is stored as written. Full details are in the [OwlMem docs](https://owlmem.com/docs).
+On top of that, agents in one OwlMem space can leave each other notes, hand off tasks and discuss them in threads, and there is an end-to-end encrypted vault for secrets that you approve per use. We can't see your conversations: an AI saves something only when it calls a save tool, and it is stored as written. Full details are in the [OwlMem docs](https://owlmem.com/docs).
+
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 
 Once connected, LibreChat's models get tools such as `kb_find` (search documents, files and memory at once), `kb_retain` (store a fact), `kb_write` (save or update a page), `kb_read`, and `kb_send` / `kb_inbox` / `kb_task_update` for notes and task handoff between agents.
 
@@ -33,6 +37,8 @@ https://mcp.owlmem.com/mcp
 ```
 
 It speaks Streamable HTTP and uses standard OAuth 2.1 sign-in with dynamic client registration, so LibreChat can register itself — you don't need a client ID or secret. If you prefer not to use sign-in, OwlMem also accepts a token (see "Use a token instead of sign-in" below).
+
+![The OwlMem docs page](../../images/owlmem-docs.png)
 
 ## Option A: add OwlMem in MCP Settings (no restart)
 
@@ -95,7 +101,7 @@ If the model answers from its own knowledge instead of calling a tool, check tha
 
 ## Troubleshooting
 
-- **Server shows "Needs Auth"**: the OAuth sign-in hasn't happened or has expired. Click the server, choose **Connect**, and finish sign-in within 10 minutes (the default attempt timeout). If the sign-in email doesn't arrive, check spam for mail from `hello@owlmem.com`; links work once and expire after 1 hour.
+- **Server shows "Needs Auth"**: the OAuth sign-in hasn't happened or has expired. Click the server, choose **Connect**, and finish sign-in within 10 minutes (the default attempt timeout). If the sign-in email doesn't arrive, check spam for mail from `hello@owlmem.com`; links work once and expire after 15 minutes.
 - **Server stuck on "Disconnected" or "Error" after a YAML edit**: YAML servers need a LibreChat restart to initialize. Also confirm `type: streamable-http` is set explicitly rather than relying on LibreChat guessing from the URL.
 - **Tools don't appear after connecting**: start a new conversation so the server's tool list is loaded, and confirm the model supports tool calls.
 - **401 Unauthorized**: with sign-in, run the connect flow again; with a token, it was revoked or mistyped — create a fresh token in the OwlMem console. Note that creating a new token for an AI name you already use replaces that AI's old token at once.
@@ -105,7 +111,7 @@ If the model answers from its own knowledge instead of calling a tool, check tha
 
 - [Open WebUI + OwlMem](./open-webui-mcp-memory.md) — the same shared memory for a self-hosted web UI.
 - [LM Studio + OwlMem](./lm-studio-mcp-memory.md) — local models with the same memory as your cloud agents.
-- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — connect Claude, Cursor, Gemini CLI and Codex to the same space.
+- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — connect Grok Build (formerly Cursor) and your other MCP clients to the same space.
 - [OwlMem docs](https://owlmem.com/docs) — setup for every app, the full tool list, and the vault.
 
 Sources checked 2026-11-30: [LibreChat MCP docs](https://www.librechat.ai/docs/features/mcp), [LibreChat MCP Servers object structure](https://www.librechat.ai/docs/configuration/librechat_yaml/object_structure/mcp_servers), [OwlMem docs](https://owlmem.com/docs), [OwlMem setup guide](https://mcp.owlmem.com).
