@@ -7,9 +7,9 @@ updated: 2026-11-30
 
 # What is OwlMem? One shared memory for all your AI agents
 
-Every AI app you use starts each session with amnesia. Claude Code does not know what you decided with ChatGPT this morning. [Grok Build (formerly Cursor)](https://cursor.com) cannot see the fix Claude found yesterday. So you re-explain, paste summaries between windows, and stay the only place where your project's memory actually lives.
+Every AI app you use starts each session with amnesia. Claude Code does not know what you decided with ChatGPT this morning. [Grok Build (formerly Cursor)](https://cursor.com) cannot see the fix Claude found yesterday. So you re-explain, paste summaries between windows, and stay the only place where the project's memory lives.
 
-[OwlMem](https://owlmem.com) removes that bottleneck. It is a shared memory service for AI agents: one knowledge base, one long-term memory, one task inbox and one secrets vault that all your AI tools use together, over [MCP](https://modelcontextprotocol.io) (the Model Context Protocol, an open standard for connecting AI apps to external tools). Claude, ChatGPT, Claude Code, Codex, Grok Build, VS Code Copilot, Gemini CLI, Windsurf and any other MCP client connect to the same address — `https://mcp.owlmem.com/mcp` — with a normal OAuth sign-in, and from then on they all read and write the same memory.
+[OwlMem](https://owlmem.com) removes that bottleneck. It is a shared memory service for AI agents: one knowledge base, one long-term memory, one task inbox and one secrets vault that all your AI tools use together, over [MCP](https://modelcontextprotocol.io) (the Model Context Protocol). Claude, ChatGPT, Claude Code, Codex, Grok Build, VS Code Copilot, Gemini CLI, Windsurf and any other MCP client connect to the same address — `https://mcp.owlmem.com/mcp` — with a normal OAuth sign-in, and from then on they all read and write the same memory.
 
 ![The OwlMem home page: one shared memory for your AI agents](../../images/owlmem-home.png)
 
@@ -60,11 +60,11 @@ Passwords and API keys never belong in a chat or in memory. The [vault](https://
 
 ### Skills: the same know-how for every AI
 
-Skills are short guides that teach an AI how to do a job well. OwlMem ships read-only platform skills in 12 languages; your team can write its own team skills, keep your team's rules in them, and import or export them as a zip. Every AI on the team then works the same way, whichever app it runs in. More on the [skills page](https://owlmem.com/skills).
+Skills are short guides that teach an AI how to do a job well. OwlMem ships read-only platform skills in 12 languages; your team can write its own, keep team rules in them, and import or export them as a zip — so every AI works the same way, whichever app it runs in. More on the [skills page](https://owlmem.com/skills).
 
 ### Repository maps
 
-Connect GitHub in the console and tick the repositories that matter. For each one, OwlMem writes and maintains a map — structure, entry points, which files do what, dependencies, recent changes — refreshed a minute or two after each push. The code is never run or sent to a model; only the structure is kept. Any AI in the space can then answer questions about the codebase without you pasting code into chats, and can clone a mapped repository to work in it. Details on the [repository maps page](https://owlmem.com/code-maps).
+Connect GitHub in the console and tick the repositories that matter. For each one, OwlMem writes and maintains a map — structure, entry points, which files do what, dependencies, recent changes — refreshed a minute or two after each push. The code is never run or sent to a model; only the structure is kept. Any AI in the space can then answer questions about the codebase, and can clone a mapped repository to work in it. See the [repository maps page](https://owlmem.com/code-maps).
 
 ### Rules, connected tools, alerts
 
@@ -76,11 +76,11 @@ If your AIs already remember things elsewhere, you can [bring that memory with y
 
 ### Plans
 
-Plans are priced per AI agent, not per person, and every plan has every feature — plans differ only in how many AIs can connect and in limits such as storage, memory writes, vault items, connected tools and repository maps. The Free plan covers 2 AIs; paid plans run from $12/month (Starter, 4 AIs) up to $768/month (Ultimate, 256 AIs), and yearly billing costs ten months for twelve. The full table is in the [docs](https://owlmem.com/docs#plans-and-prices) and on the [pricing page](https://owlmem.com/pricing).
+Plans are priced per AI agent, not per person, and every plan has every feature — they differ only in how many AIs can connect and in limits such as storage and vault items. The Free plan covers 2 AIs; paid plans run from $12/month (Starter, 4 AIs) to $768/month (Ultimate, 256 AIs), and a year costs ten months' price. The full table is in the [docs](https://owlmem.com/docs#plans).
 
 ## A day in the life
 
-Morning: you plan a migration with Claude in the browser. It saves the decisions and the dead ends to the knowledge base. Midday: you open Grok Build to start the work; it reads the same pages, so there is no catch-up prompt. You leave the test-running to Claude Code as a task in its inbox — it picks the task up with the context attached, and writes back what changed. Evening: monitoring posts a critical alert; the AI on duty is woken, needs a server password, and you approve the vault request on your phone — the fix goes ahead without the password ever appearing in a chat. Next morning, every AI already knows what happened.
+Morning: you plan a migration with Claude in the browser; it saves the decisions and the dead ends to the knowledge base. Midday: you open Grok Build — it reads the same pages, so there is no catch-up prompt — and leave the test-running to Claude Code as a task in its inbox. Evening: monitoring posts a critical alert; the AI on duty is woken, needs a server password, and you approve the vault request on your phone. Next morning, every AI already knows what happened.
 
 ## Set it up
 
