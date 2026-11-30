@@ -36,9 +36,9 @@ The MCP project publishes a reference memory server (`@modelcontextprotocol/serv
 
 - It keeps a **knowledge graph in a local file**: entities (people, projects, things), relations between them, and observations — short facts attached to an entity.
 - It offers **nine tools**, including `create_entities`, `add_observations`, `search_nodes` and `read_graph`.
-- It runs on your own machine — over stdio by default, and it can also run as an HTTP server — is free and MIT-licensed, and needs no sign-in.
+- It runs on your own machine — stdio by default, with an optional local HTTP mode — is free and open source, and needs no sign-in.
 
-It is a genuinely good way to try the idea, and its limits are exactly the limits of "local and minimal": the graph lives in one file, search is by matching strings, and there are no users, no permissions and no history beyond what you arrange yourself by versioning the file. Run it as an HTTP server and other machines can reach it too — but anyone who can reach it can read and write the whole graph, because access control is yours to arrange.
+It is a genuinely good way to try the idea, and its limits are exactly the limits of "local and minimal": the graph lives in one file, search is by matching strings, and there is no built-in sign-in, users or permissions, and no history beyond what you arrange yourself by versioning the file. Run it in HTTP mode and other machines can reach it too — access control is yours to arrange.
 
 ## What a hosted memory server adds
 
@@ -95,7 +95,7 @@ The second app should repeat the fact from step 3 — for the hosted server, wit
 
 - **The reference server "forgot" everything after an update** — its own README warns about this: by default the graph file sits inside the server's install folder, which package tools can delete when updating. Set `MEMORY_FILE_PATH` to a path you own, as the README describes.
 - **A hosted server asks an app to log in again** — in OwlMem, that happens if the app was disconnected in the console or unused for 60 days; connect it again the same way (see the [docs](https://owlmem.com/docs)).
-- **A client can't do the OAuth sign-in** — some tools can't. OwlMem's documented fallback is a token from the console sent as a bearer header, or bridging a stdio-only client with `mcp-remote`; both are covered in the [docs](https://owlmem.com/docs#using-a-token-instead).
+- **A client can't do the OAuth sign-in** — some tools can't. OwlMem's documented fallback is a token from the console sent as a bearer header, or bridging a stdio-only client with `mcp-remote`; both are covered in the [docs](https://owlmem.com/docs#tokens).
 
 ## Next steps
 
