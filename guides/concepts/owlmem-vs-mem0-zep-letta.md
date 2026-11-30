@@ -40,13 +40,13 @@ Everything below is detail under that split.
 
 **Choose Zep if** you need an enterprise context layer: business data and conversations merged into a governed temporal knowledge graph, with access control and compliance options, maintained by your engineering team.
 
-**Choose OwlMem if** you want a lightweight shared memory and knowledge base for your team's AI agents — priced per AI agent, set up in a minute over MCP, with no graph infrastructure to govern because there is no graph project to run.
+**Choose OwlMem if** you want a lightweight shared memory and knowledge base for your team's AI agents — priced per AI agent, set up in a minute over MCP, and nothing extra to run or govern — the memory is simply there for your AIs to use.
 
 ## Letta
 
 **What it is.** Letta is a framework for building stateful agents (it began as MemGPT). In Letta, the agent itself manages its memory: per its [docs](https://docs.letta.com/concepts/shared-memory), each agent has its own git-backed memory files (MemFS), and cloud-hosted agents can share git-backed memory repositories owned by your organization. Letta is open source (Apache-2.0) and self-hostable, with a cloud offering on top. Its hosted MCP support is for creating and messaging Letta agents — it is a platform for agents you build with Letta, not a memory service for other vendors' apps.
 
-**Pricing.** A free tier, with paid plans from $20/month per Letta's pricing in its docs.
+**Pricing.** A free tier, with paid plans from $20/month — see [Letta's pricing](https://docs.letta.com/letta-code/pricing).
 
 **Choose Letta if** you are building long-running, stateful agents that edit and rewrite their own memory, and you want an open-source framework you can self-host.
 
