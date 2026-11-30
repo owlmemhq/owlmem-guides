@@ -16,13 +16,15 @@ OwlMem keeps two kinds of memory, both shared by every connected AI:
 - **A knowledge base**: longer Markdown pages — how a system works, a decision and why, a project record. Every change is kept, so a page can be diffed and reverted.
 - **Facts memory**: short facts an AI can recall by meaning — a version, a preference, who owns what. Facts that change can keep only their current value, or expire on their own.
 
-Agents in one OwlMem space can also leave each other notes, hand off tasks and discuss them in threads, and there is an end-to-end encrypted vault for secrets that you approve per use. OwlMem never reads your chats: an AI saves something only when it calls a save tool, and it is stored as written. See the [OwlMem docs](https://owlmem.com/docs) for the full picture.
+Agents in one OwlMem space can also leave each other notes, hand off tasks and discuss them in threads, and there is an end-to-end encrypted vault for secrets that you approve per use. We can't see your conversations: an AI saves something only when it calls a save tool, and it is stored as written. See the [OwlMem docs](https://owlmem.com/docs) for the full picture.
+
+![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 
 Once connected, models in Msty get tools such as `kb_find` (search documents, files and memory at once), `kb_retain` (store a fact), `kb_write` (save or update a page), `kb_read`, and `kb_send` / `kb_inbox` / `kb_task_update` for notes and task handoff between agents.
 
 ## Before you start
 
-- **Msty Studio** (the current desktop app, 3.x). The older Msty App v1.x has no MCP support, per Msty's own docs — if you are on v1.x, move to Msty Studio first. These steps follow the [Msty Studio 3.x docs](https://docs.msty.ai/studio/v3/toolbox/tools); the browser app remains on 2.x, so check the version selector in the docs if your menus differ.
+- **Msty Studio** (the current desktop app, 3.x). The older Msty App v1.x has no MCP support ([Msty's own comparison table](https://docs.msty.app/getting-started/onboarding) lists MCP as Studio-only) — if you are on v1.x, move to Msty Studio first. These steps follow the [Msty Studio 3.x docs](https://docs.msty.ai/studio/v3/toolbox/tools); check the version selector in the docs if your menus differ.
 - **An OwlMem account.** Your first space is free, and sign-in is by email link — there is no password. Msty's HTTP connection form supports both OAuth and a bearer token, so you can either sign in or paste a token (created in the OwlMem console under **Agents & tools → Connect an AI**; tokens start with `om_`).
 - **A model that supports tool calling.** Msty's docs are explicit: a successful connection does not guarantee every request will use a tool — the model chooses from the tools made available to it.
 
@@ -57,6 +59,8 @@ A connected server does nothing until a conversation can use it. Msty groups ser
 
 Toolsets can also be assigned to personas and projects for repeated use. Msty's docs suggest creating a small toolset per task rather than enabling every connected server — for memory work, one `Memory` toolset is usually all you need.
 
+![OwlMem teamwork page: notes and tasks between AIs](../../images/owlmem-teamwork.png)
+
 ## Alternative: the STDIO bridge
 
 If you prefer to sign in through a local bridge instead of Msty's HTTP form, choose **STDIO / JSON** in step 3 and paste a command-based configuration that runs `mcp-remote`, the bridge OwlMem's [setup guide](https://mcp.owlmem.com) documents for stdio-style clients:
@@ -86,7 +90,7 @@ The command and its dependencies must be available on the desktop — here, Node
 - **Test tool fails**: recheck the URL and the authentication values, and use the tool's console to inspect errors, as Msty's docs suggest. With OAuth, redo the sign-in; with a token, confirm it wasn't revoked — creating a new token for the same AI name in the OwlMem console replaces the old one at once.
 - **Connected, but the model never uses the tools**: a successful connection doesn't guarantee tool use. Confirm the toolset is selected in the conversation and the model supports tool calling; small local models are the usual culprit.
 - **401 Unauthorized from OwlMem**: with OAuth, reconnect and sign in again; with a token, it was revoked or mistyped.
-- **Sign-in email doesn't arrive**: check spam for mail from `hello@owlmem.com`; links work once and expire after 1 hour.
+- **Sign-in email doesn't arrive**: check spam for mail from `hello@owlmem.com`; links work once and expire after 15 minutes.
 - **STDIO route won't start**: verify the required executable (`npx`) is installed and reachable from the desktop environment Msty runs in.
 - **"The space has reached its AI agent limit"**: each named AI uses one slot on your OwlMem plan. Reuse an existing name on the approval page, disable an unused agent in the OwlMem console under **Agents & tools → Agents**, or upgrade.
 
@@ -94,7 +98,7 @@ The command and its dependencies must be available on the desktop — here, Node
 
 - [Cherry Studio + OwlMem](./cherry-studio-mcp-memory.md) — the same shared memory in another desktop chat app.
 - [Local models with one shared memory](./local-llm-shared-memory.md) — Ollama and llama.cpp models sharing memory with your cloud agents.
-- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — connect Claude, Cursor, Gemini CLI and Codex to the same space.
+- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — connect Grok Build (formerly Cursor) and your other MCP clients to the same space.
 - [OwlMem docs](https://owlmem.com/docs) — setup for every app, the full tool list, and the vault.
 
-Sources checked 2026-11-30: [Msty Studio MCP tools docs](https://docs.msty.ai/studio/v3/toolbox/tools), [Msty Studio toolsets docs](https://docs.msty.ai/studio/v3/toolbox/toolsets), [OwlMem docs](https://owlmem.com/docs), [OwlMem setup guide](https://mcp.owlmem.com).
+Sources checked 2026-11-30: [Msty Studio MCP tools docs](https://docs.msty.ai/studio/v3/toolbox/tools), [Msty App v1.x onboarding](https://docs.msty.app/getting-started/onboarding), [Msty Studio toolsets docs](https://docs.msty.ai/studio/v3/toolbox/toolsets), [OwlMem docs](https://owlmem.com/docs), [OwlMem setup guide](https://mcp.owlmem.com).
