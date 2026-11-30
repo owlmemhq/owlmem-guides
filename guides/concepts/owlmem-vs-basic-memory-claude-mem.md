@@ -15,9 +15,9 @@ OwlMem makes the opposite trade: memory is a hosted service, so every AI app and
 
 ## The reference MCP memory server
 
-**What it is.** The MCP project's own minimal memory server (`@modelcontextprotocol/server-memory`). Its [README](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) describes a knowledge graph in a local JSONL file: entities, relations and observations (short facts attached to an entity), served by nine tools such as `create_entities`, `add_observations` and `search_nodes`. It runs on your own machine — stdio by default, or as an HTTP server — is free, MIT-licensed, and needs no sign-in.
+**What it is.** The MCP project's own minimal memory server (`@modelcontextprotocol/server-memory`). Its [README](https://github.com/modelcontextprotocol/servers/tree/main/src/memory) describes a knowledge graph in a local JSONL file: entities, relations and observations (short facts attached to an entity), served by nine tools such as `create_entities`, `add_observations` and `search_nodes`. It runs on your own machine — stdio by default, with an optional local HTTP mode — is free and open source, and needs no sign-in.
 
-**Where it fits.** One person trying AI memory locally, or a developer who wants a minimal reference implementation to learn from. Apps that can reach the server share one file. There are no built-in users or permissions, and audit or rollback is something you arrange yourself by versioning the file.
+**Where it fits.** One person trying AI memory locally, or a developer who wants a minimal reference implementation to learn from. Apps that can reach the server share one file. There is no built-in sign-in, users or permissions, and audit or rollback is something you arrange yourself by versioning the file.
 
 **Choose the MCP memory server if** you are one person, on one machine, and free and simple beats shared and managed.
 
