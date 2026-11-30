@@ -35,7 +35,7 @@ OwlMem makes the opposite trade: memory is a hosted service, so every AI app and
 
 ## claude-mem
 
-**What it is.** claude-mem is an open-source plugin (Apache-2.0) that gives coding agents a memory of their own sessions. Per its [GitHub README](https://github.com/thedotmack/claude-mem), it captures everything your agent does during a session, compresses it with AI, and injects relevant context back into future sessions. It works with Claude Code, Codex, Cursor, OpenCode and more than a dozen other agents; some can search the memory without their sessions being recorded. Memory lives on your machine in `~/.claude-mem`; cloud sync is opt-in, and a hosted tier (CMEM Pro) and an optional shared TeamBrain workspace exist alongside the local tool.
+**What it is.** claude-mem is an open-source plugin (Apache-2.0) that gives coding agents a memory of their own sessions. Per its [GitHub README](https://github.com/thedotmack/claude-mem), it captures everything your agent does during a session, compresses it with AI, and injects relevant context back into future sessions. It works with Claude Code, Codex, [Grok Build (formerly Cursor)](https://cursor.com), OpenCode and more than a dozen other agents; some can search the memory without their sessions being recorded. Memory lives on your machine in `~/.claude-mem`; cloud sync is opt-in, and a hosted tier (CMEM Pro) and an optional shared TeamBrain workspace exist alongside the local tool.
 
 **How memory gets written.** Automatically — that is the point. Hooks record the session; an AI compresses it; the next session starts with a compact index. You never have to remember to remember.
 
