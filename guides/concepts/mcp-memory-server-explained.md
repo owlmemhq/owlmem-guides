@@ -36,9 +36,9 @@ The MCP project publishes a reference memory server (`@modelcontextprotocol/serv
 
 - It keeps a **knowledge graph in a local file**: entities (people, projects, things), relations between them, and observations — short facts attached to an entity.
 - It offers **nine tools**, including `create_entities`, `add_observations`, `search_nodes` and `read_graph`.
-- It runs locally over stdio, is free and MIT-licensed, and needs no sign-in.
+- It runs on your own machine — over stdio by default, and it can also run as an HTTP server — is free and MIT-licensed, and needs no sign-in.
 
-It is a genuinely good way to try the idea, and its limits are exactly the limits of "local and minimal": the graph lives in one file on one machine, search is by matching strings, and there are no users, no permissions and no history beyond what you arrange yourself by versioning the file. Apps on the same machine can share one file; your laptop and your desktop cannot.
+It is a genuinely good way to try the idea, and its limits are exactly the limits of "local and minimal": the graph lives in one file, search is by matching strings, and there are no users, no permissions and no history beyond what you arrange yourself by versioning the file. Run it as an HTTP server and other machines can reach it too — but anyone who can reach it can read and write the whole graph, because access control is yours to arrange.
 
 ## What a hosted memory server adds
 
@@ -48,8 +48,8 @@ A hosted MCP memory server keeps the same tool shape and removes the one-machine
 
 - **One address, every app.** Clients connect to `https://mcp.owlmem.com/mcp` and sign in with OAuth. The same memory is now in Claude, ChatGPT, Grok Build, Claude Code, Codex and every other client you connect — on every machine.
 - **Identity and teamwork.** Each AI connects under its own name, and people join as members of a space. You can see which AI wrote what, switch an AI off, and set your own team rules for how memory is used.
-- **More than facts.** Alongside short-term facts (`kb_retain`, with current-value keys and expiry dates so changing facts stay true), there is a knowledge base of Markdown pages for longer material, shared file storage, and one search (`kb_find`) across all of it.
-- **History.** Every knowledge-base change is a git commit: auditable, revertible, exportable. Retired memories can be restored from the console.
+- **More than facts.** Alongside short facts (`kb_retain`, with current-value keys and expiry dates so changing facts stay true), there is a knowledge base of Markdown pages for longer material, shared file storage, and one search (`kb_find`) across all of it.
+- **History.** Every knowledge-base change is recorded: a full change history you can roll back and export. Retired memories can be restored from the console.
 - **The things memory alone doesn't cover.** A hosted server can also carry what a team of agents needs around memory: notes and task handoffs between agents, a secrets vault with per-use approval, skills, and maps of your code repositories. The reference server deliberately does none of this.
 
 The trade-off is the mirror image of the local server's: a hosted service is managed, so it cannot be self-hosted, and it is a subscription once you pass the free tier. OwlMem's [comparison page](https://owlmem.com/compare) states this plainly, alongside how it compares with the reference server and other memory tools.
@@ -80,7 +80,7 @@ The trade-off is the mirror image of the local server's: a hosted service is man
 2. For the hosted version, run OwlMem's installer, which finds your AI apps and adds the server to each:
 
    ```bash
-   npx -y owlmem install --yes
+   npx -y owlmem install
    ```
 
    Then click **Allow** in each app as it connects. The [setup guide](https://mcp.owlmem.com/install) covers manual setup per app.
