@@ -55,7 +55,7 @@ A shared memory removes you from that loop:
 - **Handoffs stop costing a briefing.** The second agent starts from the recorded state — goal, decisions, dead ends — not from your summary of it.
 - **Knowledge compounds.** A lesson any agent learns is available to all of them, including the ones you add next month. Switching tools stops meaning starting over: you can import what your old tools remembered and keep going.
 - **The team shares it too.** With one identity per AI and people as members of the same space, what the team's agents know is a team asset — visible, correctable and exportable — not a pile of private chat histories.
-- **Memory can be maintained.** Facts change. In [OwlMem](https://owlmem.com/memory), a fact that changes keeps only its current value, a fact can expire on a date you set, and a wrong memory can be retired (and restored if that was a mistake). Every knowledge-base change is a git commit, so you can see who changed what and roll it back.
+- **Memory can be maintained.** Facts change. In [OwlMem](https://owlmem.com/memory), a fact that changes keeps only its current value, a fact can expire on a date you set, and a wrong memory can be retired (and restored if that was a mistake). Every knowledge-base change is recorded, so you keep a full change history you can roll back and export — and see who changed what.
 
 ## Memory, RAG and knowledge bases are different tools
 
@@ -70,7 +70,7 @@ Use RAG when the answer is in a document. Use memory when an agent learned somet
 ## Give your agents a shared memory
 
 1. Pick where the memory will live. For one app and one machine, a built-in or local option may be enough. For several apps or a team, pick a shared memory service your tools can all connect to.
-2. Connect each app. With OwlMem, run `npx -y owlmem install --yes` and click **Allow** in each app as it connects — or add `https://mcp.owlmem.com/mcp` by hand; the [setup guide](https://mcp.owlmem.com/install) covers each client.
+2. Connect each app. With OwlMem, run `npx -y owlmem install` and click **Allow** in each app as it connects — or add `https://mcp.owlmem.com/mcp` by hand; the [setup guide](https://mcp.owlmem.com/install) covers each client.
 3. Teach the habit. Agents should save decisions, lessons and dead ends as they work, and check memory before starting a task. OwlMem's platform and team rules exist for exactly this.
 4. Maintain it lightly. Retire facts that turn out wrong, and let expiring facts expire. Memory that is never corrected becomes confident nonsense.
 
