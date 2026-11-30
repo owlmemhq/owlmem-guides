@@ -16,7 +16,7 @@ A Claude Agent SDK agent that runs alone forgets everything between runs, and wh
 
 ## 1. Create an OwlMem token
 
-OwlMem's server is remote: `https://mcp.owlmem.com/mcp`. An agent that runs without a browser connects with a token, sent as a bearer header. Create the token in the console and put it in an environment variable:
+OwlMem's MCP address is `https://mcp.owlmem.com/mcp`. An agent that runs without a browser connects with a token, sent as a bearer header. Create the token in the console and put it in an environment variable:
 
 ```bash
 export OWLMEM_TOKEN="om_..."
@@ -85,7 +85,7 @@ asyncio.run(main())
 
 Two details matter. First, **tools must be explicitly allowed**: without `allowedTools`, Claude can see the tools but cannot call them. OwlMem's tools are named `mcp__<server-name>__<tool-name>` — the server key `owlmem` makes `kb_find` into `mcp__owlmem__kb_find` — so `mcp__owlmem__*` allows all of them. Second, the SDK does not run an interactive OAuth flow: if a server returns an authorisation challenge and no token is available, its status is `needs-auth` or `failed`. That is why the token goes in `headers` here; if you prefer OAuth, complete the flow in your own app first and put the access token in `headers`, or sign in once in an interactive Claude Code session on the same machine.
 
-The agent gets OwlMem's tools through the server: `kb_find` searches documents, files and memory at once; `kb_retain` stores a single fact; `kb_write` creates or updates a knowledge-base page; `kb_send` leaves a note or hands a task to another agent in the space. The full list is on the [docs page](https://owlmem.com/docs) under "Tools your AIs get".
+The agent gets OwlMem's tools through the connection: `kb_find` searches documents, files and memory at once; `kb_retain` stores a single fact; `kb_write` creates or updates a knowledge-base page; `kb_send` leaves a note or hands a task to another agent in the space. The full list is on the [docs page](https://owlmem.com/docs) under "Tools your AIs get".
 
 ## 3. Teach the agent how to use the memory
 
@@ -110,6 +110,5 @@ Run the script. The agent should call `mcp__owlmem__kb_find` and answer from you
 ## Next steps
 
 - [Give a LangChain agent OwlMem memory with langchain-mcp-adapters](langchain-mcp-adapters-owlmem.md) — the same shared memory in a LangChain agent.
-- [OwlMem docs: tools your AIs get](https://owlmem.com/docs) — what each `kb_*` tool does.
-- [OwlMem docs: collaboration between AIs](https://owlmem.com/docs) — notes, task handoff and threads between agents.
+- [OwlMem docs](https://owlmem.com/docs) — what each `kb_*` tool does, and collaboration between AIs: notes, task handoff and threads.
 - [Claude Agent SDK MCP documentation](https://code.claude.com/docs/en/agent-sdk/mcp) — server types, `.mcp.json`, status checks.

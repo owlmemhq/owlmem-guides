@@ -23,7 +23,7 @@ pip install "pydantic-ai-slim[mcp]"
 
 ## 2. Create an OwlMem token
 
-OwlMem's server is remote: `https://mcp.owlmem.com/mcp`. An agent that runs without a browser connects with a token, sent as a bearer header. Create the token in the console and put it in an environment variable:
+OwlMem's MCP address is `https://mcp.owlmem.com/mcp`. An agent that runs without a browser connects with a token, sent as a bearer header. Create the token in the console and put it in an environment variable:
 
 ```bash
 export OWLMEM_TOKEN="om_..."
@@ -33,7 +33,7 @@ The token does not expire; revoke it in the console when you no longer need it. 
 
 ## 3. Connect the agent to OwlMem
 
-`MCPToolset` wraps a FastMCP client and supports local stdio servers as well as remote Streamable HTTP and SSE servers. Passing a URL is enough: Streamable HTTP is the recommended way to connect to a remote server. For authentication, pass the bearer token as a static header — the documented way for a fixed credential. See the Pydantic AI documentation on [MCP clients](https://pydantic.dev/docs/ai/mcp/client/).
+`MCPToolset` wraps a FastMCP client and supports local stdio servers as well as remote Streamable HTTP and SSE servers. Passing a URL is enough: Streamable HTTP is the recommended way to connect to a remote server. For authentication, pass the token with the `auth` parameter. See the Pydantic AI documentation on [MCP clients](https://pydantic.dev/docs/ai/mcp/client/).
 
 ```python
 import asyncio
@@ -44,7 +44,7 @@ from pydantic_ai.mcp import MCPToolset
 
 toolset = MCPToolset(
     "https://mcp.owlmem.com/mcp",
-    headers={"Authorization": f"Bearer {os.environ['OWLMEM_TOKEN']}"},
+    auth=os.environ["OWLMEM_TOKEN"],
 )
 agent = Agent("openai:gpt-4.1", toolsets=[toolset],
               instructions=(
@@ -80,7 +80,7 @@ If you prefer config over code, `load_mcp_toolsets()` loads toolsets from a JSON
 }
 ```
 
-One version note: the current API is `MCPToolset`. Older Pydantic AI versions used `MCPServerStreamableHTTP`; that is the pre-1.0 API, and `MCPServerHTTP` is deprecated in favour of `MCPServerSSE`. New code should use `MCPToolset` only.
+One version note: the current API is `MCPToolset`. Older (1.x) versions used `MCPServerStreamableHTTP`, and `MCPServerHTTP` is deprecated in favour of `MCPServerSSE`. New code should use `MCPToolset` only. The documentation's preferred route for most cases is the `MCP` capability — pass the URL and let the model provider's native MCP support handle it; use `MCPToolset` when you manage the connection yourself, as here.
 
 ## 4. Run it
 
@@ -98,11 +98,10 @@ The answer should quote something from your OwlMem space — a page title or a s
 
 **Tool name clashes with another server.** If you connect more than one MCP server and two of them expose the same tool name, use `.prefixed(...)` on the toolset to add a prefix.
 
-**You are following an old example with `MCPServerStreamableHTTP`.** That is the pre-1.0 API. Switch to `MCPToolset` as above; the old class may not exist in the version you installed.
+**You are following an old example with `MCPServerStreamableHTTP`.** That is the older (1.x) API. Switch to `MCPToolset` as above; the old class may not exist in the version you installed.
 
 ## Next steps
 
 - [Give a LangChain agent OwlMem memory with langchain-mcp-adapters](langchain-mcp-adapters-owlmem.md) — the same shared memory in a LangChain agent.
-- [OwlMem docs: tools your AIs get](https://owlmem.com/docs) — what each `kb_*` tool does.
-- [OwlMem docs: collaboration between AIs](https://owlmem.com/docs) — notes, task handoff and threads between agents.
+- [OwlMem docs](https://owlmem.com/docs) — what each `kb_*` tool does, and collaboration between AIs: notes, task handoff and threads.
 - [Pydantic AI MCP client documentation](https://pydantic.dev/docs/ai/mcp/client/) — transports, auth, loading toolsets from a config file.

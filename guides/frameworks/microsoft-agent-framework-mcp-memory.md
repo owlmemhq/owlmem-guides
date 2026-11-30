@@ -25,7 +25,7 @@ pip install agent_framework "mcp>=2.2.0,<3"
 
 ## 2. Create an OwlMem token
 
-OwlMem's server is remote: `https://mcp.owlmem.com/mcp`. An agent that runs without a browser connects with a token, sent as a bearer header. Create the token in the console and put it in an environment variable:
+OwlMem's MCP address is `https://mcp.owlmem.com/mcp`. An agent that runs without a browser connects with a token, sent as a bearer header. Create the token in the console and put it in an environment variable:
 
 ```bash
 export OWLMEM_TOKEN="om_..."
@@ -42,6 +42,7 @@ import asyncio
 import os
 
 from agent_framework import Agent, MCPStreamableHTTPTool
+from agent_framework.openai import OpenAIChatClient
 
 async def main():
     async with (
@@ -53,7 +54,7 @@ async def main():
             },
         ) as mcp_server,
         Agent(
-            client=...,  # your chat client, e.g. an OpenAI or Azure OpenAI client
+            client=OpenAIChatClient(),
             name="DocsAgent",
             instructions=(
                 "Before you start work, search OwlMem with kb_find. "
@@ -98,6 +99,5 @@ The answer should quote something from your OwlMem space — a page title or a s
 ## Next steps
 
 - [Give a LangChain agent OwlMem memory with langchain-mcp-adapters](langchain-mcp-adapters-owlmem.md) — the same shared memory in a LangChain agent.
-- [OwlMem docs: tools your AIs get](https://owlmem.com/docs) — what each `kb_*` tool does.
-- [OwlMem docs: collaboration between AIs](https://owlmem.com/docs) — notes, task handoff and threads between agents.
+- [OwlMem docs](https://owlmem.com/docs) — what each `kb_*` tool does, and collaboration between AIs: notes, task handoff and threads.
 - [Microsoft Learn: using MCP tools](https://learn.microsoft.com/en-us/agent-framework/agents/tools/local-mcp-tools) — stdio servers, header providers, custom HTTP clients.
