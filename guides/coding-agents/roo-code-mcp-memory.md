@@ -11,7 +11,7 @@ Roo Code is a strong coding agent, but each chat starts with a blank slate. It d
 
 ![OwlMem shared memory: one memory for every agent](../../images/owlmem-memory.png)
 
-One thing to know up front: Roo Code's docs do not describe a browser sign-in step for MCP servers. So for OwlMem, you connect with a token instead of a browser sign-in. Roo Code only documents the `${env:VAR}` placeholder in the arguments of a local (stdio) server, not in request headers — so the token travels through the `mcp-remote` bridge, which runs the remote OwlMem server as a local command. The token comes from the OwlMem console, and you keep it in an environment variable so it never lands in a file you share.
+One thing to know up front: Roo Code's docs do not describe a browser sign-in step for MCP servers. So for OwlMem, you connect with a token instead of a browser sign-in. Roo Code only documents the `${env:VAR}` placeholder in the arguments of a local (stdio) server, not in request headers — so the token travels through the `mcp-remote` bridge, which runs the remote OwlMem server as a local command. The token comes from the OwlMem console, and you keep it in an environment variable so it never lands in a file you share. Roo Code also supports a native streamable-http connection with headers, so you can connect directly to the OwlMem server without the mcp-remote bridge if you prefer.
 
 ## Connect Roo Code to OwlMem
 

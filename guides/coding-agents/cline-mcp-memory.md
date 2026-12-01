@@ -38,7 +38,7 @@ OwlMem has a one-command installer, `npx -y owlmem install`, but it does not set
 }
 ```
 
-Set `"type"` to `"streamableHttp"` exactly. If you leave it out, Cline falls back to the old SSE transport, and the connection fails.
+Set `"type"` to `"streamableHttp"` exactly. If you leave it out, Cline falls back to the old SSE transport, and the connection may fail.
 
 4. **Sign in.** If you use the Cline CLI, run `cline mcp` and choose **Authorize OAuth**. Your browser opens an OwlMem page: sign in with your email, give this agent a name (for example `cline-laptop`), and click **Allow**. No keys to copy. If you use the Cline extension, add the token as a header instead: create a token in the OwlMem console (Agents & tools → Connect an AI), then add it to the server entry:
 
