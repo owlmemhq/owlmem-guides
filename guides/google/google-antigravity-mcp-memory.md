@@ -100,7 +100,7 @@ Search OwlMem for the decisions we made about the checkout flow.
 Antigravity should call `kb_find` and answer from your shared memory. If the space is new, save a fact and read it back:
 
 ```text
-Save to OwlMem that the checkout flow uses Stripe test mode on staging.
+Save to OwlMem that the checkout flow uses the payment provider's test mode on staging.
 ```
 
 Close the session, start `agy` again, and ask:

@@ -87,7 +87,7 @@ Run `kilo mcp list` and confirm `owlmem` is listed and enabled. Then, in a new K
 
 - [Set up a team of AI agents](../use-cases/ai-agent-team-setup.md) — the same memory, read by another agent.
 - [Approve vault access for AI agents](../use-cases/vault-approvals-for-ai-agents.md) — use the vault instead of pasting secrets.
-- [How OwlMem saves tokens](https://owlmem.com/save-tokens) — seven ways to keep token use down.
+- [How OwlMem saves tokens](https://owlmem.com/save-tokens) — ten ways to keep token use down.
 - [OwlMem memory](https://owlmem.com/memory) — what shared memory holds and how it works.
 
 Kilo Code's MCP setup is covered in [Kilo Code's MCP docs](https://kilo.ai/docs/automate/mcp/using-in-kilo-code) and the [Kilo CLI MCP docs](https://kilo.ai/docs/automate/mcp/using-in-cli). The OwlMem side is covered in the [OwlMem docs](https://owlmem.com/docs).

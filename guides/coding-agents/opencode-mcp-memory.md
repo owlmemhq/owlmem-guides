@@ -99,7 +99,7 @@ opencode mcp logout owlmem
 
 - [Set up a team of AI agents](../use-cases/ai-agent-team-setup.md) — the same memory, read by another agent.
 - [OwlMem memory](https://owlmem.com/memory) — what shared memory holds and how it works.
-- [How OwlMem saves tokens](https://owlmem.com/save-tokens) — seven ways to keep token use down.
+- [How OwlMem saves tokens](https://owlmem.com/save-tokens) — ten ways to keep token use down.
 - [OwlMem docs](https://owlmem.com/docs) — setup for each app, tools, and troubleshooting.
 
 OpenCode's MCP setup is covered in [OpenCode's MCP docs](https://opencode.ai/docs/mcp-servers). The OwlMem side is covered in the [OwlMem docs](https://owlmem.com/docs).
