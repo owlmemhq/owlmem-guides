@@ -2,7 +2,7 @@
 title: "Firebase Studio with OwlMem: shared memory in the browser IDE"
 description: "Add OwlMem to Firebase Studio over MCP with a token, and give Gemini in the browser the same shared memory as your other AIs."
 keywords: [firebase studio, owlmem, mcp, memory, gemini, idx]
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # Firebase Studio with OwlMem: shared memory in the browser IDE
@@ -116,7 +116,7 @@ One limit to know: Firebase Studio does not use prompts, sampling or other resou
 
 ## Next steps
 
-- [Give Gemini CLI a memory with the OwlMem extension](gemini-cli-extension-owlmem.md) — the same memory in the terminal.
+- [Give Antigravity a memory with the OwlMem plugin](gemini-cli-extension-owlmem.md) — the same memory in the terminal.
 - [Google Antigravity with OwlMem](google-antigravity-mcp-memory.md) — the same memory in Google's agent platform.
-- [Gemini CLI and Claude Code, sharing one memory](gemini-and-claude-share-memory.md) — hand work between agents.
+- [Antigravity and Claude Code, sharing one memory](gemini-and-claude-share-memory.md) — hand work between agents.
 - [OwlMem docs](https://owlmem.com/docs) and the [Firebase Studio MCP docs](https://firebase.google.com/docs/studio/mcp-servers).
