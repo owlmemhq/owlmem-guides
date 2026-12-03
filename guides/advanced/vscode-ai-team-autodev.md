@@ -78,7 +78,7 @@ For [Antigravity](https://antigravity.google/docs/mcp), add OwlMem to its MCP co
 }
 ```
 
-Antigravity handles the OAuth sign-in itself. From its CLI you can also run `agy mcp add owlmem https://mcp.owlmem.com/mcp`. In the Antigravity IDE, the MCP Store lists supported servers; for a custom server, open **Manage MCP Servers** and edit the same `mcp_config.json`.
+Antigravity handles the OAuth sign-in itself. In the Antigravity IDE, the MCP Store lists supported servers; for a custom server, open **Manage MCP Servers** and edit the same `mcp_config.json`.
 
 After connecting, check that each tool can see OwlMem: ask it "What tools does OwlMem give you?" It should list `kb_find`, `kb_read` and `kb_write`, `kb_inbox` and `kb_send`, and the rest. If a tool cannot see them, re-run the installer, then sign in again.
 
