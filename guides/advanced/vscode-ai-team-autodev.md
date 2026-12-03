@@ -187,7 +187,6 @@ One rule holds the pipeline together: the tests are the contract. The lead write
 - **Codex asks before every MCP call.** Codex asks before calling MCP tools unless you allow them in its approval settings. Allow the OwlMem tools there to let the developer work without stopping.
 - **The Codex browser step timed out.** Run `codex mcp login owlmem` to start the sign-in again.
 - **Antigravity reports an MCP timeout.** Antigravity waits up to 5 minutes for a server to connect, and up to 3 minutes for each tool call. If a server's tools need more time, set `timeoutSeconds` in that server's entry in `mcp_config.json`.
-- **A tool still uses an old MCP config.** VS Code's old `.vscode/mcp.json` format is deprecated and will be removed in February 2027. Use the command palette's **MCP: Add Server** instead.
 
 ## Next steps
 
