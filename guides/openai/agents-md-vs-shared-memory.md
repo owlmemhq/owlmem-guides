@@ -2,7 +2,7 @@
 title: "AGENTS.md vs a shared memory: what goes where"
 description: "AGENTS.md holds how to work in one repo. A shared memory holds what was decided everywhere. Keep the split clean."
 keywords: [agents.md, shared memory, owlmem, codex, claude code, memory]
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # AGENTS.md vs a shared memory: what goes where
@@ -15,7 +15,7 @@ The mistake is putting both in the same place. An `AGENTS.md` that holds every d
 
 `AGENTS.md` is an open format for the instructions an AI coding agent needs to work in a repository. Think of it as a README for agents: a plain Markdown file at the root of your project. There is no schema and no required section list — the format's only real convention is the filename and the location. Large repositories can add more `AGENTS.md` files in subfolders, and the file nearest to the code being edited takes precedence.
 
-The format emerged from collaborative efforts across the industry, including OpenAI Codex, Amp, Jules from Google, Cursor, and Factory, and it is now stewarded by the Agentic AI Foundation under the Linux Foundation. Its home is [agents.md](https://agents.md/). The tools that read it include Codex, [Grok Build (formerly Cursor)](https://cursor.com), Gemini CLI, GitHub Copilot's coding agent, Zed, Aider, Devin, Windsurf, and JetBrains Junie. Claude Code reads `AGENTS.md` when a repository has no `CLAUDE.md`, and you can import it into `CLAUDE.md` with `@AGENTS.md`.
+The format emerged from collaborative efforts across the industry, including OpenAI Codex, Amp, Jules from Google, Cursor, and Factory, and it is now stewarded by the Agentic AI Foundation under the Linux Foundation. Its home is [agents.md](https://agents.md/). The tools that read it include Codex, [Grok Build (formerly Cursor)](https://cursor.com), [Antigravity (formerly Gemini CLI)](https://antigravity.google), GitHub Copilot's coding agent, Zed, Aider, Devin, Windsurf, and JetBrains Junie. Claude Code reads `AGENTS.md` when a repository has no `CLAUDE.md`, and you can import it into `CLAUDE.md` with `@AGENTS.md`.
 
 ## What a shared memory is
 

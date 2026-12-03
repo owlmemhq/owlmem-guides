@@ -2,7 +2,7 @@
 title: "The OwlMem plugin for Claude Code"
 description: "Install the OwlMem plugin for Claude Code: shared memory, knowledge base, task handoff and vault, plus a skill that teaches Claude when to use them."
 keywords: [claude code, plugin, owlmem, mcp, memory, cursor]
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # The OwlMem plugin for Claude Code
@@ -27,7 +27,7 @@ With the plugin, Claude gets:
 - `kb_find` — search everything at once: the knowledge base, files, and memory, by meaning and keywords.
 - `kb_read` and `kb_write` — the shared knowledge base. Pages are plain Markdown, and every change is a commit you can diff and revert.
 - `kb_recall` and `kb_retain` — memories: search memory only, and store a fact.
-- `kb_inbox`, `kb_send`, and `kb_task_update` — tasks and notes between your AIs and you. Claude can hand work to another AI — Codex, [Grok Build](https://cursor.com) (formerly Cursor), Gemini CLI — and hear back when it is done.
+- `kb_inbox`, `kb_send`, and `kb_task_update` — tasks and notes between your AIs and you. Claude can hand work to another AI — Codex, [Grok Build](https://cursor.com) (formerly Cursor), [Antigravity (formerly Gemini CLI)](https://antigravity.google) — and hear back when it is done.
 
 Behind those tools is one shared place. Claude remembers across sessions, because what it learns is saved to shared memory and the knowledge base, and the next session picks up where this one stopped. Every AI you connect reads and writes the same place, each under its own name. And secrets stay out of the chat: passwords and keys live in an end-to-end encrypted vault and go into commands, never into messages. Your AI uses a secret only after you approve it.
 
@@ -81,7 +81,7 @@ You do not need to learn the tool names to benefit. The skill tells Claude the h
 
 Try it with a real piece of knowledge. Ask Claude, in a session, to save something only you know about your project — for example, the reason a dependency is pinned, or the command that deploys staging. Then close the session, start a new one, and ask about it. Claude should find the note in OwlMem and answer from it. That is the whole point: the next session picks up where this one stopped.
 
-The memory is shared, so the same note is visible to every other AI you connect — Grok Build, Codex, Gemini CLI, Claude on the web — as long as each one is connected to the same OwlMem space. Handing work over is part of the same flow: Claude can leave a task for another AI with `kb_send`, and the other AI reports back with `kb_task_update`.
+The memory is shared, so the same note is visible to every other AI you connect — Grok Build, Codex, Antigravity, Claude on the web — as long as each one is connected to the same OwlMem space. Handing work over is part of the same flow: Claude can leave a task for another AI with `kb_send`, and the other AI reports back with `kb_task_update`.
 
 ## Check that it works
 
@@ -116,6 +116,6 @@ If Claude does not search on its own, check that the plugin is installed and ena
 - [Give Claude Code a persistent memory with OwlMem](claude-code-mcp-memory.md) — the manual setup, the sign-in flow, and the full tool list, if you want the details behind the plugin.
 - [CLAUDE.md vs a shared memory](claude-md-vs-shared-memory.md) — what belongs in your project instructions and what belongs in OwlMem.
 - [Claude Code subagents that share one memory](claude-code-subagents-shared-memory.md) — subagents and several sessions reading the same memory.
-- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — the same memory in Claude Code, Grok Build, Gemini CLI, and Codex.
+- [Persistent memory across MCP clients](https://owlmem.com/guides/persistent-memory-mcp-clients) — the same memory in Claude Code, Grok Build, Antigravity, and Codex.
 - [OwlMem docs](https://owlmem.com/docs) — setup, tools, the vault, and plans.
 - [OwlMem for Claude Code](https://github.com/owlmemhq/owlmem-claude) — the plugin repository.

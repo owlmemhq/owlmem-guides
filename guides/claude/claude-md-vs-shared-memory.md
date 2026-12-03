@@ -2,7 +2,7 @@
 title: "CLAUDE.md vs a shared memory: what goes where"
 description: "CLAUDE.md holds instructions for one project. OwlMem holds facts every AI can use. Here's how to split them — and what to do when they disagree."
 keywords: [claude.md, memory, owlmem, claude code, instructions, cursor]
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # CLAUDE.md vs a shared memory: what goes where
@@ -51,7 +51,7 @@ OwlMem is a shared knowledge base and memory that your AIs reach over MCP. It ho
 
 Four properties make it different from `CLAUDE.md`:
 
-- **It is shared.** Every AI you connect — Claude Code, Claude on the web, [Grok Build](https://cursor.com) (formerly Cursor), Codex, Gemini CLI — reads and writes the same place, each under its own name. A fact saved in one project is visible in another.
+- **It is shared.** Every AI you connect — Claude Code, Claude on the web, [Grok Build](https://cursor.com) (formerly Cursor), Codex, [Antigravity (formerly Gemini CLI)](https://antigravity.google) — reads and writes the same place, each under its own name. A fact saved in one project is visible in another.
 - **It is searchable by meaning.** Claude does not have to read all of it. It searches with `kb_find` and gets the relevant pages and facts.
 - **Facts can expire.** Give a fact an end date, or store a changing value with a key so only the latest value is kept. A price or a version retires on its own instead of misleading an AI months later.
 - **It is not instructions.** Memory holds what is true; `CLAUDE.md` holds what Claude should do. Claude searches memory when it needs a fact. It follows `CLAUDE.md` in every session whether it searches or not.

@@ -2,7 +2,7 @@
 title: "What is an MCP memory server? Memory for AI apps, explained"
 description: "An MCP memory server gives AI apps tools to store and recall information across sessions. How it works, the reference server, and hosted options."
 keywords: [mcp memory server, mcp, memory server, ai memory, model context protocol]
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # What is an MCP memory server? Memory for AI apps, explained
@@ -13,7 +13,7 @@ This article explains what MCP is, what a memory server does with it, what the s
 
 ## First, what is MCP?
 
-[MCP](https://modelcontextprotocol.io) — the Model Context Protocol — is an open standard for connecting AI apps to external tools and data. Instead of every app inventing its own plugin system, an MCP *client* (Claude, ChatGPT, [Grok Build (formerly Cursor)](https://cursor.com), VS Code, Gemini CLI and many others) connects to MCP *servers*, and each server offers a set of *tools* the AI can call: read a file, query a database, search the web — or, in our case, remember something.
+[MCP](https://modelcontextprotocol.io) — the Model Context Protocol — is an open standard for connecting AI apps to external tools and data. Instead of every app inventing its own plugin system, an MCP *client* (Claude, ChatGPT, [Grok Build (formerly Cursor)](https://cursor.com), VS Code, [Antigravity (formerly Gemini CLI)](https://antigravity.google) and many others) connects to MCP *servers*, and each server offers a set of *tools* the AI can call: read a file, query a database, search the web — or, in our case, remember something.
 
 Two connection styles matter here:
 
