@@ -2,12 +2,12 @@
 title: "Google Antigravity with OwlMem: shared memory for the agent platform"
 description: "Connect Google Antigravity to OwlMem over MCP: install agy, add the server, sign in, and give every agent the same memory."
 keywords: [antigravity, owlmem, mcp, agy, memory, agent]
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # Google Antigravity with OwlMem: shared memory for the agent platform
 
-Google Antigravity is Google's agent-first development platform: a desktop app, an IDE, and a terminal agent called Antigravity CLI, the `agy` command. It is also where Gemini CLI users on personal accounts now live. In June 2026, Google moved Gemini CLI for free individual users and Google AI Pro and Ultra subscribers to Antigravity CLI, and Gemini CLI stopped serving requests for those accounts. The [announcement on the Google Developers Blog](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) has the timeline. If you used Gemini CLI with a personal Google account, Antigravity is your path forward.
+[Antigravity (formerly Gemini CLI)](https://antigravity.google) is Google's agent-first development platform: a desktop app, an IDE, and a terminal agent called Antigravity CLI, the `agy` command. It is also where former Gemini CLI users on personal accounts now live. In June 2026, Google moved Gemini CLI for free individual users and Google AI Pro and Ultra subscribers to Antigravity CLI, and Gemini CLI stopped serving requests for those accounts. The [announcement on the Google Developers Blog](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) has the timeline. If you used Gemini CLI with a personal Google account, Antigravity is your path forward.
 
 Antigravity on its own is a strong agent, but it has the same gap every AI tool has: it forgets between sessions, and it cannot see what your other agents know. OwlMem closes that gap. Connect Antigravity to OwlMem over MCP, and every agent — in the terminal, in the IDE, in the app — reads and writes the same shared memory, knowledge base and vault. This article shows how, on all three surfaces.
 
@@ -71,7 +71,7 @@ Open the global file — create it if it does not exist — and add OwlMem. Merg
 }
 ```
 
-Two details matter. First, the key for a remote server is `serverUrl`, not the `httpUrl` that Gemini CLI uses in `settings.json`. Antigravity also accepts `url`, but `serverUrl` is the documented key. Second, there is nothing to add for OAuth. Antigravity handles OAuth 2.0 with PKCE on its own for servers that support dynamic client registration, and OwlMem supports the MCP authorisation spec, so the sign-in just works.
+Two details matter. First, the key for a remote server is `serverUrl`. The legacy Gemini CLI keys, `url` and `httpUrl`, belong to the old `settings.json` format; in `mcp_config.json`, a remote server uses `serverUrl`. Second, there is nothing to add for OAuth. Antigravity handles OAuth 2.0 with PKCE on its own for servers that support dynamic client registration, and OwlMem supports the MCP authorisation spec, so the sign-in just works.
 
 The quickest way to open the file in the CLI is the interactive MCP manager. Inside `agy`, type `/mcp` and press Enter. It shows your servers and lets you add one without editing JSON by hand.
 
@@ -149,7 +149,7 @@ A long tool call can time out: Antigravity waits up to 5 minutes for a server to
 ## Next steps
 
 - [GEMINI.md vs a shared memory](gemini-md-vs-shared-memory.md) — what goes in your rules files, and what belongs in OwlMem. Antigravity reads the same `GEMINI.md` and `AGENTS.md` files.
-- [Gemini CLI and Claude Code, sharing one memory](gemini-and-claude-share-memory.md) — hand work between agents in the same OwlMem space.
+- [Antigravity and Claude Code, sharing one memory](gemini-and-claude-share-memory.md) — hand work between agents in the same OwlMem space.
 - [OwlMem docs](https://owlmem.com/docs).
 - [Antigravity MCP docs](https://antigravity.google/docs/mcp) and the [getting started guide](https://antigravity.google/docs/getting-started/).
-- [Migrating from Gemini CLI to Antigravity CLI](https://antigravity.google/docs/gcli-migration) — convert extensions, skills and MCP config.
+- [Migrating from Gemini CLI to Antigravity CLI](https://antigravity.google/docs/cli/gcli-migration/) — convert extensions, skills and MCP config.

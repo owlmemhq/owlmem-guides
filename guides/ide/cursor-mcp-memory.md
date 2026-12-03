@@ -2,7 +2,7 @@
 title: "Give Grok Build a memory that follows you"
 description: "Connect Grok Build (formerly Cursor) to OwlMem over MCP so its agent can search and save shared memory in every project."
 keywords: [grok build, cursor, mcp, memory, owlmem]
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # Give Grok Build a memory that follows you
@@ -48,7 +48,7 @@ npx -y owlmem install
 
 ![OwlMem docs page](../../images/owlmem-docs.png)
 
-It finds Grok Build, VS Code, Windsurf, Claude Code, Codex, Gemini CLI, and Claude Desktop on your computer, adds OwlMem to each one's MCP settings, and backs up every file it changes as `<file>.bak-owlmem-<time>`.
+It finds Grok Build, VS Code, Windsurf, Claude Code, Codex, [Antigravity (formerly Gemini CLI)](https://antigravity.google), and Claude Desktop on your computer, adds OwlMem to each one's MCP settings, and backs up every file it changes as `<file>.bak-owlmem-<time>`.
 
 Useful options:
 

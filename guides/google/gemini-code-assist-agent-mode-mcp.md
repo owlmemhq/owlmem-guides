@@ -2,7 +2,7 @@
 title: "Gemini Code Assist agent mode with OwlMem"
 description: "Use Gemini Code Assist agent mode in VS Code or JetBrains with OwlMem: add the server, turn on the agent, and share memory."
 keywords: [gemini code assist, agent mode, owlmem, mcp, vscode, jetbrains]
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # Gemini Code Assist agent mode with OwlMem
@@ -148,5 +148,5 @@ More specific files override or add to the general ones. In IntelliJ, you can us
 
 - [GEMINI.md vs a shared memory](gemini-md-vs-shared-memory.md) — what goes in the file, and what belongs in OwlMem.
 - [Google Antigravity with OwlMem](google-antigravity-mcp-memory.md) — the path for personal accounts after the June 2026 move.
-- [Gemini CLI and Claude Code, sharing one memory](gemini-and-claude-share-memory.md) — hand work between agents.
+- [Antigravity and Claude Code, sharing one memory](gemini-and-claude-share-memory.md) — hand work between agents.
 - [OwlMem docs](https://owlmem.com/docs) and the [Gemini Code Assist agent mode docs](https://cloud.google.com/gemini/docs/codeassist/use-agentic-chat-pair-programmer).

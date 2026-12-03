@@ -1,19 +1,19 @@
 ---
 title: "GEMINI.md vs a shared memory: what goes where"
 description: "GEMINI.md holds project rules for one AI. OwlMem holds facts, decisions and handoffs for all your AIs. Here is the split."
-keywords: [gemini.md, owlmem, shared memory, context, rules, gemini cli]
-updated: 2026-11-30
+keywords: [gemini.md, owlmem, shared memory, context, rules, antigravity]
+updated: 2026-12-03
 ---
 
 # GEMINI.md vs a shared memory: what goes where
 
-If you use Gemini CLI, you have two places to put what it should know. One is `GEMINI.md`, a file in your project that the CLI loads with every prompt. The other is OwlMem, a shared memory that every AI you run can read and write. Both are useful, and they do different jobs. Put the wrong thing in the wrong place and you get stale instructions in every prompt, or facts that only one AI can see.
+If you use [Antigravity (formerly Gemini CLI)](https://antigravity.google), you have two places to put what it should know. One is `GEMINI.md`, a file in your project that Antigravity loads with every prompt. The other is OwlMem, a shared memory that every AI you run can read and write. Both are useful, and they do different jobs. Put the wrong thing in the wrong place and you get stale instructions in every prompt, or facts that only one AI can see.
 
 This article explains the split: what belongs in `GEMINI.md`, what belongs in OwlMem, and how to keep the two in step.
 
 ## How GEMINI.md works
 
-`GEMINI.md` is a context file. You write project instructions in plain Markdown — coding style, commands, rules, a persona — and Gemini CLI loads them with every prompt, so you do not repeat them.
+`GEMINI.md` is a context file. You write project instructions in plain Markdown — coding style, commands, rules, a persona — and Antigravity loads them with every prompt, so you do not repeat them. The file name did not change when Gemini CLI became Antigravity: your existing `GEMINI.md` and `AGENTS.md` files keep working, and the global file is still `~/.gemini/GEMINI.md`.
 
 The CLI loads files in a hierarchy, from general to specific, and joins them together:
 
@@ -21,7 +21,7 @@ The CLI loads files in a hierarchy, from general to specific, and joins them tog
 2. **Workspace:** `GEMINI.md` files in your workspace directories and their parent directories. Applies to the project you are in.
 3. **Just-in-time:** when a tool touches a file or directory, the CLI also loads `GEMINI.md` files in that directory and its ancestors, up to a trusted root. These cover one component only when it is needed.
 
-The footer of the CLI shows how many context files are loaded. You can inspect the whole thing with `/memory show`, and force a re-scan with `/memory reload`. Large files can be split with `@file.md` imports, and the file name itself can be changed in `settings.json` with `context.fileName` — for example to `["AGENTS.md", "CONTEXT.md", "GEMINI.md"]`.
+Large files can be split with `@file.md` imports, so one big rules file can pull in smaller ones per component.
 
 The same files work elsewhere in Google's tools. Gemini Code Assist agent mode reads `GEMINI.md` in the same places — `~/.gemini/GEMINI.md` for every project, and files in the working directory or its parents — and in IntelliJ it reads `GEMINI.md` or `AGENT.md` at the project root. Antigravity reads `GEMINI.md` and `AGENTS.md` too, in the workspace and its parents up to the repository root, and in `~/.gemini/`, and combines everything it finds.
 
@@ -90,9 +90,9 @@ Create a `GEMINI.md` at the root of your project. Keep it short — a page of in
 
 Add a global file at `~/.gemini/GEMINI.md` only for things that are true in every project, such as your preferred language for answers.
 
-## Step 2: Connect OwlMem and teach Gemini the habit
+## Step 2: Connect OwlMem and teach Antigravity the habit
 
-Connect Gemini CLI to OwlMem with the extension or by hand — both are covered in this folder. Then make sure the habit is written down. If you ran the OwlMem installer, the rules are already in `GEMINI.md`. If not, add them yourself:
+Connect Antigravity to OwlMem with the plugin or by hand — both are covered in this folder. Then make sure the habit is written down. If you ran the OwlMem installer, the rules are already in `GEMINI.md`. If not, add them yourself:
 
 ```markdown
 ## Team memory (OwlMem)
@@ -107,21 +107,17 @@ Connect Gemini CLI to OwlMem with the extension or by hand — both are covered 
 
 Pick one fact that is sitting in a `GEMINI.md` file right now and should not be there: a staging address, a version, a decision. Delete it from the file and save it in OwlMem instead. Then check the move worked:
 
-```text
-/memory show
-```
-
-Confirm the fact is gone from the loaded context. Then ask in a new session:
+Start a new session so the context reloads without the fact. Then ask:
 
 ```text
 Search OwlMem for the staging address.
 ```
 
-If Gemini finds it, the split is working: instructions in the file, facts in the memory.
+If Antigravity finds it, the split is working: instructions in the file, facts in the memory.
 
 ## Check that it works
 
-Ask Gemini two questions in a new session. The first should come from the file:
+Ask Antigravity two questions in a new session. The first should come from the file:
 
 ```text
 How do I run the tests for this project?
@@ -137,7 +133,7 @@ If the first answer matches `GEMINI.md` and the second comes from a `kb_find` ca
 
 ## Troubleshooting
 
-**Gemini ignores `GEMINI.md`.** Check the location: the file must be in the working directory, a parent up to the project root, or `~/.gemini/`. Run `/memory show` to see what actually loaded, then `/memory reload` after you change a file.
+**Antigravity ignores `GEMINI.md`.** Check the location: the file must be in the working directory, a parent up to the project root, or `~/.gemini/`. Start a new session after you change a file, so the context reloads.
 
 **Two files disagree.** The more specific file wins: a component `GEMINI.md` overrides the project one, and the project one overrides the global one. If instructions conflict, the specific file decides. Keep the general files general.
 
@@ -145,14 +141,14 @@ If the first answer matches `GEMINI.md` and the second comes from a `kb_find` ca
 
 **A secret ended up in `GEMINI.md`.** Remove it from the file, rotate the secret, and put it in the OwlMem vault instead. Check the file is not committed to a shared repo with the secret still in its history.
 
-**Gemini answers from memory instead of the file, or the other way round.** Name the source in your prompt: "Follow GEMINI.md for the style" or "Search OwlMem for the decision". If it keeps mixing them up, the split is unclear — move the fact to one place and delete it from the other.
+**Antigravity answers from memory instead of the file, or the other way round.** Name the source in your prompt: "Follow GEMINI.md for the style" or "Search OwlMem for the decision". If it keeps mixing them up, the split is unclear — move the fact to one place and delete it from the other.
 
 ## Next steps
 
-- [Give Gemini CLI a memory with the OwlMem extension](gemini-cli-extension-owlmem.md) — connect Gemini CLI in one command.
+- [Give Antigravity a memory with the OwlMem plugin](gemini-cli-extension-owlmem.md) — connect Antigravity in one command.
 - [Google Antigravity with OwlMem](google-antigravity-mcp-memory.md) — the same split in Antigravity, which reads the same rules files.
-- [Gemini CLI and Claude Code, sharing one memory](gemini-and-claude-share-memory.md) — what two AIs do with one memory.
+- [Antigravity and Claude Code, sharing one memory](gemini-and-claude-share-memory.md) — what two AIs do with one memory.
 - [OwlMem docs](https://owlmem.com/docs) and the [shared memory page](https://owlmem.com/memory).
-- [Provide context with GEMINI.md files](https://geminicli.com/docs/cli/gemini-md) — the official Gemini CLI guide.
+- [Migrating from Gemini CLI to Antigravity CLI](https://antigravity.google/docs/cli/gcli-migration/) — Google's guide, including how context files carry over.
 - [Antigravity rules](https://antigravity.google/docs/rules) — how Antigravity reads the same `GEMINI.md` and `AGENTS.md` files.
 - [Gemini Code Assist agent mode docs](https://cloud.google.com/gemini/docs/codeassist/use-agentic-chat-pair-programmer) — context files in VS Code and IntelliJ.

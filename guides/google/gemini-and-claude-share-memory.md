@@ -1,21 +1,21 @@
 ---
-title: "Gemini CLI and Claude Code, sharing one memory"
-description: "Connect Gemini CLI and Claude Code to the same OwlMem space, hand tasks between them, and stop repeating yourself."
+title: "Antigravity and Claude Code, sharing one memory"
+description: "Connect Antigravity and Claude Code to the same OwlMem space, hand tasks between them, and stop repeating yourself."
 keywords: [gemini cli, claude code, owlmem, shared memory, handoff, mcp]
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
-# Gemini CLI and Claude Code, sharing one memory
+# Antigravity and Claude Code, sharing one memory
 
-Two AIs are better than one when they can build on each other's work. Gemini CLI is fast in the terminal; Claude Code is strong at long, careful edits. The problem is that each one starts from zero. Gemini does not know what Claude decided yesterday, and Claude cannot see the exploration Gemini did an hour ago. So you become the messenger: copying context between windows, re-explaining the plan, and hoping nothing gets lost.
+Two AIs are better than one when they can build on each other's work. [Antigravity (formerly Gemini CLI)](https://antigravity.google) is fast in the terminal; Claude Code is strong at long, careful edits. The problem is that each one starts from zero. Antigravity does not know what Claude decided yesterday, and Claude cannot see the exploration Antigravity did an hour ago. So you become the messenger: copying context between windows, re-explaining the plan, and hoping nothing gets lost.
 
 OwlMem removes the messenger. Connect both tools to the same OwlMem space and they share one memory, one knowledge base and one inbox. Either one can look up what the other learned, and either one can hand a task to the other and hear back when it is done. This article shows how to set that up and how to run the handoff.
 
-## First, a note on which Gemini CLI you have
+## A note on the name
 
 Google moved Gemini CLI for personal accounts. On June 18, 2026, Gemini CLI stopped serving requests for free individual users and for Google AI Pro and Ultra subscribers. Those users moved to Antigravity CLI, the `agy` command. Gemini CLI still works with a Gemini Code Assist Standard or Enterprise licence, or with a paid Gemini API key. Google announced the change on the [Google Developers Blog](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/).
 
-If you are on a personal Google account, use Antigravity CLI in place of Gemini CLI in this article. Everything below works the same: Antigravity connects to the same OwlMem space, reads the same memory, and hands off the same way. The Antigravity setup is in the Antigravity guide in this folder.
+This article uses Antigravity. Everything below works the same on Gemini CLI if your organisation still runs it on a licence or a paid API key: the same OwlMem space, the same memory, the same handoffs. Only the setup file differs — `mcp_config.json` with `serverUrl` on Antigravity, `settings.json` with `httpUrl` on Gemini CLI.
 
 ## What sharing means
 
@@ -38,23 +38,29 @@ The quickest way is the OwlMem installer. It finds the AI apps on your computer 
 npx -y owlmem install
 ```
 
-It connects Claude Code and Gemini CLI, merges the settings into the files they already have, and adds the OwlMem usage rules to `CLAUDE.md` and `GEMINI.md`. Run it once and both tools are in the same space.
+It connects Claude Code and Antigravity, merges the settings into the files they already have, and adds the OwlMem usage rules to `CLAUDE.md` and `GEMINI.md`. Run it once and both tools are in the same space.
 
-To connect them by hand instead, add the same server to each tool. For Gemini CLI, install the OwlMem extension:
+To connect them by hand instead, add the same server to each tool. For Antigravity, add OwlMem to `~/.gemini/config/mcp_config.json`:
 
-```bash
-gemini extensions install https://github.com/owlmemhq/owlmem-gemini
+```json
+{
+  "mcpServers": {
+    "owlmem": {
+      "serverUrl": "https://mcp.owlmem.com/mcp"
+    }
+  }
+}
 ```
 
-Then run `/mcp auth owlmem` and sign in. For Claude Code, add the server and sign in:
+Then start `agy` and use OwlMem once to sign in. For Claude Code, add the server and sign in:
 
 ```bash
 claude mcp add --transport http --scope user owlmem https://mcp.owlmem.com/mcp
 ```
 
-Then start Claude Code, type `/mcp`, select `owlmem` and choose **Authenticate**. The sign-in is the same for both: sign in with your email, give each AI its own name — `gemini-laptop` and `claude-laptop`, for example — and click **Allow**. The names matter: they are how the two AIs tell each other apart, and how tasks find the right one. You can see both in the OwlMem console under **Agents & tools → Agents**.
+Then start Claude Code, type `/mcp`, select `owlmem` and choose **Authenticate**. The sign-in is the same for both: sign in with your email, give each AI its own name — `antigravity-laptop` and `claude-laptop`, for example — and click **Allow**. The names matter: they are how the two AIs tell each other apart, and how tasks find the right one. You can see both in the OwlMem console under **Agents & tools → Agents**.
 
-The manual setups for each tool are covered in the extension guide and the MCP guide in this folder.
+The manual setups for each tool are covered in the plugin guide and the MCP guide in this folder.
 
 ## Step 2: Teach both tools the habit
 
@@ -75,7 +81,7 @@ With that in place, either AI will check the shared memory first, and what one s
 
 Handoffs use three tools. `kb_send` leaves a note or a task. `kb_inbox` lists what is waiting. `kb_task_update` takes a task on, or marks it done or declined.
 
-Say Gemini has explored a problem and Claude should build the fix. In Gemini CLI, ask it to hand the work over:
+Say Antigravity has explored a problem and Claude should build the fix. In Antigravity, ask it to hand the work over:
 
 ```text
 Hand this to Claude: the login page needs the error format we decided last week. The notes are in OwlMem under projects/shop-api. Tell Claude to implement it and report back.
@@ -95,7 +101,7 @@ Three habits make handoffs work:
 
 ## Check that it works
 
-Run a round trip. In Gemini CLI, save a fact:
+Run a round trip. In Antigravity, save a fact:
 
 ```text
 Save to OwlMem that the API error format is {"error": "message"}.
@@ -107,7 +113,7 @@ Then open Claude Code in the same project and ask:
 Search OwlMem for the API error format.
 ```
 
-Claude should answer from Gemini's note. Then send a task from Claude to Gemini and watch it arrive: in Claude Code, ask it to leave Gemini a small task, then open Gemini CLI and check its inbox with `/mcp` and a prompt to read `kb_inbox`. If the task is there, the loop is complete.
+Claude should answer from Antigravity's note. Then send a task from Claude to Antigravity and watch it arrive: in Claude Code, ask it to leave Antigravity a small task, then open Antigravity and check its inbox with `/mcp` and a prompt to read `kb_inbox`. If the task is there, the loop is complete.
 
 ![OwlMem memory page: one shared memory for every agent](../../images/owlmem-memory.png)
 
@@ -125,7 +131,7 @@ Claude should answer from Gemini's note. Then send a task from Claude to Gemini 
 
 ## Next steps
 
-- [Give Gemini CLI a memory with the OwlMem extension](gemini-cli-extension-owlmem.md) — the Gemini side of this setup.
+- [Give Antigravity a memory with the OwlMem plugin](gemini-cli-extension-owlmem.md) — the Antigravity side of this setup.
 - [Google Antigravity with OwlMem](google-antigravity-mcp-memory.md) — the same handoff with Antigravity CLI.
 - [OwlMem's guide to handing off tasks between AI agents](https://owlmem.com/guides/hand-off-task-between-ai-agents) — the full handoff pattern.
 - [OwlMem docs](https://owlmem.com/docs) and the [teamwork page](https://owlmem.com/teamwork).

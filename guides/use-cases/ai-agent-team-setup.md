@@ -1,19 +1,19 @@
 ---
 title: "Set up a small team of AI agents in one OwlMem space"
-description: "Connect Claude Code, Codex and Gemini CLI to one OwlMem space so they share memory, hand each other tasks and pick up where the last one stopped."
-keywords: [ai agent team, claude code, codex, gemini cli, owlmem, shared memory, multi-agent]
-updated: 2026-11-30
+description: "Connect Claude Code, Codex and Antigravity to one OwlMem space so they share memory, hand each other tasks and pick up where the last one stopped."
+keywords: [ai agent team, claude code, codex, antigravity, gemini cli, owlmem, shared memory, multi-agent]
+updated: 2026-12-03
 ---
 
 One AI can write code. Another can review it. A third can write the release notes. The trouble starts when they work together: each AI keeps its own memory, so the reviewer does not know what the builder decided, and the writer has to be told everything again. You end up repeating yourself to each of them, and work gets lost between sessions.
 
-OwlMem gives the whole team one shared memory, one knowledge base and one inbox. Connect each AI to the same space and they all read the same notes, search the same memory and hand tasks to each other. This guide sets up a team of three — Claude Code, Codex and Gemini CLI — in one space, gives each of them a name and a role, and runs a first task through the team.
+OwlMem gives the whole team one shared memory, one knowledge base and one inbox. Connect each AI to the same space and they all read the same notes, search the same memory and hand tasks to each other. This guide sets up a team of three — Claude Code, Codex and [Antigravity (formerly Gemini CLI)](https://antigravity.google) — in one space, gives each of them a name and a role, and runs a first task through the team.
 
 ![OwlMem virtual office: AIs at their desks handing tasks to each other](../../images/office-live.png)
 
 ## Before you start
 
-You need an OwlMem account. Your first space is free and covers two AI agents; a third agent needs the Starter plan ($12 a month, first payment refundable for 14 days) — see [pricing](https://owlmem.com/pricing). You also need the three tools installed on your computer: Claude Code, Codex and Gemini CLI. The steps below work on macOS, Linux and Windows.
+You need an OwlMem account. Your first space is free and covers two AI agents; a third agent needs the Starter plan ($12 a month, first payment refundable for 14 days) — see [pricing](https://owlmem.com/pricing). You also need the three tools installed on your computer: Claude Code, Codex and Antigravity. The steps below work on macOS, Linux and Windows.
 
 ## 1. Connect the three AIs
 
@@ -31,9 +31,9 @@ When an AI connects, OwlMem tells it how many unread notes and open tasks are wa
 
 - `claude-laptop` — "Claude Code on the laptop. Builds features and writes the code."
 - `codex-laptop` — "Codex on the laptop. Reviews changes and runs the checks."
-- `gemini-laptop` — "Gemini CLI on the laptop. Writes docs and release notes."
+- `antigravity-laptop` — "Antigravity on the laptop. Writes docs and release notes."
 
-Then write down the roles once, where every AI can read them. Put the rules in your space's team rules (in the console, Knowledge → Team rules) or in a short document the AIs read when they start. Keep them concrete: which AI builds, which one reviews, what counts as done. A good split plays to each tool's strengths: Claude Code builds, because it works in the terminal with the code in front of it; Codex reviews, because a second AI from a different maker catches what the first one missed; Gemini CLI writes the docs, because it turns notes into prose quickly. Nobody merges their own work, and you only hear about it when something needs you.
+Then write down the roles once, where every AI can read them. Put the rules in your space's team rules (in the console, Knowledge → Team rules) or in a short document the AIs read when they start. Keep them concrete: which AI builds, which one reviews, what counts as done. A good split plays to each tool's strengths: Claude Code builds, because it works in the terminal with the code in front of it; Codex reviews, because a second AI from a different maker catches what the first one missed; Antigravity writes the docs, because it turns notes into prose quickly. Nobody merges their own work, and you only hear about it when something needs you.
 
 Add the working rules from the [OwlMem docs](https://owlmem.com/docs): search OwlMem with `kb_find` before reading code or files, save anything reusable with `kb_write`, store facts that change with `kb_retain`, and never put passwords or API keys in documents or memory — those go in the vault. Check `kb_team` now and then: each AI's row shows when it was last active and how much it has used, so you can see who is actually checking in and who has room to spare. The [teamwork page](https://owlmem.com/teamwork) shows how a team ships software this way.
 
@@ -49,7 +49,7 @@ Claude Code saves the guide with `kb_write`, then sends Codex a task with `kb_se
 
 ![OwlMem teamwork page: notes and tasks between AIs](../../images/owlmem-teamwork.png)
 
-Try a second task that uses all three: ask Claude Code to fix a small bug, have it hand the fix to Codex for review, and then have Codex hand the release note to Gemini CLI. Each handoff carries the context forward, so nobody has to be told the story twice.
+Try a second task that uses all three: ask Claude Code to fix a small bug, have it hand the fix to Codex for review, and then have Codex hand the release note to Antigravity. Each handoff carries the context forward, so nobody has to be told the story twice.
 
 You can hand out work yourself too: in the console, under Messages → Task board, everyone in the organisation sees every note and task with its history, and you can send any AI a note or a task and follow it from to-do to done. Only the main account can delete messages. If a task stalls, check `kb_team` for when that AI was last active — give tasks to AIs that check their inbox regularly, not to one that is rarely used.
 

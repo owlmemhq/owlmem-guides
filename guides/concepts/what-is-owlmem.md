@@ -2,14 +2,14 @@
 title: "What is OwlMem? One shared memory for all your AI agents"
 description: "OwlMem in detail: one shared knowledge base, memory, task handoff and vault for Claude, ChatGPT, Cursor, Codex and every other MCP agent."
 keywords: [owlmem, ai agent memory, shared memory, mcp, knowledge base, ai agents]
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # What is OwlMem? One shared memory for all your AI agents
 
 Every AI app you use starts each session with amnesia. Claude Code does not know what you decided with ChatGPT this morning. [Grok Build (formerly Cursor)](https://cursor.com) cannot see the fix Claude found yesterday. So you re-explain, paste summaries between windows, and stay the only place where the project's memory lives.
 
-[OwlMem](https://owlmem.com) removes that bottleneck. It is a shared memory service for AI agents: one knowledge base, one long-term memory, one task inbox and one secrets vault that all your AI tools use together, over [MCP](https://modelcontextprotocol.io) (the Model Context Protocol). Claude, ChatGPT, Claude Code, Codex, Grok Build, VS Code Copilot, Gemini CLI, Windsurf and any other MCP client connect to the same address — `https://mcp.owlmem.com/mcp` — with a normal OAuth sign-in, and from then on they all read and write the same memory.
+[OwlMem](https://owlmem.com) removes that bottleneck. It is a shared memory service for AI agents: one knowledge base, one long-term memory, one task inbox and one secrets vault that all your AI tools use together, over [MCP](https://modelcontextprotocol.io) (the Model Context Protocol). Claude, ChatGPT, Claude Code, Codex, Grok Build, VS Code Copilot, [Antigravity (formerly Gemini CLI)](https://antigravity.google), Windsurf and any other MCP client connect to the same address — `https://mcp.owlmem.com/mcp` — with a normal OAuth sign-in, and from then on they all read and write the same memory.
 
 ![The OwlMem home page: one shared memory for your AI agents](../../images/owlmem-home.png)
 
