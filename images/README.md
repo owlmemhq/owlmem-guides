@@ -1,6 +1,6 @@
 # Images
 
-Screenshots for the guides (taken 2026-11-30, English UI). Embed them from an article with a relative path, e.g. `![OwlMem virtual office](../../images/office-live.png)`, and always write a meaningful alt text.
+Screenshots for the guides (taken 2026-12-30, English UI; `office-live.png` is from 2026-11-30). Embed them from an article with a relative path, e.g. `![OwlMem virtual office](../../images/office-live.png)`, and always write a meaningful alt text.
 
 | File | What it shows | Good for |
 |---|---|---|
